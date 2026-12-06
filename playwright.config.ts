@@ -1,0 +1,49 @@
+import { defineConfig, devices } from '@playwright/test';
+
+try {
+  process.loadEnvFile('.env.local');
+} catch {
+  // CI or Vercel: variables come from the environment.
+}
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  workers: 1,
+  fullyParallel: false,
+  retries: 0,
+  reporter: [['list']],
+  // globalTeardown: './tests/e2e/helpers/teardown.ts', // enabled in Task 5
+  use: {
+    baseURL: 'http://localhost:3000',
+    trace: 'retain-on-failure',
+  },
+  webServer: {
+    command: 'npm run build && npm run start',
+    url: 'http://localhost:3000',
+    reuseExistingServer: true,
+    timeout: 240_000,
+  },
+  projects: [
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
+      testMatch: /(book|staff-auth)\.spec\.ts/,
+    },
+    {
+      name: 'ipad',
+      use: { browserName: 'webkit', viewport: { width: 820, height: 1180 }, hasTouch: true },
+      testIgnore: /(book|staff-auth|staff-reset)\.spec\.ts/,
+    },
+    {
+      name: 'kiosk-1080',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1080, height: 1920 } },
+      testMatch: /kiosk-shell\.spec\.ts/,
+    },
+    {
+      name: 'reset',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /staff-reset\.spec\.ts/,
+      dependencies: ['desktop', 'ipad', 'kiosk-1080'],
+    },
+  ],
+});
