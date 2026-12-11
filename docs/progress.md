@@ -13,7 +13,7 @@
 | M9 Notifications | not started |
 
 ## Deployment
-- Vercel URL: _pending (user imports the repo)_
+- Vercel URL: https://momoaikiosk.vercel.app (production alias; per-deploy URLs change each push)
 - Repo: https://github.com/ahmoooon/momokiosk (private), branch `main`
 
 ## Gemini model IDs
