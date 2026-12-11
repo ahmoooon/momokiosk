@@ -10,7 +10,13 @@
     "loading": "Loading…",
     "placeholderPhoto": "PLACEHOLDER – awaiting approved photo",
     "logoPlaceholder": "MoMo’s logo – placeholder until the handwritten logo is supplied",
-    "chooseLanguageTitle": "Choose a language"
+    "chooseLanguageTitle": "Choose a language",
+    "status": {
+      "confirmed": "Confirmed",
+      "checked_in": "Checked in",
+      "checked_out": "Checked out",
+      "cancelled": "Cancelled"
+    }
   },
   "kiosk": {
     "welcome": {
@@ -64,5 +70,42 @@
     "too_long": "Stays can be up to 14 nights.",
     "too_far": "Bookings open up to 365 days ahead.",
     "invalid_guests": "That number of guests doesn't fit this room type."
+  },
+  "staff": {
+    "title": "Reservations",
+    "signedInAs": "Staff (demo login)",
+    "logout": "Log out",
+    "refresh": "Refresh",
+    "login": {
+      "title": "Staff sign in",
+      "intro": "Demo login for the MoMo Access staff view.",
+      "password": "Password",
+      "submit": "Sign in",
+      "wrongPassword": "That password isn’t right. Try again."
+    },
+    "filters": {
+      "label": "Filter by status",
+      "all": "All"
+    },
+    "columns": {
+      "bookingId": "Booking ID",
+      "guest": "Guest",
+      "room": "Room",
+      "stay": "Stay",
+      "guests": "Guests",
+      "status": "Status",
+      "updated": "Updated"
+    },
+    "stay": "{arrival} to {departure}",
+    "count": "{shown} of {total} bookings",
+    "empty": "No bookings match this filter.",
+    "reset": {
+      "button": "Reset demo",
+      "confirmTitle": "Reset the demo data?",
+      "confirmBody": "This deletes all bookings and restores the demo set.",
+      "confirm": "Reset demo",
+      "done": "Demo data restored: {count} bookings.",
+      "failed": "Reset didn’t finish. Nothing was changed; try again."
+    }
   }
 }
