@@ -16,7 +16,9 @@
       "checked_in": "Checked in",
       "checked_out": "Checked out",
       "cancelled": "Cancelled"
-    }
+    },
+    "startAgain": "Start again",
+    "done": "Done"
   },
   "kiosk": {
     "welcome": {
@@ -46,6 +48,53 @@
       "title": "Are you still there?",
       "body": "For your privacy, this screen will reset in {seconds, plural, one {# second} other {# seconds}}.",
       "stillHere": "I’m still here"
+    },
+    "verify": {
+      "scanTitle": "Scan your booking QR",
+      "scanHint": "Hold the QR code from your confirmation up to the camera, or use the scanner.",
+      "cameraLabel": "Camera preview",
+      "cameraStarting": "Starting camera…",
+      "scannerReady": "Scanner ready",
+      "cameraUnavailable": "Camera not available — use a scanner or enter your details.",
+      "or": "or",
+      "manualTitle": "Enter your details",
+      "email": "Email",
+      "bookingId": "Booking ID",
+      "bookingIdHint": "Format MOMO-XXXX-XXXX, from your confirmation",
+      "submit": "Find booking",
+      "searching": "Looking up your booking…"
+    },
+    "checkin": {
+      "title": "Check in",
+      "detailsTitle": "Hello, {firstName}",
+      "detailsIntro": "Please check your booking.",
+      "bookingId": "Booking ID",
+      "dates": "Dates",
+      "nights": "Nights",
+      "roomType": "Room type",
+      "confirm": "Confirm",
+      "notMe": "Not me",
+      "doneTitle": "Welcome, {firstName}",
+      "doneIntro": "Your keycard is ready. Enjoy your stay.",
+      "room": "Your room",
+      "roomLinkLabel": "Room link QR code",
+      "roomLinkHint": "Scan with your phone to open your room page.",
+      "sessionEnded": "Returning to the welcome screen…"
+    },
+    "keycard": {
+      "title": "Make your keycard",
+      "instruction": "Place your card on the reader",
+      "simulate": "Simulate scan",
+      "detecting": "Card detected",
+      "encoding": "Encoding your keycard…",
+      "progressLabel": "Keycard encoding progress",
+      "beepDetect": "Beep — card detected",
+      "beepSuccess": "Beep beep — keycard ready",
+      "ready": "Keycard ready",
+      "failed": "Couldn’t finish encoding. Your booking is unchanged.",
+      "soundOff": "Sound is off — watch the light",
+      "readerLabel": "Card reader with status light",
+      "demo": "Demo: no real card is written."
     }
   },
   "errors": {
@@ -190,5 +239,12 @@
     "pay": "Pay MYR {amount}",
     "processing": "Processing…",
     "paid": "Payment approved (demo)"
+  },
+  "room": {
+    "title": "Room {room}",
+    "greeting": "Hello, {firstName}",
+    "stay": "{arrival} to {departure}",
+    "comingSoon": "Requests, orders and messages will appear here soon.",
+    "stayEnded": "This stay has ended. Thank you for staying at MoMo’s."
   }
 }

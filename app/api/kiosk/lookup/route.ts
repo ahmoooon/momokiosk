@@ -48,7 +48,10 @@ export async function POST(request: Request) {
     }
 
     const eligibility = body.purpose === 'checkin' ? checkInEligibility(reservation, klToday()) : checkOutEligibility(reservation);
-    if (eligibility !== 'ok') return apiError(eligibility, 409);
+    if (eligibility !== 'ok') {
+      // The guest has proven who they are, so telling them their arrival date is fine.
+      return apiError(eligibility, 409, eligibility === 'arrival_future' ? { arrival: reservation.arrival } : undefined);
+    }
 
     await startKioskSession(reservation.id, body.purpose, device.data);
     return Response.json({ stay: toStaySummary(reservation) });

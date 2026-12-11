@@ -9,6 +9,7 @@ import { GlobeIcon } from '@/components/icons/GlobeIcon';
 import { HomeIcon } from '@/components/icons/HomeIcon';
 import { Modal } from '@/components/ui/Modal';
 import { setLocale } from '@/lib/i18n/client';
+import { kioskFetch } from '@/lib/kiosk/api';
 import { LOCALE_META, isLocale } from '@/lib/i18n/locales';
 import { LanguageGrid } from './LanguageGrid';
 
@@ -27,7 +28,11 @@ export function TopBar({ onBack }: { onBack?: () => void }) {
   return (
     <header className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2">
       <nav className="flex items-center gap-1">
-        <Link href="/kiosk/home" className={control}>
+        <Link
+          href="/kiosk/home"
+          className={control}
+          onClick={() => void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true })}
+        >
           <HomeIcon className="size-6" />
           {t('home')}
         </Link>

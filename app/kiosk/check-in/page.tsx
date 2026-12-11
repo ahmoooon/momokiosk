@@ -1,0 +1,124 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
+import { useCallback, useState } from 'react';
+import { KeycardSimulator, type CheckInSuccess } from '@/components/kiosk/KeycardSimulator';
+import { useKioskBack } from '@/components/kiosk/KioskShell';
+import { StayDetails } from '@/components/kiosk/StayDetails';
+import { useErrorText } from '@/components/kiosk/useErrorText';
+import { VerifyStep } from '@/components/kiosk/VerifyStep';
+import { Button } from '@/components/ui/Button';
+import { QrCodeClient } from '@/components/ui/QrCodeClient';
+import type { StaySummary } from '@/lib/db/reservations';
+import { kioskFetch } from '@/lib/kiosk/api';
+
+type State =
+  | { step: 'verify' }
+  | { step: 'details'; stay: StaySummary }
+  | { step: 'keycard'; stay: StaySummary }
+  | { step: 'done'; result: CheckInSuccess }
+  | { step: 'error'; message: string; leaving: boolean };
+
+const SESSION_EXPIRED_RETURN_MS = 3000;
+
+/** Check-in: verify → details → keycard → done (spec §6.6, §6.11). */
+export default function CheckInPage() {
+  const t = useTranslations();
+  const router = useRouter();
+  const errorText = useErrorText();
+  const [state, setState] = useState<State>({ step: 'verify' });
+
+  const endSession = useCallback(() => kioskFetch('/api/kiosk/session', { method: 'DELETE' }), []);
+  const leave = useCallback(
+    async (to: string) => {
+      await endSession();
+      router.replace(to);
+    },
+    [endSession, router],
+  );
+
+  const backToVerify = useCallback(() => {
+    void endSession();
+    setState({ step: 'verify' });
+  }, [endSession]);
+  useKioskBack(state.step === 'details' ? backToVerify : null);
+
+  const onVerified = useCallback((stay: StaySummary) => setState({ step: 'details', stay }), []);
+
+  const encode = useCallback(async () => {
+    const res = await kioskFetch<CheckInSuccess>('/api/kiosk/checkin', { method: 'POST' });
+    if (!res.ok && res.error === 'session_expired') {
+      setState({ step: 'error', message: errorText(res), leaving: true });
+      // Scheduled now (not in an effect) so the return is guaranteed.
+      window.setTimeout(() => void leave('/kiosk'), SESSION_EXPIRED_RETURN_MS);
+    } else if (!res.ok && res.error !== 'network' && res.error !== 'server_error') {
+      setState({ step: 'error', message: errorText(res), leaving: false });
+    }
+    return res;
+  }, [errorText, leave]);
+
+  return (
+    <div className="flex flex-col gap-8">
+      <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('kiosk.checkin.title')}</h1>
+
+      {state.step === 'verify' ? <VerifyStep purpose="checkin" onVerified={onVerified} /> : null}
+
+      {state.step === 'details' ? (
+        <StayDetails
+          stay={state.stay}
+          onConfirm={() => setState({ step: 'keycard', stay: state.stay })}
+          onNotMe={() => void leave('/kiosk/home')}
+        />
+      ) : null}
+
+      {state.step === 'keycard' ? (
+        <KeycardSimulator
+          onEncode={encode}
+          onDone={(result) => setState({ step: 'done', result })}
+          onCancel={() => void leave('/kiosk/home')}
+        />
+      ) : null}
+
+      {state.step === 'done' ? (
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-2">
+            <p className="text-kiosk-small font-semibold text-status-checked-in">{t('kiosk.keycard.ready')}</p>
+            <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+              {t('kiosk.checkin.doneTitle', { firstName: state.result.firstName })}
+            </h2>
+            <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkin.doneIntro')}</p>
+          </div>
+          <div className="grid items-center gap-6 border-y border-ink py-6 sm:grid-cols-[1fr_auto]">
+            <div className="flex flex-col gap-1">
+              <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.room')}</p>
+              <p data-testid="room-number" className="text-[clamp(4rem,2rem+8vw,7rem)] leading-none font-bold tabular-nums [font-stretch:87.5%]">
+                {state.result.roomNumber}
+              </p>
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <QrCodeClient value={state.result.roomUrl} label={t('kiosk.checkin.roomLinkLabel')} size={180} />
+              <p className="max-w-48 text-center text-kiosk-small text-ink-muted">{t('kiosk.checkin.roomLinkHint')}</p>
+            </div>
+          </div>
+          <Button size="kiosk" onClick={() => void leave('/kiosk')} className="w-full">
+            {t('common.done')}
+          </Button>
+        </div>
+      ) : null}
+
+      {state.step === 'error' ? (
+        <div role="alert" className="flex flex-col gap-6 border-s-4 border-status-cancelled ps-6">
+          <p className="text-kiosk-body">{state.message}</p>
+          {state.leaving ? (
+            <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.sessionEnded')}</p>
+          ) : (
+            <Button size="kiosk" onClick={() => void leave('/kiosk/home')} className="self-start">
+              {t('common.startAgain')}
+            </Button>
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
