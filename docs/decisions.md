@@ -50,4 +50,15 @@ Final decisions from `docs/implementation-prompt.md` (the brief) and the M1 desi
 - i18n: next-intl without locale URL prefixes; locale in the `NEXT_LOCALE` cookie; 16 locales (en source; ar right-to-left); missing keys fall back to English.
 
 ## Design tokens
-(Filled in during M1 Task 7.)
+Direction: **lobby wayfinding**. The two primary journeys are black sign plates set in Archivo semi-condensed (font-stretch 87.5%), like building signage; services sit below as a directory board of hairline-bordered tiles. Colour appears only in the service icons.
+
+Tokens live in `app/globals.css` (Tailwind `@theme`).
+
+- Colour: paper `#FFFFFF`, ink `#161616`, muted ink `#575757` (7:1), hairline `#D9D9D9`, surface `#F4F4F3` (disabled/pressed), pressed ink `#3A3A3A`, focus ring `#2457F5` (3 px, offset 3 px).
+- Service hues (white glyph on hue, all ≥ 4.5:1): Hotel Services `#C2410C`, Ask MoMo AI `#6D28D9`, Big Buns `#DC2626`, The Playground `#DB2777`, Discover KL `#047857`, Transport `#A16207`, Room information `#0369A1`.
+- Status badges (always with a text label): confirmed `#1D4ED8`, checked in `#15803D`, checked out `#525252`, cancelled `#B91C1C`.
+- Type: Archivo variable (wght + wdth) via `next/font` for Latin/Vietnamese; system faces for CJK, Thai, Arabic, Tamil, Devanagari, Cyrillic. Kiosk sizes use `clamp()` on viewport width so 820 px and 1080 px screens need no code change: sign 45→58 px, title 36→45 px, body 20→23 px, small 16→18 px. Monospace only for booking IDs.
+- Shape: sign plates and tiles square-cornered; controls 6 px radius. Spacing on an 8 px scale; ≥ 8 px gap between touch targets; kiosk targets ≥ 56 px (book/staff ≥ 44 px).
+- Motion: only in response to touch (150 ms colour changes, progress bars); `prefers-reduced-motion` disables it.
+- Kiosk surfaces: `touch-action: manipulation`, no tap highlight (pressed states are drawn instead), safe-area padding, native `<dialog>` for modals (focus trap, Escape).
+- Rejected: rounded floating cards with soft shadows (generic SaaS look), all-caps labels.

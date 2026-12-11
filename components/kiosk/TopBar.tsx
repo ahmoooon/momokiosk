@@ -1,0 +1,61 @@
+'use client';
+
+import { useLocale, useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { BackIcon } from '@/components/icons/BackIcon';
+import { GlobeIcon } from '@/components/icons/GlobeIcon';
+import { HomeIcon } from '@/components/icons/HomeIcon';
+import { Modal } from '@/components/ui/Modal';
+import { setLocale } from '@/lib/i18n/client';
+import { LOCALE_META, isLocale } from '@/lib/i18n/locales';
+import { LanguageGrid } from './LanguageGrid';
+
+const control =
+  'inline-flex min-h-14 items-center gap-2 rounded-control px-4 text-kiosk-small font-medium text-ink ' +
+  'transition-colors duration-150 active:bg-surface hover:bg-surface';
+
+/** Always-visible kiosk navigation: Home, Back (when there is a previous step), Language. */
+export function TopBar({ onBack }: { onBack?: () => void }) {
+  const t = useTranslations('common');
+  const locale = useLocale();
+  const router = useRouter();
+  const [picking, setPicking] = useState(false);
+  const current = isLocale(locale) ? locale : 'en';
+
+  return (
+    <header className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2">
+      <nav className="flex items-center gap-1">
+        <Link href="/kiosk/home" className={control}>
+          <HomeIcon className="size-6" />
+          {t('home')}
+        </Link>
+        {onBack ? (
+          <button type="button" onClick={onBack} className={control}>
+            <BackIcon className="size-6 rtl:-scale-x-100" />
+            {t('back')}
+          </button>
+        ) : null}
+      </nav>
+      <button type="button" onClick={() => setPicking(true)} className={control} aria-label={t('language')}>
+        <GlobeIcon className="size-6" />
+        <span aria-hidden="true">{LOCALE_META[current].endonym}</span>
+      </button>
+      <Modal open={picking} onClose={() => setPicking(false)} title={t('chooseLanguageTitle')}>
+        <LanguageGrid
+          label={t('chooseLanguageTitle')}
+          current={current}
+          onSelect={(l) => {
+            setLocale(l);
+            setPicking(false);
+            router.refresh();
+          }}
+        />
+        <button type="button" onClick={() => setPicking(false)} className={`${control} self-end border border-ink`}>
+          {t('close')}
+        </button>
+      </Modal>
+    </header>
+  );
+}

@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * MoMo Access design tokens — "lobby wayfinding".
+ * White paper, near-black ink, hairline rules, colour only in the icons (one
+ * hue per service). Primary actions are black sign plates set in Archivo
+ * semi-condensed, like building signage. 8 px spacing scale (Tailwind steps
+ * of 2), 12-column grid. All icon hues and text pairs meet 4.5:1 on white.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #161616;
+  --color-ink-muted: #575757;
+  --color-hairline: #d9d9d9;
+  --color-surface: #f4f4f3;
+  --color-pressed: #3a3a3a;
+  --color-focus: #2457f5;
+
+  /* One hue per service tile icon. */
+  --color-hue-services: #c2410c;
+  --color-hue-ai: #6d28d9;
+  --color-hue-bigbuns: #dc2626;
+  --color-hue-playground: #db2777;
+  --color-hue-discover: #047857;
+  --color-hue-transport: #a16207;
+  --color-hue-room: #0369a1;
+  --color-hue-checkin: #161616;
+
+  /* Status badges always pair colour with a text label. */
+  --color-status-confirmed: #1d4ed8;
+  --color-status-checked-in: #15803d;
+  --color-status-checked-out: #525252;
+  --color-status-cancelled: #b91c1c;
+
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Kiosk type scales with viewport width: 820 px iPad and 1080 px kiosk. */
+  --text-sign: clamp(2.25rem, 0.5rem + 4.6vw, 3.5rem);
+  --text-sign--line-height: 1;
+  --text-kiosk-title: clamp(1.75rem, 0.5rem + 3.4vw, 2.75rem);
+  --text-kiosk-title--line-height: 1.1;
+  --text-kiosk-body: clamp(1.125rem, 0.5rem + 1.4vw, 1.5rem);
+  --text-kiosk-body--line-height: 1.45;
+  --text-kiosk-small: clamp(1rem, 0.5rem + 0.9vw, 1.25rem);
+  --text-kiosk-small--line-height: 1.4;
+
+  --radius-control: 6px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Archivo for Latin/Vietnamese; system faces for every other script. */
+  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC",
+    "PingFang TC", "Microsoft YaHei", "Apple SD Gothic Neo", "Malgun Gothic", "Thonburi", "Leelawadee UI",
+    "Geeza Pro", "Tamil Sangam MN", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  dialog::backdrop {
+    background: rgb(22 22 22 / 0.45);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Kiosk surfaces: no double-tap zoom, no grey tap flash (pressed states are drawn). */
+.kiosk {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.kiosk input,
+.kiosk textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

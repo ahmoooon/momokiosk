@@ -1,4 +1,47 @@
 {
+  "common": {
+    "appName": "MoMo Access",
+    "home": "Home",
+    "back": "Back",
+    "language": "Language",
+    "close": "Close",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "loading": "Loading…",
+    "placeholderPhoto": "PLACEHOLDER – awaiting approved photo",
+    "logoPlaceholder": "MoMo’s logo – placeholder until the handwritten logo is supplied",
+    "chooseLanguageTitle": "Choose a language"
+  },
+  "kiosk": {
+    "welcome": {
+      "title": "Welcome to MoMo’s",
+      "campaign": "Skip the reception queue. Check in and out right here.",
+      "chooseLanguage": "Choose your language to begin"
+    },
+    "home": {
+      "title": "How can we help?",
+      "checkIn": "Check in",
+      "checkInHint": "Have your booking QR or booking ID ready",
+      "checkOut": "Check out",
+      "checkOutHint": "Settle any charges and return your key",
+      "servicesLabel": "Hotel services",
+      "availableSoon": "Available soon",
+      "tiles": {
+        "services": "Hotel Services",
+        "ai": "Ask MoMo AI",
+        "bigBuns": "Big Buns",
+        "playground": "The Playground",
+        "discover": "Discover Kuala Lumpur",
+        "transport": "Transport / Airport",
+        "room": "Room information"
+      }
+    },
+    "idle": {
+      "title": "Are you still there?",
+      "body": "For your privacy, this screen will reset in {seconds, plural, one {# second} other {# seconds}}.",
+      "stillHere": "I’m still here"
+    }
+  },
   "errors": {
     "invalid_input": "Something in the form isn't right. Please check and try again.",
     "not_found": "We couldn't find that booking. Please check the details and try again.",
