@@ -107,5 +107,88 @@
       "done": "Demo data restored: {count} bookings.",
       "failed": "Reset didn’t finish. Nothing was changed; try again."
     }
+  },
+  "book": {
+    "brand": "MoMo’s Kuala Lumpur",
+    "tagline": "Book a stay (demo)",
+    "title": "Book your stay",
+    "intro": "Choose your dates to see which rooms are free. Payments here are a demo: no money moves.",
+    "demoRate": "Demo rate",
+    "perNight": "MYR {rate} per night",
+    "capacity": "{count, plural, one {Sleeps # guest} other {Sleeps # guests}}",
+    "amenities": {
+      "wifi": "Wi-Fi",
+      "aircon": "Air conditioning",
+      "shower": "Rain shower",
+      "tv": "Smart TV",
+      "kitchenette": "Kitchenette"
+    },
+    "roomTypesHeading": "Our rooms",
+    "search": {
+      "heading": "Your dates",
+      "arrival": "Arrival",
+      "departure": "Departure",
+      "guests": "Guests",
+      "submit": "See available rooms"
+    },
+    "select": {
+      "title": "Choose a room",
+      "stay": "{nights, plural, one {# night} other {# nights}}, {arrival} to {departure}, {guests, plural, one {# guest} other {# guests}}",
+      "left": "{count, plural, one {# room left} other {# rooms left}}",
+      "soldOut": "Sold out",
+      "tooSmall": "Fits up to {count} guests",
+      "total": "MYR {total} total",
+      "choose": "Choose this room",
+      "changeDates": "Change dates",
+      "soldOutBetweenSteps": "That room type just sold out for your dates. Please choose another."
+    },
+    "details": {
+      "pageTitle": "Complete your booking",
+      "title": "Your details",
+      "name": "Full name",
+      "nameHelp": "Use a fictional name — this is a demo.",
+      "email": "Email",
+      "emailHelp": "Use a test address you control. You will need it at the kiosk.",
+      "summary": "Your stay",
+      "roomType": "Room",
+      "dates": "Dates",
+      "guests": "Guests",
+      "nightsLine": "{nights, plural, one {# night} other {# nights}} × MYR {rate}",
+      "total": "Total",
+      "payHeading": "Payment",
+      "fillDetailsFirst": "Enter your name and a valid email to pay.",
+      "creating": "Confirming your booking…"
+    },
+    "confirmation": {
+      "title": "You’re booked",
+      "bookingId": "Booking ID",
+      "room": "Room",
+      "roomNote": "Pre-assigned; your key is made at the kiosk.",
+      "qrLabel": "Booking QR code",
+      "showQr": "Show this QR at the kiosk to check in. Or use your email and booking ID.",
+      "notFound": "We couldn’t find a recent booking in this browser.",
+      "bookAnother": "Book another stay"
+    },
+    "invalidLink": "This link is missing some details. Please start again.",
+    "startAgain": "Start again"
+  },
+  "payment": {
+    "heading": "Payment method",
+    "demoBadge": "Demo – no charge",
+    "methods": {
+      "card": "Card",
+      "ewallet": "E-wallet",
+      "duitnow": "DuitNow QR"
+    },
+    "cardNumber": "Card number",
+    "expiry": "Expiry",
+    "cvc": "CVC",
+    "cardNote": "Dummy card details are pre-filled. No real card can be entered.",
+    "wallet": "Wallet",
+    "walletNote": "Wallet choice is disabled in the demo.",
+    "duitnowNote": "Demo DuitNow QR — nothing to scan.",
+    "pay": "Pay MYR {amount}",
+    "processing": "Processing…",
+    "paid": "Payment approved (demo)"
   }
 }
