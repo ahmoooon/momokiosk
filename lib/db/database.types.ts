@@ -1,0 +1,769 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      events: {
+        Row: {
+          capacity: number | null
+          created_at: string
+          description: string
+          ends_at: string | null
+          fee_myr: number | null
+          id: string
+          photo_url: string | null
+          registration_url: string | null
+          requirements: string | null
+          starts_at: string
+          title: string
+          updated_at: string
+          venue: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          ends_at?: string | null
+          fee_myr?: number | null
+          id?: string
+          photo_url?: string | null
+          registration_url?: string | null
+          requirements?: string | null
+          starts_at: string
+          title: string
+          updated_at?: string
+          venue?: string
+        }
+        Update: {
+          capacity?: number | null
+          created_at?: string
+          description?: string
+          ends_at?: string | null
+          fee_myr?: number | null
+          id?: string
+          photo_url?: string | null
+          registration_url?: string | null
+          requirements?: string | null
+          starts_at?: string
+          title?: string
+          updated_at?: string
+          venue?: string
+        }
+        Relationships: []
+      }
+      guest_sessions: {
+        Row: {
+          created_at: string
+          device_id: string
+          expires_at: string
+          id: string
+          kind: string
+          last_seen_at: string
+          purpose: string
+          reservation_id: string
+          revoked_at: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device_id: string
+          expires_at: string
+          id?: string
+          kind?: string
+          last_seen_at?: string
+          purpose: string
+          reservation_id: string
+          revoked_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          device_id?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          last_seen_at?: string
+          purpose?: string
+          reservation_id?: string
+          revoked_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "guest_sessions_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      menu_items: {
+        Row: {
+          available: boolean
+          category: string
+          created_at: string
+          description: string
+          dietary: string[]
+          id: string
+          name: string
+          photo_url: string | null
+          price_myr: number
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          available?: boolean
+          category: string
+          created_at?: string
+          description?: string
+          dietary?: string[]
+          id?: string
+          name: string
+          photo_url?: string | null
+          price_myr: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          available?: boolean
+          category?: string
+          created_at?: string
+          description?: string
+          dietary?: string[]
+          id?: string
+          name?: string
+          photo_url?: string | null
+          price_myr?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notification_log: {
+        Row: {
+          channel: string
+          created_at: string
+          error: string | null
+          id: string
+          reservation_id: string | null
+          status: string
+          trigger: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          reservation_id?: string | null
+          status: string
+          trigger: string
+          updated_at?: string
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          reservation_id?: string | null
+          status?: string
+          trigger?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_log_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          id: string
+          menu_item_id: string | null
+          name_snapshot: string
+          order_id: string
+          quantity: number
+          unit_price_myr: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          menu_item_id?: string | null
+          name_snapshot: string
+          order_id: string
+          quantity: number
+          unit_price_myr: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          menu_item_id?: string | null
+          name_snapshot?: string
+          order_id?: string
+          quantity?: number
+          unit_price_myr?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_menu_item_id_fkey"
+            columns: ["menu_item_id"]
+            isOneToOne: false
+            referencedRelation: "menu_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          created_at: string
+          fulfilment: string
+          id: string
+          order_number: string
+          paid_at: string | null
+          payment: string
+          reservation_id: string | null
+          status: string
+          total_myr: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fulfilment: string
+          id?: string
+          order_number: string
+          paid_at?: string | null
+          payment: string
+          reservation_id?: string | null
+          status?: string
+          total_myr: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          fulfilment?: string
+          id?: string
+          order_number?: string
+          paid_at?: string | null
+          payment?: string
+          reservation_id?: string | null
+          status?: string
+          total_myr?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rate_limits: {
+        Row: {
+          created_at: string
+          failures: number
+          id: string
+          key: string
+          locked_until: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          failures?: number
+          id?: string
+          key: string
+          locked_until?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          failures?: number
+          id?: string
+          key?: string
+          locked_until?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      reminders: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          notified_at: string | null
+          reservation_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          notified_at?: string | null
+          reservation_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          notified_at?: string | null
+          reservation_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reminders_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reservations: {
+        Row: {
+          arrival: string
+          booking_id: string
+          cancelled_at: string | null
+          checked_in_at: string | null
+          checked_out_at: string | null
+          checkin_session_id: string | null
+          created_at: string
+          departure: string
+          guest_email: string
+          guest_name: string
+          guests: number
+          id: string
+          is_seed: boolean
+          qr_token: string
+          room_id: string
+          room_token: string | null
+          room_total_myr: number
+          room_type_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          arrival: string
+          booking_id: string
+          cancelled_at?: string | null
+          checked_in_at?: string | null
+          checked_out_at?: string | null
+          checkin_session_id?: string | null
+          created_at?: string
+          departure: string
+          guest_email: string
+          guest_name: string
+          guests: number
+          id?: string
+          is_seed?: boolean
+          qr_token: string
+          room_id: string
+          room_token?: string | null
+          room_total_myr: number
+          room_type_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          arrival?: string
+          booking_id?: string
+          cancelled_at?: string | null
+          checked_in_at?: string | null
+          checked_out_at?: string | null
+          checkin_session_id?: string | null
+          created_at?: string
+          departure?: string
+          guest_email?: string
+          guest_name?: string
+          guests?: number
+          id?: string
+          is_seed?: boolean
+          qr_token?: string
+          room_id?: string
+          room_token?: string | null
+          room_total_myr?: number
+          room_type_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reservations_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "rooms"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservations_room_type_id_fkey"
+            columns: ["room_type_id"]
+            isOneToOne: false
+            referencedRelation: "room_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      room_types: {
+        Row: {
+          amenities: string[]
+          capacity: number
+          code: string
+          created_at: string
+          demo_rate_myr: number
+          description: string
+          id: string
+          name: string
+          photo_url: string | null
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amenities?: string[]
+          capacity: number
+          code: string
+          created_at?: string
+          demo_rate_myr: number
+          description: string
+          id?: string
+          name: string
+          photo_url?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          amenities?: string[]
+          capacity?: number
+          code?: string
+          created_at?: string
+          demo_rate_myr?: number
+          description?: string
+          id?: string
+          name?: string
+          photo_url?: string | null
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          created_at: string
+          floor: number
+          id: string
+          number: string
+          room_type_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          floor: number
+          id?: string
+          number: string
+          room_type_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          floor?: number
+          id?: string
+          number?: string
+          room_type_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rooms_room_type_id_fkey"
+            columns: ["room_type_id"]
+            isOneToOne: false
+            referencedRelation: "room_types"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      service_requests: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          notes: string | null
+          quantity: number | null
+          reservation_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quantity?: number | null
+          reservation_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          notes?: string | null
+          quantity?: number | null
+          reservation_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_requests_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      translations_cache: {
+        Row: {
+          created_at: string
+          field: string
+          id: string
+          locale: string
+          source_hash: string
+          source_id: string
+          source_table: string
+          text: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          field: string
+          id?: string
+          locale: string
+          source_hash: string
+          source_id: string
+          source_table: string
+          text: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          field?: string
+          id?: string
+          locale?: string
+          source_hash?: string
+          source_id?: string
+          source_table?: string
+          text?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      checkout_reservation: {
+        Args: {
+          p_paid: boolean
+          p_reservation_id: string
+          p_session_id: string
+        }
+        Returns: Json
+      }
+      create_booking: {
+        Args: {
+          p_arrival: string
+          p_booking_id: string
+          p_departure: string
+          p_guest_email: string
+          p_guest_name: string
+          p_guests: number
+          p_qr_token: string
+          p_room_total: number
+          p_room_type_id: string
+        }
+        Returns: Json
+      }
+      reset_demo: { Args: { p_seed: Json }; Returns: number }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const
