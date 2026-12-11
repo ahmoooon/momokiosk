@@ -95,6 +95,21 @@
       "soundOff": "Sound is off — watch the light",
       "readerLabel": "Card reader with status light",
       "demo": "Demo: no real card is written."
+    },
+    "checkout": {
+      "title": "Check out",
+      "summaryTitle": "Your stay, {firstName}",
+      "room": "Room",
+      "dates": "Dates",
+      "nights": "Nights",
+      "chargesTitle": "Charges to settle",
+      "noCharges": "Nothing to pay. Your room was paid when you booked.",
+      "balance": "Balance",
+      "confirm": "Confirm check-out",
+      "paying": "Checking you out…",
+      "doneTitle": "Thanks for staying, {firstName}",
+      "doneIntro": "You’re checked out. Please leave your keycard in the box by the door.",
+      "returning": "This screen returns to the start in a few seconds."
     }
   },
   "errors": {

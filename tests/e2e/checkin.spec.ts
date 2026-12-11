@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
-import { createTestReservation, getReservationStatus, revokeAllSessionsFor } from './helpers/db.ts';
+import { createTestReservation, getReservationStatus, revokeAllSessionsFor, releaseTestReservations } from './helpers/db.ts';
+
+test.afterEach(releaseTestReservations);
 
 const en = JSON.parse(readFileSync('messages/en.json', 'utf8'));
 const v = en.kiosk.verify;

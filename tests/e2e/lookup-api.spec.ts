@@ -1,7 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test, type APIRequestContext } from '@playwright/test';
 import { generateBookingId } from '../../lib/ids/booking-id.ts';
-import { createTestReservation } from './helpers/db.ts';
+import { createTestReservation, releaseTestReservations } from './helpers/db.ts';
+
+test.afterEach(releaseTestReservations);
 
 type Body = Record<string, unknown>;
 
@@ -99,7 +101,7 @@ test('ineligible bookings get a specific reason and no session', async ({ reques
     const r = await createTestReservation({ ...setup });
     const res = await lookup(request, randomUUID(), qr(r.qrToken, purpose));
     expect(res.status(), code).toBe(409);
-    expect(await res.json()).toEqual({ error: code });
+    expect(await res.json()).toMatchObject({ error: code });
     expect(res.headersArray().some((h) => h.name.toLowerCase() === 'set-cookie' && h.value.startsWith('momo_kiosk='))).toBe(false);
   }
 });

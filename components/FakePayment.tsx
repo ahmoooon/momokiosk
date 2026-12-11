@@ -33,6 +33,7 @@ export function FakePayment({
   const busy = useRef(false);
   const amount = format.number(amountMyr, MONEY_FORMAT);
   const text = size === 'kiosk' ? 'text-kiosk-small' : 'text-sm';
+  const chipHeight = size === 'kiosk' ? 'min-h-14' : 'min-h-11';
 
   async function pay() {
     if (busy.current || disabled) return;
@@ -78,7 +79,7 @@ export function FakePayment({
           <label
             key={m}
             className={
-              `flex min-h-11 cursor-pointer items-center justify-center rounded-control border px-2 text-center font-medium ${text} ` +
+              `flex ${chipHeight} cursor-pointer items-center justify-center rounded-control border px-2 text-center font-medium ${text} ` +
               (method === m ? 'border-ink bg-ink text-paper' : 'border-hairline bg-paper text-ink')
             }
           >

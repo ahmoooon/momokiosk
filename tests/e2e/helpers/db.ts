@@ -12,6 +12,21 @@ export function testEmail(): string {
   return `t-${randomUUID()}${TEST_EMAIL_DOMAIN}`;
 }
 
+/** Ids created by this worker's current test; released after each test so 20 rooms suffice. */
+const created: string[] = [];
+
+/** afterEach: delete this test's stays (scoped to the ids it created and the test email domain). */
+export async function releaseTestReservations(): Promise<void> {
+  if (created.length === 0) return;
+  const ids = created.splice(0);
+  const { error } = await getServiceClient()
+    .from('reservations')
+    .delete()
+    .in('id', ids)
+    .like('guest_email', `%${TEST_EMAIL_DOMAIN}`);
+  if (error) throw new Error(`test reservation release failed: ${error.code}`);
+}
+
 export async function createTestReservation(o: {
   status: ReservationStatus;
   arrivalOffset: number;
@@ -48,6 +63,7 @@ export async function createTestReservation(o: {
     if (!result.ok || !result.reservation_id) continue;
 
     const id = result.reservation_id;
+    created.push(id);
     const now = new Date().toISOString();
     if (o.status !== 'confirmed') {
       const patch =
