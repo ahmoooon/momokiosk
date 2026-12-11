@@ -12,7 +12,7 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   reporter: [['list']],
-  // globalTeardown: './tests/e2e/helpers/teardown.ts', // enabled in Task 5
+  globalTeardown: './tests/e2e/helpers/teardown.ts',
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'retain-on-failure',

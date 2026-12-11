@@ -1,0 +1,25 @@
+{
+  "errors": {
+    "invalid_input": "Something in the form isn't right. Please check and try again.",
+    "not_found": "We couldn't find that booking. Please check the details and try again.",
+    "locked": "Too many attempts. Please wait {minutes} min or see reception.",
+    "session_expired": "Your session ended. Please start again.",
+    "unauthorized": "Please sign in to continue.",
+    "network": "We couldn't connect. Please check the connection and try again.",
+    "server_error": "Something went wrong on our side. Please try again or see reception.",
+    "no_availability": "Sorry, that room type is sold out for those dates.",
+    "payment_required": "Please settle the balance before checking out.",
+    "cancelled": "This booking was cancelled — please see reception.",
+    "already_checked_in": "This booking is already checked in — please see reception for a new key.",
+    "checked_out": "This stay has already ended.",
+    "arrival_future": "Your arrival is on {date} — check-in opens that day.",
+    "departure_passed": "This booking's dates have passed — please see reception.",
+    "already_checked_out": "This stay is already checked out.",
+    "not_checked_in": "This booking hasn't been checked in yet.",
+    "arrival_past": "The arrival date can't be in the past.",
+    "departure_before_arrival": "The departure date must be after the arrival date.",
+    "too_long": "Stays can be up to 14 nights.",
+    "too_far": "Bookings open up to 365 days ahead.",
+    "invalid_guests": "That number of guests doesn't fit this room type."
+  }
+}
