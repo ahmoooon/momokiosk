@@ -18,7 +18,8 @@
       "cancelled": "Cancelled"
     },
     "startAgain": "Start again",
-    "done": "Done"
+    "done": "Done",
+    "autoReturn": "This screen returns to the start in a few seconds."
   },
   "kiosk": {
     "welcome": {
@@ -108,8 +109,7 @@
       "confirm": "Confirm check-out",
       "paying": "Checking you out…",
       "doneTitle": "Thanks for staying, {firstName}",
-      "doneIntro": "You’re checked out. Please leave your keycard in the box by the door.",
-      "returning": "This screen returns to the start in a few seconds."
+      "doneIntro": "You’re checked out. Please leave your keycard in the box by the door."
     }
   },
   "errors": {

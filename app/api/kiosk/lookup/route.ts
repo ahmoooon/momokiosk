@@ -3,7 +3,7 @@ import { apiError } from '@/lib/api-errors';
 import { startKioskSession } from '@/lib/auth/kiosk-session';
 import { normaliseBookingId } from '@/lib/ids/booking-id';
 import { normaliseToken } from '@/lib/ids/tokens';
-import { checkLimits, clearLimits, recordFailure } from '@/lib/db/rate-limits';
+import { clearLimits, registerLookupAttempt } from '@/lib/db/rate-limits';
 import { lookupKeys } from '@/lib/db/rate-limit-rules';
 import { findByEmailAndBookingId, findByQrToken, toStaySummary, type ReservationRecord } from '@/lib/db/reservations';
 import { checkInEligibility, checkOutEligibility } from '@/lib/db/status';
@@ -37,13 +37,11 @@ export async function POST(request: Request) {
     } else {
       const bookingId = normaliseBookingId(body.bookingId);
       const keys = lookupKeys(device.data, bookingId);
-      const lockedFor = await checkLimits(keys);
+      // Counted as a failure up front (atomically); a match clears it.
+      const lockedFor = await registerLookupAttempt(keys);
       if (lockedFor > 0) return apiError('locked', 429, { retryAfterSec: lockedFor });
       reservation = bookingId ? await findByEmailAndBookingId(body.email, bookingId) : null;
-      if (!reservation) {
-        await recordFailure(keys);
-        return apiError('not_found', 404);
-      }
+      if (!reservation) return apiError('not_found', 404);
       await clearLimits(keys);
     }
 

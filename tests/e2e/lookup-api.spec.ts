@@ -68,6 +68,16 @@ test('five failures on one booking ID from different devices lock that booking I
   expect(res.status()).toBe(429);
 });
 
+test('parallel wrong lookups on one booking ID cannot slip past the lockout', async ({ request }) => {
+  const target = generateBookingId();
+  const results = await Promise.all(
+    Array.from({ length: 10 }, () => lookup(request, randomUUID(), manual('nobody@e2e.momo.test', target))),
+  );
+  const statuses = results.map((res) => res.status());
+  expect(statuses.filter((st) => st === 404)).toHaveLength(5);
+  expect(statuses.filter((st) => st === 429)).toHaveLength(5);
+});
+
 test("one guest's email with another guest's booking ID finds nothing", async ({ request }) => {
   const a = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
   const b = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });

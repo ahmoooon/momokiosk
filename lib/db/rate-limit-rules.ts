@@ -8,6 +8,7 @@ export function lockRemainingSec(s: LimitState, now: Date): number {
   return Math.max(0, Math.ceil((s.lockedUntil.getTime() - now.getTime()) / 1000));
 }
 
+/** Reference rule, unit-tested; register_lookup_attempt (migration 0004) implements it atomically in SQL. */
 export function afterFailure(s: LimitState, now: Date): LimitState {
   if (lockRemainingSec(s, now) > 0) return s; // already locked: callers refuse before counting
   const failures = (s.lockedUntil ? 0 : s.failures) + 1;

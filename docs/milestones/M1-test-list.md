@@ -2,6 +2,8 @@
 
 Production: **https://momoaikiosk.vercel.app**. Use the laptop (Chrome) for `/book` and `/staff`, and the iPad Air (Safari, portrait) for `/kiosk`. Tick each step. If something fails, note the step number and what you saw.
 
+**Do not run the automated tests (`npx playwright test`) while you are testing or demoing:** the test run ends with Reset demo, which deletes any bookings you made by hand.
+
 Before you start: on the laptop, sign in to `/staff` and press **Reset demo** so the 12 demo bookings are fresh. Print `out/qr-sheet.pdf` (made by `npm run qr-sheet`; step 20).
 
 ## iPad setup

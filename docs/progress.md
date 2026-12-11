@@ -39,7 +39,7 @@ Looked up 2026-12-07 in the official docs (ai.google.dev/gemini-api/docs/models 
 | `npm run lint` | OK, 0 problems |
 | `npm run typecheck` | OK |
 | `npx vitest run` | 66 passed (66) |
-| `npx playwright test` | 46 passed (desktop, ipad WebKit 820×1180, kiosk-1080 Chromium 1080×1920, reset) |
+| `npx playwright test` | 48 passed (desktop, ipad WebKit 820×1180, kiosk-1080 Chromium 1080×1920, reset) |
 | `npm run check-bundle` | No server secrets in client bundle (31 files scanned) |
 
 After the full run the database holds exactly the 12 seed bookings (Reset demo runs last).
@@ -47,6 +47,7 @@ After the full run the database holds exactly the 12 seed bookings (Reset demo r
 Manual test list: `docs/milestones/M1-test-list.md`.
 
 ## Known limitations (M1)
+- Running `npx playwright test` ends with Reset demo on the shared `momokiosk` database, so it wipes hand-made bookings. Do not run it during a demo.
 - On iPad home-screen apps, Safari may ask for camera permission again after the app is closed. The scanner and the email + booking ID form remain available.
 - Logo, room photos, room-type copy and rates are labelled placeholders.
 - Payments are a demo only (always succeed, no card data).

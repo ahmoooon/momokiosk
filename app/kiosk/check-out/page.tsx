@@ -4,7 +4,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FakePayment } from '@/components/FakePayment';
-import { useKioskBack } from '@/components/kiosk/KioskShell';
+import { useKioskBack, useReturnToWelcome } from '@/components/kiosk/KioskShell';
 import { useErrorText } from '@/components/kiosk/useErrorText';
 import { VerifyStep } from '@/components/kiosk/VerifyStep';
 import { Button } from '@/components/ui/Button';
@@ -30,8 +30,17 @@ export default function CheckOutPage() {
   const router = useRouter();
   const errorText = useErrorText();
   const [state, setState] = useState<State>({ step: 'verify' });
+  const returnToWelcome = useReturnToWelcome();
   const returnTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(returnTimer.current), []);
+  const returnToWelcomeIn = useCallback(
+    (ms: number) => {
+      window.clearTimeout(returnTimer.current);
+      // Scheduled from the handler (not an effect) so the return is guaranteed.
+      returnTimer.current = window.setTimeout(returnToWelcome, ms);
+    },
+    [returnToWelcome],
+  );
 
   const endSession = useCallback(() => kioskFetch('/api/kiosk/session', { method: 'DELETE' }), []);
   const leave = useCallback(
@@ -52,10 +61,9 @@ export default function CheckOutPage() {
     (res: Extract<KioskResult<unknown>, { ok: false }>) => {
       const leaving = res.error === 'session_expired';
       setState({ step: 'error', message: errorText(res), leaving });
-      // Scheduled now (not in an effect) so the return is guaranteed.
-      if (leaving) window.setTimeout(() => void leave('/kiosk'), SESSION_EXPIRED_RETURN_MS);
+      if (leaving) returnToWelcomeIn(SESSION_EXPIRED_RETURN_MS);
     },
-    [errorText, leave],
+    [errorText, returnToWelcomeIn],
   );
 
   const onVerified = useCallback(async () => {
@@ -71,9 +79,9 @@ export default function CheckOutPage() {
       const res = await kioskFetch<{ ok: true }>('/api/kiosk/checkout', { method: 'POST', body: JSON.stringify({ paid }) });
       if (!res.ok) return fail(res);
       setState({ step: 'done', firstName: summary.firstName });
-      returnTimer.current = window.setTimeout(() => router.replace('/kiosk'), DONE_AUTO_RETURN_MS);
+      returnToWelcomeIn(DONE_AUTO_RETURN_MS);
     },
-    [fail, router],
+    [fail, returnToWelcomeIn],
   );
 
   const money = (n: number) => format.number(n, MONEY_FORMAT);
@@ -160,10 +168,10 @@ export default function CheckOutPage() {
             </h2>
             <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkout.doneIntro')}</p>
             <p role="status" className="text-kiosk-small text-ink-muted">
-              {t('kiosk.checkout.returning')}
+              {t('common.autoReturn')}
             </p>
           </div>
-          <Button size="kiosk" onClick={() => router.replace('/kiosk')} className="w-full">
+          <Button size="kiosk" onClick={returnToWelcome} className="w-full">
             {t('common.done')}
           </Button>
         </div>

@@ -19,6 +19,7 @@ async function verifyForCheckout(page: Page, r: { email: string; bookingId: stri
 
 test('check-out with a room charge: summary, demo payment, done, auto-return', async ({ page }) => {
   const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1, roomCharge: 28 });
+  await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ar', url: 'http://localhost:3000' }]);
   await page.clock.install();
   await verifyForCheckout(page, r);
   await expect(page.getByTestId('room-number')).toHaveText(/^\d{3}$/);
@@ -37,6 +38,7 @@ test('check-out with a room charge: summary, demo payment, done, auto-return', a
 
   await page.clock.fastForward('00:11');
   await expect(page).toHaveURL(/\/kiosk$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   await verifyForCheckout(page, r);
   await expect(page.getByRole('alert').filter({ hasText: en.errors.already_checked_out })).toBeVisible();

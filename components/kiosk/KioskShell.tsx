@@ -21,24 +21,32 @@ export function useKioskBack(handler: BackHandler): void {
 }
 
 /**
+ * Ends the guest's kiosk session, resets the language to English and shows
+ * Welcome, so the next guest never inherits the previous guest's session or
+ * language. Used by idle expiry, Done, auto-return and "session ended".
+ */
+export function useReturnToWelcome(): () => void {
+  const router = useRouter();
+  return useCallback(() => {
+    void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true });
+    setLocale('en');
+    router.replace('/kiosk');
+    router.refresh();
+  }, [router]);
+}
+
+/**
  * Wraps every /kiosk route: top bar everywhere except Welcome, and the idle
  * timeout (also not on Welcome). On expiry: end the guest session, reset the
  * language to English and return to Welcome.
  */
 export function KioskShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const isWelcome = pathname === '/kiosk';
   const [onBack, setOnBack] = useState<BackHandler>(null);
   const register = useCallback((h: BackHandler) => setOnBack(() => h), []);
 
-  const onExpire = useCallback(() => {
-    void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true });
-    setLocale('en');
-    router.replace('/kiosk');
-    router.refresh();
-  }, [router]);
-
+  const onExpire = useReturnToWelcome();
   const idle = useIdleTimer({ enabled: !isWelcome, onExpire });
 
   // Marks the shell as interactive (timers armed); e2e tests wait for this before faking time.

@@ -130,6 +130,20 @@ test('unknown room links are not found', async ({ page }) => {
   expect(res?.status()).toBe(404);
 });
 
+test('the done screen returns to welcome by itself, in English', async ({ page }) => {
+  const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
+  await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ar', url: 'http://localhost:3000' }]);
+  await page.clock.install();
+  await toKeycard(page, r);
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.getByRole('button', { name: k.simulate }).click();
+  await expect(page.getByTestId('room-number')).toBeVisible({ timeout: 10_000 });
+  await page.clock.fastForward('00:11');
+  await expect(page).toHaveURL(/\/kiosk$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+});
+
 test('Done ends the session', async ({ page }) => {
   const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
   await toKeycard(page, r);

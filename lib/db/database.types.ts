@@ -634,6 +634,10 @@ export type Database = {
         }
         Returns: Json
       }
+      register_lookup_attempt: {
+        Args: { p_keys: string[]; p_lock_seconds: number; p_max: number }
+        Returns: number
+      }
       reset_demo: { Args: { p_seed: Json }; Returns: number }
     }
     Enums: {

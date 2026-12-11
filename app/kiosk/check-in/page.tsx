@@ -2,9 +2,9 @@
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeycardSimulator, type CheckInSuccess } from '@/components/kiosk/KeycardSimulator';
-import { useKioskBack } from '@/components/kiosk/KioskShell';
+import { useKioskBack, useReturnToWelcome } from '@/components/kiosk/KioskShell';
 import { StayDetails } from '@/components/kiosk/StayDetails';
 import { useErrorText } from '@/components/kiosk/useErrorText';
 import { VerifyStep } from '@/components/kiosk/VerifyStep';
@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/Button';
 import { QrCodeClient } from '@/components/ui/QrCodeClient';
 import type { StaySummary } from '@/lib/db/reservations';
 import { kioskFetch } from '@/lib/kiosk/api';
+import { DONE_AUTO_RETURN_MS } from '@/lib/kiosk/config';
 
 type State =
   | { step: 'verify' }
@@ -28,6 +29,17 @@ export default function CheckInPage() {
   const router = useRouter();
   const errorText = useErrorText();
   const [state, setState] = useState<State>({ step: 'verify' });
+  const returnToWelcome = useReturnToWelcome();
+  const returnTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(returnTimer.current), []);
+  const returnToWelcomeIn = useCallback(
+    (ms: number) => {
+      window.clearTimeout(returnTimer.current);
+      // Scheduled from the handler (not an effect) so the return is guaranteed.
+      returnTimer.current = window.setTimeout(returnToWelcome, ms);
+    },
+    [returnToWelcome],
+  );
 
   const endSession = useCallback(() => kioskFetch('/api/kiosk/session', { method: 'DELETE' }), []);
   const leave = useCallback(
@@ -50,13 +62,12 @@ export default function CheckInPage() {
     const res = await kioskFetch<CheckInSuccess>('/api/kiosk/checkin', { method: 'POST' });
     if (!res.ok && res.error === 'session_expired') {
       setState({ step: 'error', message: errorText(res), leaving: true });
-      // Scheduled now (not in an effect) so the return is guaranteed.
-      window.setTimeout(() => void leave('/kiosk'), SESSION_EXPIRED_RETURN_MS);
+      returnToWelcomeIn(SESSION_EXPIRED_RETURN_MS);
     } else if (!res.ok && res.error !== 'network' && res.error !== 'server_error') {
       setState({ step: 'error', message: errorText(res), leaving: false });
     }
     return res;
-  }, [errorText, leave]);
+  }, [errorText, returnToWelcomeIn]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -75,7 +86,10 @@ export default function CheckInPage() {
       {state.step === 'keycard' ? (
         <KeycardSimulator
           onEncode={encode}
-          onDone={(result) => setState({ step: 'done', result })}
+          onDone={(result) => {
+            setState({ step: 'done', result });
+            returnToWelcomeIn(DONE_AUTO_RETURN_MS);
+          }}
           onCancel={() => void leave('/kiosk/home')}
         />
       ) : null}
@@ -88,6 +102,9 @@ export default function CheckInPage() {
               {t('kiosk.checkin.doneTitle', { firstName: state.result.firstName })}
             </h2>
             <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkin.doneIntro')}</p>
+            <p role="status" className="text-kiosk-small text-ink-muted">
+              {t('common.autoReturn')}
+            </p>
           </div>
           <div className="grid items-center gap-6 border-y border-ink py-6 sm:grid-cols-[1fr_auto]">
             <div className="flex flex-col gap-1">
@@ -101,7 +118,7 @@ export default function CheckInPage() {
               <p className="max-w-48 text-center text-kiosk-small text-ink-muted">{t('kiosk.checkin.roomLinkHint')}</p>
             </div>
           </div>
-          <Button size="kiosk" onClick={() => void leave('/kiosk')} className="w-full">
+          <Button size="kiosk" onClick={returnToWelcome} className="w-full">
             {t('common.done')}
           </Button>
         </div>
