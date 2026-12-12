@@ -2,7 +2,8 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { NavLink } from '@/components/kiosk/NavLink';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
-import { Placeholder } from '@/components/ui/Placeholder';
+import Image from 'next/image';
+import { PHOTOS } from '@/lib/photos';
 import { listUpcomingEvents } from '@/lib/db/events';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
@@ -17,23 +18,25 @@ export default async function PlaygroundPage() {
     <div className="flex flex-col gap-8">
       <LiveRefresh topic={EVENTS_TOPIC} />
       <div className="flex flex-col gap-3">
-        <h1 className="text-sign font-bold">{t('title')}</h1>
+        <h1 className="text-sign">{t('title')}</h1>
         <p className="text-kiosk-body text-ink-muted">{t('intro')}</p>
       </div>
       {events.length === 0 ? (
-        <p className="border-t border-ink py-6 text-kiosk-body text-ink-muted">{t('empty')}</p>
+        <p className="rounded-tile border-3 border-ink bg-white p-6 text-kiosk-body">{t('empty')}</p>
       ) : (
-        <ul className="flex flex-col border-t border-ink">
+        <ul className="flex flex-col gap-4">
           {events.map((e) => (
-            <li key={e.id} className="border-b border-hairline">
+            <li key={e.id} className="hv flex">
               <NavLink
                 href={`/kiosk/playground/${e.id}`}
                 dir="forward"
-                className="flex min-h-14 gap-5 py-5 transition-colors duration-150 active:bg-surface hover:bg-surface"
+                className="press press-tile flex min-h-14 flex-1 gap-5 rounded-tile bg-white p-3 pe-5"
               >
-                <Placeholder className="aspect-square w-[clamp(5.5rem,14vw,8rem)] shrink-0 text-xs" />
-                <span className="flex min-w-0 flex-col gap-2">
-                  <span className="text-kiosk-body font-semibold">{e.title}</span>
+                <span className="relative aspect-square w-[clamp(5.5rem,14vw,8rem)] shrink-0 overflow-hidden rounded-[16px] border-2 border-ink">
+                  <Image src={PHOTOS.rooftop.src500} alt="" fill sizes="128px" className="object-cover" />
+                </span>
+                <span className="flex min-w-0 flex-col justify-center gap-2">
+                  <span className="font-display text-kiosk-body font-extrabold">{e.title}</span>
                   <span className="text-kiosk-small text-ink-muted">
                     {format.dateTime(new Date(e.startsAt), EVENT_TIME_FORMAT)}
                     {e.venue ? `, ${e.venue}` : null}

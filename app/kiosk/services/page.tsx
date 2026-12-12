@@ -12,6 +12,8 @@ import type { ServiceRequest } from '@/lib/db/requests';
 import { kioskFetch } from '@/lib/kiosk/api';
 import { REQUEST_ITEMS, type RequestCategory } from '@/lib/rules/requests';
 import { KioskPage } from '@/components/kiosk/KioskPage';
+import Image from 'next/image';
+import { PHOTOS } from '@/lib/photos';
 
 type Draft = { category: RequestCategory; quantity: number; notes: string };
 type State =
@@ -95,7 +97,10 @@ export default function ServicesPage() {
   return (
     <KioskPage>
     <div className="flex flex-col gap-8">
-      <h1 className="text-sign font-bold">{t('title')}</h1>
+      <div className="relative -mx-[clamp(1.5rem,4vw,3.5rem)] -mt-2 h-[150px] overflow-hidden border-y-3 border-ink">
+        <Image src={PHOTOS.towels.src960} alt="" fill sizes="100vw" className="object-cover" preload />
+      </div>
+      <h1 className="text-sign">{t('title')}</h1>
 
       {state.step === 'item' ? (
         <ItemGrid
@@ -141,7 +146,7 @@ export default function ServicesPage() {
       {state.step === 'summary' ? (
         <section className="flex flex-col gap-8">
           <h2 className={stepTitle}>{t('summaryTitle')}</h2>
-          <dl data-testid="request-summary" className="flex flex-col border-t border-ink">
+          <dl data-testid="request-summary" className="flex flex-col rounded-card border-3 border-ink bg-cream px-6 py-2 shadow-slab">
             <div className="flex flex-col gap-1 border-b border-hairline py-4">
               <dt className="text-kiosk-small text-ink-muted">{t('item')}</dt>
               <dd className="text-kiosk-body font-semibold">
@@ -178,7 +183,7 @@ export default function ServicesPage() {
             </div>
           </dl>
           {state.error ? (
-            <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body text-status-cancelled">
+            <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body font-bold">
               {state.error}
             </p>
           ) : null}

@@ -35,6 +35,7 @@ test('asks for a scan, then shows the room number and the room-page QR; Done end
   await verifyManually(page, stay);
 
   await expect(page.getByText(ri.roomLabel.replace('{room}', roomNumber), { exact: true })).toBeVisible();
+  await expect(page.getByTestId('room-block')).toHaveCSS('background-color', 'rgb(251, 206, 129)');
   const qr = page.getByRole('img', { name: en.kiosk.checkin.roomLinkLabel });
   await expect(qr).toBeVisible();
   await expect(qr).toHaveAttribute('data-qr-payload', new RegExp(`/room/${roomToken}$`));

@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { NOTES_MAX, REQUEST_CATEGORIES, REQUEST_ITEMS, type RequestCategory } from '@/lib/rules/requests';
 
-const stepTitle = 'text-kiosk-title font-semibold';
+const stepTitle = 'text-kiosk-title';
 
 /** Step 1: the six things a guest can ask for. */
 export function ItemGrid({ onPick }: { onPick: (c: RequestCategory) => void }) {
@@ -18,9 +18,9 @@ export function ItemGrid({ onPick }: { onPick: (c: RequestCategory) => void }) {
             <button
               type="button"
               onClick={() => onPick(c)}
-              className="flex min-h-28 w-full flex-col items-start justify-center gap-1 border border-hairline bg-paper p-5 text-start transition-colors duration-150 active:bg-surface hover:bg-surface"
+              className="press press-sm flex min-h-28 w-full flex-col items-start justify-center gap-1 rounded-button bg-white p-5 text-start"
             >
-              <span className="text-kiosk-body font-semibold">{t(`items.${c}.label`)}</span>
+              <span className="text-kiosk-body font-bold">{t(`items.${c}.label`)}</span>
               <span className="text-kiosk-small text-ink-muted">{t(`items.${c}.hint`)}</span>
             </button>
           </li>
@@ -45,8 +45,8 @@ export function QuantityStep({
   const t = useTranslations('kiosk.services');
   const range = REQUEST_ITEMS[category].quantity!;
   const stepper =
-    'inline-flex size-16 items-center justify-center rounded-control border border-ink text-kiosk-title font-semibold ' +
-    'transition-colors duration-150 active:bg-surface hover:bg-surface disabled:opacity-40 disabled:cursor-not-allowed';
+    'press press-sm inline-flex size-[76px] items-center justify-center rounded-full bg-butter font-display text-kiosk-title font-extrabold ' +
+    'disabled:cursor-not-allowed disabled:opacity-40';
   return (
     <section className="flex flex-col gap-8">
       <h2 className={stepTitle}>{t('quantityTitle')}</h2>
@@ -55,7 +55,7 @@ export function QuantityStep({
         <button type="button" className={stepper} aria-label={t('decrease')} disabled={value <= range.min} onClick={() => onChange(value - 1)}>
           −
         </button>
-        <output data-testid="quantity" aria-live="polite" className="min-w-16 text-center text-sign font-bold tabular-nums">
+        <output data-testid="quantity" aria-live="polite" className="min-w-20 text-center font-display text-sign font-extrabold tabular-nums">
           {value}
         </output>
         <button type="button" className={stepper} aria-label={t('increase')} disabled={value >= range.max} onClick={() => onChange(value + 1)}>
@@ -89,7 +89,7 @@ export function NotesStep({
     <section className="flex flex-col gap-6">
       <h2 className={stepTitle}>{t('notesTitle')}</h2>
       <div className="flex flex-col gap-2">
-        <label htmlFor="request-notes" className="text-kiosk-body font-semibold">
+        <label htmlFor="request-notes" className="text-kiosk-body font-bold">
           {t('notesLabel')} {required ? null : <span className="font-normal text-ink-muted">({t('notesOptional')})</span>}
         </label>
         <textarea
@@ -102,10 +102,10 @@ export function NotesStep({
           aria-describedby={showRequired ? 'request-notes-error' : undefined}
           placeholder={t(`notesPlaceholder.${category}`)}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full rounded-control border border-ink p-4 text-kiosk-body"
+          className="w-full rounded-input border-3 border-ink bg-white p-4 text-kiosk-body aria-[invalid=true]:border-danger"
         />
         {showRequired ? (
-          <p id="request-notes-error" role="alert" className="text-kiosk-small text-status-cancelled">
+          <p id="request-notes-error" role="alert" className="rounded-xl border-2 border-peach bg-white px-3 py-1.5 text-kiosk-small font-bold">
             {t('notesRequired')}
           </p>
         ) : null}

@@ -34,6 +34,8 @@ async function openServices(page: Page) {
 test('request towels: item, quantity, notes, verify, summary, sent; then verified once per visit', async ({ page }) => {
   const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
   await openServices(page);
+  await expect(page.getByRole('heading', { name: 'Hotel help', level: 1 })).toBeVisible();
+  await expect(page.locator('img[src*="towels"]')).toBeVisible();
   await page.getByRole('button', { name: s.items.towels.label }).click();
   await expect(page.getByRole('heading', { name: s.quantityTitle })).toBeVisible();
   await expect(page.getByTestId('quantity')).toHaveText('2');

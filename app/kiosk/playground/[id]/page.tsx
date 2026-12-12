@@ -3,7 +3,8 @@ import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
 import { PlaygroundBack, ReminderAction } from '@/components/kiosk/playground/ReminderAction';
 import { buttonClass } from '@/components/ui/Button';
-import { Placeholder } from '@/components/ui/Placeholder';
+import Image from 'next/image';
+import { PHOTOS } from '@/lib/photos';
 import { QrCode } from '@/components/ui/QrCode';
 import { getEvent } from '@/lib/db/events';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
@@ -34,21 +35,23 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
 
   const ended = isEventEnded(event, new Date());
   const canRegister = !ended && event.registrationUrl && event.availability !== 'full';
-  const row = 'flex flex-col gap-1 border-b border-hairline py-4';
+  const row = 'flex flex-col gap-1 border-b-2 border-ink/15 py-4 last:border-b-0';
   const label = 'text-kiosk-small text-ink-muted';
 
   return (
     <KioskPage>
     <article className="flex flex-col gap-8">
       <LiveRefresh topic={EVENTS_TOPIC} />
-      <Placeholder className="aspect-[2/1] w-full" />
+      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-card border-3 border-ink">
+        <Image src={PHOTOS.rooftop.src960} alt="" fill sizes="100vw" className="object-cover" preload />
+      </div>
       <div className="flex flex-col items-start gap-3">
         <SampleBadge event={event} />
-        <h1 className="text-sign font-bold">{event.title}</h1>
+        <h1 className="text-sign">{event.title}</h1>
         {event.description ? <p className="text-kiosk-body whitespace-pre-wrap">{event.description}</p> : null}
       </div>
 
-      <dl className="flex flex-col border-t border-ink">
+      <dl className="flex flex-col rounded-tile border-3 border-ink bg-white px-6 py-1">
         <div className={row}>
           <dt className={label}>{t('when')}</dt>
           <dd className="text-kiosk-body font-semibold">{format.dateTime(new Date(event.startsAt), EVENT_TIME_FORMAT)}</dd>
@@ -84,11 +87,11 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
       )}
 
       {canRegister ? (
-        <section aria-labelledby="register-h" className="flex flex-col gap-4 border-t border-ink pt-6">
-          <h2 id="register-h" className="text-kiosk-title font-semibold">
+        <section aria-labelledby="register-h" className="flex flex-col gap-4 rounded-tile border-3 border-ink bg-butter p-6">
+          <h2 id="register-h" className="text-kiosk-title">
             {t('register')}
           </h2>
-          <p className="text-kiosk-body text-ink-muted">{t('registerHint')}</p>
+          <p className="text-kiosk-body">{t('registerHint')}</p>
           <div className="flex flex-wrap items-center gap-6">
             <QrCode value={event.registrationUrl!} label={t('register')} size={200} />
             <p className="min-w-0 flex-1 text-kiosk-small break-all">{event.registrationUrl}</p>

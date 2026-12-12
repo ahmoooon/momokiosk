@@ -69,6 +69,7 @@ test('the list shows upcoming events with fee and availability, and hides ended 
   await expect(card).toContainText('MYR 45.00');
   await expect(card).toContainText(p.availability.limited);
   await expect(page.getByText('[e2e] Ended yoga')).toHaveCount(0);
+  await expect(card.locator('img')).toHaveAttribute('src', /rooftop/);
 });
 
 test('Remind me verifies in place, saves once, and the room page lists the event', async ({ page }) => {
