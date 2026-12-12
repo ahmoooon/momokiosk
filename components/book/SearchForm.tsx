@@ -8,7 +8,7 @@ import { stayQuery } from '@/lib/book-params';
 import { validateStay } from '@/lib/db/stay-rules';
 import { addDays, klToday } from '@/lib/time';
 
-const input = 'min-h-11 rounded-control border border-ink bg-paper px-3 text-base';
+const input = 'min-h-11 rounded-input border-3 border-ink bg-white px-3 text-base';
 
 export function SearchForm({ initial }: { initial?: { arrival: string; departure: string; guests: number } }) {
   const t = useTranslations();
@@ -33,25 +33,25 @@ export function SearchForm({ initial }: { initial?: { arrival: string; departure
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4 border border-ink p-5" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`} className="text-lg font-semibold">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-card border-3 border-ink bg-cream p-5 shadow-slab sm:p-6" aria-labelledby={`${id}-h`}>
+      <h2 id={`${id}-h`} className="text-2xl">
         {t('book.search.heading')}
       </h2>
       <div className="grid gap-4 sm:grid-cols-[1fr_1fr_8rem_auto] sm:items-end">
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-a`} className="text-sm font-medium">
+          <label htmlFor={`${id}-a`} className="text-sm font-bold">
             {t('book.search.arrival')}
           </label>
           <input id={`${id}-a`} type="date" min={today} value={arrival} onChange={(e) => setArrival(e.target.value)} className={input} />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-d`} className="text-sm font-medium">
+          <label htmlFor={`${id}-d`} className="text-sm font-bold">
             {t('book.search.departure')}
           </label>
           <input id={`${id}-d`} type="date" min={arrival || today} value={departure} onChange={(e) => setDeparture(e.target.value)} className={input} />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-g`} className="text-sm font-medium">
+          <label htmlFor={`${id}-g`} className="text-sm font-bold">
             {t('book.search.guests')}
           </label>
           <select id={`${id}-g`} value={guests} onChange={(e) => setGuests(e.target.value)} className={input}>
@@ -65,7 +65,7 @@ export function SearchForm({ initial }: { initial?: { arrival: string; departure
         <Button type="submit">{t('book.search.submit')}</Button>
       </div>
       {error ? (
-        <p role="alert" className="text-status-cancelled">
+        <p role="alert" className="text-danger">
           {error}
         </p>
       ) : null}

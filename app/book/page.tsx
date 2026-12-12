@@ -1,22 +1,32 @@
 import { getTranslations } from 'next-intl/server';
 import { RoomTypeCard } from '@/components/book/RoomTypeCard';
 import { SearchForm } from '@/components/book/SearchForm';
+import Image from 'next/image';
 import { listRoomTypes } from '@/lib/db/availability';
+import { PHOTOS } from '@/lib/photos';
+
+const TONES = ['bg-butter', 'bg-sage', 'bg-peach'];
 
 export default async function BookHome() {
   const [t, types] = await Promise.all([getTranslations('book'), listRoomTypes()]);
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex max-w-2xl flex-col gap-3">
-        <h1 className="text-4xl font-bold sm:text-5xl">{t('title')}</h1>
-        <p className="text-lg text-ink-muted">{t('intro')}</p>
+      <div className="relative -mx-6 -mt-10 overflow-hidden border-b-3 border-ink bg-ink text-cream sm:mx-0 sm:mt-0 sm:rounded-card sm:border-3">
+        <Image src={PHOTOS.skyline.src960} alt={PHOTOS.skyline.alt} fill sizes="(min-width: 72rem) 72rem, 100vw" className="object-cover" preload />
+        <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/40 to-ink/10" />
+        <div className="relative flex min-h-80 max-w-2xl flex-col justify-end gap-3 p-6 pb-20 sm:p-10 sm:pb-24">
+          <h1 className="text-4xl sm:text-6xl">{t('title')}</h1>
+          <p className="text-lg">{t('intro')}</p>
+        </div>
       </div>
-      <SearchForm />
+      <div className="relative z-10 -mt-24 sm:mx-6">
+        <SearchForm />
+      </div>
       <section className="flex flex-col gap-4">
-        <h2 className="border-b border-ink pb-3 text-xl font-semibold">{t('roomTypesHeading')}</h2>
+        <h2 className="text-3xl">{t('roomTypesHeading')}</h2>
         <div className="grid gap-4 md:grid-cols-3">
-          {types.map((offer) => (
-            <RoomTypeCard key={offer.id} offer={offer} />
+          {types.map((offer, i) => (
+            <RoomTypeCard key={offer.id} offer={offer} tone={TONES[i] ?? 'bg-cream'} />
           ))}
         </div>
       </section>

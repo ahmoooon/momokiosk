@@ -11,7 +11,7 @@ import { stayQuery, type StayParams } from '@/lib/book-params';
 
 const nameSchema = z.string().trim().min(1).max(80);
 const emailSchema = z.string().trim().max(254).pipe(z.email());
-const input = 'min-h-11 rounded-control border border-ink bg-paper px-3 text-base';
+const input = 'min-h-11 rounded-input border-3 border-ink bg-white px-3 text-base';
 
 export function DetailsForm({ stay, roomTypeId, totalMyr }: { stay: StayParams; roomTypeId: string; totalMyr: number }) {
   const t = useTranslations();
@@ -54,11 +54,11 @@ export function DetailsForm({ stay, roomTypeId, totalMyr }: { stay: StayParams; 
   return (
     <div className="flex flex-col gap-6">
       <section aria-labelledby={`${id}-h`} className="flex flex-col gap-4">
-        <h2 id={`${id}-h`} className="text-lg font-semibold">
+        <h2 id={`${id}-h`} className="text-2xl">
           {t('book.details.title')}
         </h2>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-n`} className="text-sm font-medium">
+          <label htmlFor={`${id}-n`} className="text-sm font-bold">
             {t('book.details.name')}
           </label>
           <input id={`${id}-n`} autoComplete="off" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} aria-describedby={`${id}-nh`} className={input} />
@@ -67,7 +67,7 @@ export function DetailsForm({ stay, roomTypeId, totalMyr }: { stay: StayParams; 
           </p>
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${id}-e`} className="text-sm font-medium">
+          <label htmlFor={`${id}-e`} className="text-sm font-bold">
             {t('book.details.email')}
           </label>
           <input id={`${id}-e`} type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} aria-describedby={`${id}-eh`} className={input} />

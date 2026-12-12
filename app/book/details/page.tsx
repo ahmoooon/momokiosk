@@ -16,7 +16,7 @@ export default async function Details({ searchParams }: PageProps<'/book/details
   if (!stay || !type || validateStay(stay, klToday(), type.capacity)) {
     return (
       <div className="flex flex-col items-start gap-4">
-        <p role="alert" className="text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 font-bold">
           {t('invalidLink')}
         </p>
         <ButtonLink href="/book">{t('startAgain')}</ButtonLink>
@@ -27,7 +27,7 @@ export default async function Details({ searchParams }: PageProps<'/book/details
   const total = Math.round(type.demoRateMyr * nights * 100) / 100;
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-4xl font-bold">{t('details.pageTitle')}</h1>
+      <h1 className="text-4xl">{t('details.pageTitle')}</h1>
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_24rem]">
         <DetailsForm stay={stay} roomTypeId={type.id} totalMyr={total} />
         <BookingSummary

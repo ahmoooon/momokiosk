@@ -14,13 +14,15 @@ async function search(page: Page, arrival: string, departure: string, guests: st
   await page.getByRole('button', { name: en.book.search.submit }).click();
 }
 
-test('the booking home shows three placeholder room types with demo rates', async ({ page }) => {
+test('the booking home shows the skyline and three colour-block room types with demo rates', async ({ page }) => {
   await page.goto('/book');
+  await expect(page.locator('img[src*="skyline"]')).toBeVisible();
   const cards = page.getByRole('article');
   await expect(cards).toHaveCount(3);
-  for (const card of await cards.all()) {
-    await expect(card).toContainText(en.common.placeholderPhoto);
+  const fills = ['rgb(251, 206, 129)', 'rgb(148, 164, 151)', 'rgb(245, 155, 126)'];
+  for (const [i, card] of (await cards.all()).entries()) {
     await expect(card).toContainText(en.book.demoRate);
+    await expect(card.getByTestId('room-type-block')).toHaveCSS('background-color', fills[i]);
   }
 });
 

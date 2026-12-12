@@ -18,7 +18,7 @@ export default async function SelectRoom({ searchParams }: PageProps<'/book/sele
   if (!stay || problem) {
     return (
       <div className="flex flex-col gap-6">
-        <p role="alert" className="text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 font-bold">
           {stay && problem ? t(`errors.${problem}`) : t('book.invalidLink')}
         </p>
         <SearchForm initial={stay ?? undefined} />
@@ -32,7 +32,7 @@ export default async function SelectRoom({ searchParams }: PageProps<'/book/sele
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-bold">{t('book.select.title')}</h1>
+          <h1 className="text-4xl">{t('book.select.title')}</h1>
           <p className="text-ink-muted">
             {t('book.select.stay', {
               nights,
@@ -47,19 +47,19 @@ export default async function SelectRoom({ searchParams }: PageProps<'/book/sele
         </Link>
       </div>
       {param(sp, 'error') === 'no_availability' ? (
-        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 font-bold">
           {t('book.select.soldOutBetweenSteps')}
         </p>
       ) : null}
       <div className="grid gap-4 md:grid-cols-3">
-        {offers.map((offer) => {
+        {offers.map((offer, i) => {
           const fits = stay.guests <= offer.capacity;
           const total = offer.demoRateMyr * nights;
           return (
-            <RoomTypeCard key={offer.id} offer={offer}>
-              <div className="flex flex-col gap-3 border-t border-hairline pt-4">
+            <RoomTypeCard key={offer.id} offer={offer} tone={['bg-butter', 'bg-sage', 'bg-peach'][i] ?? 'bg-cream'}>
+              <div className="flex flex-col gap-3 border-t-2 border-ink/15 pt-4">
                 <p className="flex justify-between gap-2">
-                  <span className={offer.available > 0 ? 'font-medium' : 'font-medium text-status-cancelled'}>
+                  <span className={offer.available > 0 ? 'font-bold' : 'font-bold text-danger'}>
                     {offer.available > 0 ? t('book.select.left', { count: offer.available }) : t('book.select.soldOut')}
                   </span>
                   <span className="tabular-nums">{t('book.select.total', { total: format.number(total, MONEY_FORMAT) })}</span>

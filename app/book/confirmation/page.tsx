@@ -20,8 +20,8 @@ export default async function Confirmation() {
   }
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-4xl font-bold sm:text-5xl">{t('confirmation.title')}</h1>
-      <div className="grid items-start gap-8 md:grid-cols-[1fr_auto]">
+      <h1 className="text-4xl sm:text-5xl">{t('confirmation.title')}</h1>
+      <div className="booking-card grid items-start gap-8 rounded-card border-3 border-ink bg-cream p-6 shadow-slab sm:p-8 md:grid-cols-[1fr_auto]">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">
             <p className="text-sm text-ink-muted">{t('confirmation.bookingId')}</p>
@@ -29,7 +29,7 @@ export default async function Confirmation() {
               {booking.bookingId}
             </p>
           </div>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t border-hairline pt-4">
+          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t-[2.5px] border-ink pt-4">
             <dt className="text-ink-muted">{t('details.roomType')}</dt>
             <dd>{booking.roomTypeName}</dd>
             <dt className="text-ink-muted">{t('confirmation.room')}</dt>
@@ -49,7 +49,7 @@ export default async function Confirmation() {
             <dd className="tabular-nums">MYR {format.number(booking.roomTotalMyr, MONEY_FORMAT)}</dd>
           </dl>
         </div>
-        <div className="flex flex-col items-center gap-3 border border-ink p-4">
+        <div className="flex rotate-2 flex-col items-center gap-3 rounded-tile border-3 border-ink bg-butter p-4 shadow-small">
           <QrCode value={booking.qrToken} label={t('confirmation.qrLabel')} size={240} />
           <p className="max-w-60 text-center text-sm">{t('confirmation.showQr')}</p>
         </div>

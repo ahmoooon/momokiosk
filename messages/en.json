@@ -8,8 +8,6 @@
     "retry": "Try again",
     "cancel": "Cancel",
     "loading": "Loading…",
-    "placeholderPhoto": "PLACEHOLDER – awaiting approved photo",
-    "logoPlaceholder": "MoMo’s logo – placeholder until the handwritten logo is supplied",
     "chooseLanguageTitle": "Choose a language",
     "status": {
       "confirmed": "Confirmed",
@@ -475,7 +473,8 @@
       "bookAnother": "Book another stay"
     },
     "invalidLink": "This link is missing some details. Please start again.",
-    "startAgain": "Start again"
+    "startAgain": "Start again",
+    "photoCredits": "Photo credits"
   },
   "payment": {
     "heading": "Payment method",
@@ -520,5 +519,11 @@
     "live": {
       "paused": "Live updates paused — reconnecting"
     }
+  },
+  "credits": {
+    "title": "Photo credits",
+    "intro": "Stand-in photos from Wikimedia Commons, used until MoMo’s own photos arrive.",
+    "by": "Photo: {author}",
+    "source": "Source"
   }
 }
