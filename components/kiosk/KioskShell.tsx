@@ -112,16 +112,10 @@ export function KioskShell({ children }: { children: ReactNode }) {
   }, [end, router]);
   const idle = useIdleTimer({ enabled: !isStart || locale !== 'en', onExpire });
 
-  // Marks the shell as interactive (timers armed); e2e tests wait for this before faking time.
-  const rootRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    rootRef.current?.setAttribute('data-hydrated', 'true');
-  }, []);
-
   return (
     <GuestContext.Provider value={guestState}>
       <BackContext.Provider value={register}>
-        <div ref={rootRef} className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+        <div className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
           {isStart ? null : (
             <TopBar
               onBack={onBack ?? undefined}

@@ -420,6 +420,11 @@
   animation-name: vt-fade, page-from-end;
 }
 
+/* Loading shell: hidden for the first 300 ms so a fast page never flashes it. */
+.appear-late {
+  animation: 200ms var(--ease-enter) 300ms both vt-fade;
+}
+
 /* Reduced motion: loops stop, travel becomes a fade, press feedback stays. */
 @media (prefers-reduced-motion: reduce) {
   .enter {

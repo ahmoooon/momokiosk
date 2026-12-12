@@ -46,3 +46,22 @@ test('a tap right after a page slides in still lands', async ({ page }) => {
   await page.getByRole('button', { name: en.kiosk.services.items.towels.label }).click({ timeout: 2000 });
   await expect(page.getByTestId('quantity')).toBeVisible();
 });
+
+test('a tap leaves the old screen at once, even while the next page is still on its way', async ({ page }) => {
+  // Hold the full page response for 1.5 s; prefetches pass straight through.
+  await page.route(
+    (url) => url.pathname === '/kiosk/services',
+    async (route) => {
+      const h = route.request().headers();
+      const prefetch = h['next-router-prefetch'] || h['next-router-segment-prefetch'];
+      if (h.rsc && !prefetch) await new Promise((r) => setTimeout(r, 1500));
+      await route.continue();
+    },
+  );
+  await page.goto('/kiosk');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.services) }).click();
+  await expect(page.getByTestId('tile-grid')).toBeHidden({ timeout: 500 });
+  await expect(page.getByRole('button', { name: en.kiosk.services.items.towels.label })).toBeVisible();
+});
