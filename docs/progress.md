@@ -4,7 +4,7 @@
 |---|---|
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
-| M3 City | started 2026-12-13: design drafted; blocked on Google Maps key (403 ACCESS_DENIED on places.googleapis.com) |
+| M3 City | in progress 2026-12-13: design approved, locations confirmed, plan `docs/superpowers/plans/2026-12-13-m3-city.md` |
 | M4 Ask MoMo AI | not started |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
@@ -95,7 +95,7 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Logo, room photos, room-type copy and rates are labelled placeholders.
 - Payments are a demo only (always succeed, no card data).
 - The keycard is simulated (no NFC).
-- `HOTEL_PLACE_ID`, `HOTEL_LAT`, `HOTEL_LNG` are empty until M3.
+- `HOTEL_PLACE_ID`, `HOTEL_LAT`, `HOTEL_LNG` set by the user on 2026-12-13 (local and Vercel).
 
 ## What the user supplies next
 - The team's handwritten logo, approved photos, the real room types, rates and descriptions (any time; placeholders until then).
@@ -106,3 +106,10 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Grab's developer portal (https://developer.grab.com/docs/) lists only the Farefeed API under Rides; it documents no passenger deep link that prefills pickup or drop-off.
 - `grab://open?screenType=BOOKING&dropOffLatitude=…` appears only in unofficial code (https://github.com/Sp4ck0/phamlab-website/pull/326), undocumented.
 - Result: unsupported officially. M3 uses the brief's fallback: official link, the destination written out, step-by-step instructions, separate App Store and Google Play QR codes. Never auto-book.
+
+## M3 verification (2026-12-13, one call each)
+
+- Hotel (confirmed by the user): MoMo's Kuala Lumpur, 316 Jalan Tuanku Abdul Rahman, Chow Kit, 50100 Kuala Lumpur. Place ID `ChIJD28Z7k9JzDERoNpbPCQ3Iwo`, 3.1604674, 101.6969144.
+- Airports (confirmed): KLIA T1 `ChIJw_aELYe_zTERW_kdoxnF2zE` (2.75427, 101.70466); KLIA T2 `ChIJd15z4ZW_zTERZcqP9BDPhvo` (2.74471, 101.68521); Subang, Sultan Abdul Aziz Shah Airport `ChIJr03Y-mlOzDERlMh7TQEFEvM` (3.12816, 101.55232). Google files the KLIA picks as the terminal rail stations inside each terminal.
+- KL transit: covered. Hotel to KLIA T1: walk, KL Monorail, walk, KLIA Ekspres; 72 min, 63 km.
+- Cycling: Routes API returns no bicycle route hotel to KLCC, so there is no Cycle tab (brief: "cycling only if supported").
