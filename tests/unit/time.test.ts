@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, klToday, nightsBetween } from '../../lib/time.ts';
+import { addDays, isoToKlLocal, klLocalToIso, klToday, nightsBetween } from '../../lib/time.ts';
 
 describe('KL time helpers', () => {
   it('rolls to the next KL date at 16:00 UTC', () => {
@@ -11,5 +11,10 @@ describe('KL time helpers', () => {
   });
   it('counts nights between two dates', () => {
     expect(nightsBetween('2026-12-07', '2026-12-09')).toBe(2);
+  });
+  it('converts KL local time to UTC and back', () => {
+    expect(klLocalToIso('2026-12-12T18:30')).toBe('2026-12-12T10:30:00.000Z');
+    expect(klLocalToIso('2026-12-12T03:15')).toBe('2026-12-11T19:15:00.000Z');
+    expect(isoToKlLocal('2026-12-11T19:15:00.000Z')).toBe('2026-12-12T03:15');
   });
 });

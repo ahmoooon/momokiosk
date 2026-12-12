@@ -1,8 +1,8 @@
 import { missingEnvNames } from '../env.ts';
 import { seedBookingId } from '../ids/booking-id.ts';
 import { seedToken } from '../ids/tokens.ts';
-import { addDays, nightsBetween } from '../time.ts';
-import type { ReservationStatus } from './status.ts';
+import { addDays, klLocalToIso, nightsBetween } from '../time.ts';
+import type { ReservationStatus, WorkStatus } from './status.ts';
 
 /**
  * Pure demo-seed builder (spec §6.13). Dates are relative to `today` (KL), IDs
@@ -58,7 +58,34 @@ export type SeedOrder = {
   total_myr: number;
   items: { name_snapshot: string; unit_price_myr: number; quantity: number }[];
 };
-export type Seed = { room_types: SeedRoomType[]; rooms: SeedRoom[]; reservations: SeedReservation[]; orders: SeedOrder[] };
+// Moves to lib/rules/requests.ts in Task 3 of the M2 plan.
+type RequestCategory = 'towels' | 'water' | 'toiletries' | 'housekeeping' | 'maintenance' | 'other';
+export type SeedEvent = {
+  title: string;
+  description: string;
+  venue: string;
+  starts_at: string;
+  ends_at: string | null;
+  fee_myr: number | null;
+  requirements: string | null;
+  registration_url: string | null;
+  availability: 'open' | 'limited' | 'full';
+};
+export type SeedRequest = {
+  booking_id: string;
+  category: RequestCategory;
+  quantity: number | null;
+  notes: string | null;
+  status: WorkStatus;
+};
+export type Seed = {
+  room_types: SeedRoomType[];
+  rooms: SeedRoom[];
+  reservations: SeedReservation[];
+  orders: SeedOrder[];
+  events: SeedEvent[];
+  service_requests: SeedRequest[];
+};
 
 const ROOM_TYPES: SeedRoomType[] = [
   {
@@ -177,10 +204,47 @@ export function buildSeed(o: { today: string; secret: string; demoGuests: DemoGu
     },
   ];
 
+  // Sample Playground events (spec M2 §6.9): visibly labelled, times relative to today in KL.
+  const at = (offset: number, hhmm: string) => klLocalToIso(`${addDays(o.today, offset)}T${hhmm}`);
+  const sample = 'Sample event for the demo. The real schedule will replace it.';
+  const venue = 'The Playground (placeholder venue)';
+  const event = (e: Partial<SeedEvent> & Pick<SeedEvent, 'title' | 'starts_at' | 'ends_at'>): SeedEvent => ({
+    description: sample,
+    venue,
+    fee_myr: null,
+    requirements: null,
+    registration_url: null,
+    availability: 'open',
+    ...e,
+  });
+  const events: SeedEvent[] = [
+    event({ title: 'Sample: Rooftop sunset session', starts_at: at(0, '18:30'), ends_at: at(0, '20:00') }),
+    event({
+      title: 'Sample: Batik painting workshop',
+      starts_at: at(1, '15:00'),
+      ends_at: at(1, '17:00'),
+      fee_myr: 45,
+      requirements: 'Ages 12+',
+      registration_url: 'https://example.com/register',
+      availability: 'limited',
+    }),
+    event({ title: 'Sample: Morning stretch', starts_at: at(2, '08:00'), ends_at: at(2, '09:00'), availability: 'full' }),
+    event({ title: 'Sample: Live acoustic night', starts_at: at(-1, '20:00'), ends_at: at(-1, '22:00') }),
+  ];
+
+  // Seed requests on fictional in-house booking #5 so the staff queue isn't empty; demo guests start with none.
+  const tom = reservations[4].booking_id;
+  const service_requests: SeedRequest[] = [
+    { booking_id: tom, category: 'towels', quantity: 2, notes: null, status: 'completed' },
+    { booking_id: tom, category: 'maintenance', quantity: null, notes: 'Air-con is noisy', status: 'in_progress' },
+  ];
+
   return {
     room_types: ROOM_TYPES.map((t) => ({ ...t, amenities: [...t.amenities] })),
     rooms: ROOMS.map((r) => ({ ...r })),
     reservations,
     orders,
+    events,
+    service_requests,
   };
 }

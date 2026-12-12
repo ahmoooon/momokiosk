@@ -1,10 +1,19 @@
 import { expect, test } from '@playwright/test';
+import { getServiceClient } from '../../lib/db/client.ts';
 import { createTestReservation, getReservationStatus } from './helpers/db.ts';
 import { en, loginAsStaff } from './helpers/staff.ts';
 
 // Runs last (the `reset` project depends on all others): leaves the DB on the seed set.
 test('Reset demo asks first, then restores exactly the seed set', async ({ page }) => {
   const extra = await createTestReservation({ status: 'confirmed', arrivalOffset: 30, departureOffset: 31 });
+  const db = getServiceClient();
+  // A staff-created (non-sample) event must survive the reset (M2 spec §6.9); teardown removes it.
+  const staffEvent = await db
+    .from('events')
+    .insert({ title: '[e2e] staff event', starts_at: new Date(Date.now() + 86_400_000).toISOString() })
+    .select('id')
+    .single();
+  expect(staffEvent.error).toBeNull();
   await loginAsStaff(page);
   const rows = page.getByRole('table').locator('tbody tr');
   const before = await rows.count();
@@ -23,4 +32,9 @@ test('Reset demo asks first, then restores exactly the seed set', async ({ page 
   await expect(rows).toHaveCount(12);
 
   await expect(getReservationStatus(extra.id)).rejects.toThrow();
+
+  const count = async (q: PromiseLike<{ count: number | null }>) => (await q).count;
+  expect(await count(db.from('events').select('id', { count: 'exact', head: true }).eq('is_sample', true))).toBe(4);
+  expect(await count(db.from('service_requests').select('id', { count: 'exact', head: true }))).toBe(2);
+  expect(await count(db.from('events').select('id', { count: 'exact', head: true }).eq('id', staffEvent.data!.id))).toBe(1);
 });

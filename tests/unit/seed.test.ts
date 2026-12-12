@@ -83,4 +83,26 @@ describe('buildSeed', () => {
     const other = buildSeed({ today, secret: 'y'.repeat(32), demoGuests });
     expect(other.reservations[0].booking_id).not.toBe(seed.reservations[0].booking_id);
   });
+
+  it('adds 4 sample events, one already ended, all titled "Sample:"', () => {
+    expect(seed.events).toHaveLength(4);
+    expect(seed.events.every((e) => e.title.startsWith('Sample: '))).toBe(true);
+    expect(seed.events.map((e) => [e.title, e.starts_at, e.ends_at, e.fee_myr, e.availability])).toEqual([
+      ['Sample: Rooftop sunset session', '2026-12-07T10:30:00.000Z', '2026-12-07T12:00:00.000Z', null, 'open'],
+      ['Sample: Batik painting workshop', '2026-12-08T07:00:00.000Z', '2026-12-08T09:00:00.000Z', 45, 'limited'],
+      ['Sample: Morning stretch', '2026-12-09T00:00:00.000Z', '2026-12-09T01:00:00.000Z', null, 'full'],
+      ['Sample: Live acoustic night', '2026-12-06T12:00:00.000Z', '2026-12-06T14:00:00.000Z', null, 'open'],
+    ]);
+    const batik = seed.events[1];
+    expect(batik.requirements).toBe('Ages 12+');
+    expect(batik.registration_url).toBe('https://example.com/register');
+  });
+
+  it('seeds two requests on booking #5 and none for the demo guests', () => {
+    const tom = seed.reservations[4].booking_id;
+    expect(seed.service_requests).toEqual([
+      { booking_id: tom, category: 'towels', quantity: 2, notes: null, status: 'completed' },
+      { booking_id: tom, category: 'maintenance', quantity: null, notes: 'Air-con is noisy', status: 'in_progress' },
+    ]);
+  });
 });

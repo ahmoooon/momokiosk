@@ -25,3 +25,18 @@ export function addDays(date: string, n: number): string {
 export function nightsBetween(arrival: string, departure: string): number {
   return Math.round((toUtcMs(departure) - toUtcMs(arrival)) / 86_400_000);
 }
+
+const KL_OFFSET_MS = 8 * 3_600_000; // Kuala Lumpur is UTC+8 all year (no DST).
+
+/** `'YYYY-MM-DDTHH:MM'` in KL time (as typed into a datetime-local input) → UTC ISO string. */
+export function klLocalToIso(local: string): string {
+  const [date, time] = local.split('T');
+  const [y, m, d] = date.split('-').map(Number);
+  const [h, mi] = time.split(':').map(Number);
+  return new Date(Date.UTC(y, m - 1, d, h, mi) - KL_OFFSET_MS).toISOString();
+}
+
+/** UTC ISO string → `'YYYY-MM-DDTHH:MM'` in KL time (for a datetime-local input). */
+export function isoToKlLocal(iso: string): string {
+  return new Date(new Date(iso).getTime() + KL_OFFSET_MS).toISOString().slice(0, 16);
+}
