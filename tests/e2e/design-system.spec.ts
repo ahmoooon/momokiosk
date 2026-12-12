@@ -65,3 +65,36 @@ test('a tap leaves the old screen at once, even while the next page is still on 
   await expect(page.getByTestId('tile-grid')).toBeHidden({ timeout: 500 });
   await expect(page.getByRole('button', { name: en.kiosk.services.items.towels.label })).toBeVisible();
 });
+
+/** When the last one-shot animation on the page (or inside `scope`) ends, in ms; loops are ignored. */
+function settleTime(page: import('@playwright/test').Page, scope?: string) {
+  return page.evaluate((sel) => {
+    const root = sel ? document.querySelector(sel) : document;
+    const anims = sel ? (root as Element).getAnimations({ subtree: true }) : document.getAnimations();
+    const ends = anims
+      .map((a) => a.effect!.getComputedTiming())
+      .filter((t) => t.iterations !== Infinity)
+      .map((t) => Number(t.delay) + Number(t.activeDuration));
+    return Math.max(0, ...ends);
+  }, scope);
+}
+
+test('screens settle within 300 ms of arriving, forward and back to the start', async ({ page }) => {
+  await page.goto('/kiosk/services');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.getByRole('link', { name: en.common.home }).click();
+  await expect(page.getByTestId('tile-grid')).toBeVisible();
+  expect(await settleTime(page)).toBeLessThanOrEqual(300);
+
+  await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.services) }).click();
+  await expect(page.getByRole('button', { name: en.kiosk.services.items.towels.label })).toBeVisible();
+  expect(await settleTime(page)).toBeLessThanOrEqual(300);
+});
+
+test('a start-screen sheet opens in one 300 ms move', async ({ page }) => {
+  await page.goto('/kiosk');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.getByRole('button', { name: new RegExp(en.kiosk.home.tiles.transport) }).click();
+  await expect(page.locator('dialog[open]')).toBeVisible();
+  expect(await settleTime(page, 'dialog[open]')).toBeLessThanOrEqual(300);
+});

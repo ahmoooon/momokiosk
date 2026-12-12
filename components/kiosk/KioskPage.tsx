@@ -18,7 +18,7 @@ export function KioskPage({ children }: { children: ReactNode }) {
     ref.current?.closest('.kiosk')?.setAttribute('data-hydrated', 'true');
   }, []);
   return (
-    <div ref={ref} className={`flex flex-1 flex-col ${dir ? `page-in-${dir}` : ''}`}>
+    <div ref={ref} data-arrival={dir ? 'nav' : 'load'} className={`flex flex-1 flex-col ${dir ? `page-in-${dir}` : ''}`}>
       {children}
     </div>
   );

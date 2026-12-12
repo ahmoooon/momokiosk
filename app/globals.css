@@ -84,9 +84,9 @@
   --t-menu-out: 0.14s;
   --t-swap: 0.32s;
   --t-swap-out: 0.15s;
-  --t-page: 0.38s;
-  --t-page-back: 0.3s;
-  --t-sheet: 0.38s;
+  --t-page: 0.3s;
+  --t-page-back: 0.26s;
+  --t-sheet: 0.3s;
   --t-sheet-out: 0.28s;
   --t-card: 0.34s;
 }

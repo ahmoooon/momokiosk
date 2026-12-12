@@ -494,6 +494,16 @@
     transform: rotate(-1.6deg) translateX(60px);
   }
 }
+/*
+ * Arriving by navigation (Home, End session, time-out): the page slide is the
+ * only motion. The choreography above plays on a cold load only, so a guest
+ * heading home never waits for it.
+ */
+:global([data-arrival="nav"]) .e,
+:global([data-arrival="nav"]) .slides,
+:global([data-arrival="nav"]) .sticker {
+  animation: none;
+}
 
 /* Full-screen sheet for unbuilt services and photo credits. */
 .sheet {
@@ -542,7 +552,6 @@
   gap: 16px;
   padding: 34px 36px;
   overflow-y: auto;
-  animation: rise-in 0.3s var(--ease-enter) 0.16s both;
 }
 .sheetBody h2 {
   margin: 0;

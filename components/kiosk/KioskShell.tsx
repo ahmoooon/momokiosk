@@ -9,7 +9,6 @@ import { kioskFetch } from '@/lib/kiosk/api';
 import { useIdleTimer } from '@/lib/kiosk/use-idle-timer';
 import { IdleWarning } from './IdleWarning';
 import { TopBar } from './TopBar';
-import { setNavDirection } from '@/lib/kiosk/nav-direction';
 
 type BackHandler = (() => void) | null;
 const BackContext = createContext<(handler: BackHandler) => void>(() => {});
@@ -57,7 +56,7 @@ export function useReturnToWelcome(): () => void {
   return useCallback(() => {
     end();
     setLocale('en');
-    setNavDirection('back');
+    // A reset for the next guest: no slide, so the start screen plays its entrance.
     router.replace('/kiosk');
     router.refresh();
   }, [router, end]);
@@ -122,7 +121,6 @@ export function KioskShell({ children }: { children: ReactNode }) {
               guest={guest}
               onEndGuest={() => {
                 end();
-                setNavDirection('back');
                 router.push('/kiosk');
               }}
               onHome={end}

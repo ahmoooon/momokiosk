@@ -75,6 +75,8 @@ test('request towels: item, quantity, notes, verify, summary, sent; then verifie
   await signedOut;
   await expect(page).toHaveURL(/\/kiosk$/);
   await expect(chip).toBeHidden();
+  // Ending the session resets the start screen for the next guest: its entrance plays again.
+  expect(await page.getByRole('heading', { level: 1 }).evaluate((h) => h.getAnimations().length)).toBeGreaterThan(0);
   await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.services) }).click();
   await page.getByRole('button', { name: s.items.housekeeping.label }).click();
   await page.getByRole('button', { name: s.next }).click();
