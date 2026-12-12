@@ -64,7 +64,7 @@ export function LiveRefresh({ topic, safetyMs = 20_000 }: { topic: string; safet
   }, [topic, safetyMs, router]);
 
   return paused ? (
-    <p data-testid="live-status" role="status" className="text-sm text-ink-muted">
+    <p data-testid="live-status" role="status" className="self-start rounded-full border-2 border-peach bg-white px-3 py-1 text-sm text-ink">
       {t('paused')}
     </p>
   ) : null;

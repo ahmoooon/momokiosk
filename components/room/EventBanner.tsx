@@ -36,7 +36,7 @@ export function EventBanner({ events, nowIso }: { events: BannerEvent[]; nowIso:
               when: format.dateTime(new Date(next.startsAt), { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: KL_TZ }),
             });
   return (
-    <p data-testid="event-banner" className="border-s-4 border-hue-playground bg-surface px-4 py-3 text-lg font-semibold">
+    <p data-testid="event-banner" className="rounded-tile border-3 border-ink bg-butter px-5 py-4 text-lg font-bold shadow-small">
       {text}
     </p>
   );

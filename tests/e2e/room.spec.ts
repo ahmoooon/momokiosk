@@ -74,6 +74,8 @@ test('reminders: banner for the next event, ended ones last', async ({ page }) =
   await openRoom(page, r.id);
 
   await expect(page.getByTestId('event-banner')).toHaveText(room.banner.hours.replace('{title}', '[e2e] Soon event').replace('{hours}', '1'));
+  await expect(page.getByTestId('event-banner')).toHaveCSS('background-color', 'rgb(251, 206, 129)');
+  await expect(page.getByTestId('room-header')).toHaveCSS('background-color', 'rgb(148, 164, 151)');
   const items = page.getByRole('region', { name: room.remindersTitle }).getByRole('listitem');
   await expect(items).toHaveCount(2);
   await expect(items.nth(0)).toContainText('[e2e] Soon event');
