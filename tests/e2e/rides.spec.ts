@@ -65,3 +65,18 @@ test('Grab guidance: steps and official QR codes, and nothing that books', async
   await expect(page.locator('a[href^="grab:"], a[href*="grab.com"]')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /book/i })).toHaveCount(0);
 });
+
+test('going back to an airport shows its routes again without asking', async ({ page }) => {
+  const routes: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname === '/api/maps/route') routes.push(req.url());
+  });
+  await open(page);
+  await expect(page.getByTestId('ride-drive')).toContainText('11 min');
+  for (const key of ['subang', 'klia1', 'subang'] as const) {
+    await page.getByRole('link', { name: new RegExp(ri.airports[key].replace(/[()]/g, '\\$&')) }).click();
+    await expect(page).toHaveURL(new RegExp(`airport=${key}`));
+    await expect(page.getByTestId('ride-drive')).toContainText('11 min');
+  }
+  expect(routes).toHaveLength(4); // drive + train, for each of the two airports
+});

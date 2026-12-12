@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingState } from '@/components/ui/LoadingState';
 import type { ApiErrorCode } from '@/lib/api-errors';
-import { kioskFetch } from '@/lib/kiosk/api';
+import { mapsGet, mapsPeek } from '@/lib/kiosk/maps-client';
 import { directionsUrl } from '@/lib/maps/directions-url';
 import type { Hotel } from '@/lib/maps/hotel';
 import type { PlaceCard } from '@/lib/maps/place-card';
@@ -13,7 +13,7 @@ import { ROUTE_MODES, type RouteMode, type RouteView } from '@/lib/maps/route';
 import { useErrorText } from '../useErrorText';
 import { DirectionsQr } from './DirectionsQr';
 import { useDistance, useDuration } from './format';
-import { MapView } from './MapView';
+import { LazyMapView as MapView } from './LazyMapView';
 import { NoPhoto, photoSrc } from './PlaceCard';
 import { RouteSteps } from './RouteSteps';
 import { useRoute } from './useRoute';
@@ -54,20 +54,27 @@ export function RouteScreen({ placeId, initialMode, fake, hotel }: { placeId: st
   const locale = useLocale();
   const errorText = useErrorText();
   const [mode, setMode] = useState(initialMode);
-  const [place, setPlace] = useState<PlaceState>({ status: 'loading' });
+  const [fetched, setFetched] = useState<{ path: string; attempt: number; place: PlaceState } | null>(null);
   const [placeTry, setPlaceTry] = useState(0);
   const { state: route, retry } = useRoute(placeId, mode);
+  const placePath = `/api/maps/place?${new URLSearchParams({ id: placeId, lang: locale })}`;
+  const place: PlaceState = useMemo(() => {
+    if (fetched?.path === placePath && fetched.attempt === placeTry) return fetched.place;
+    const cached = mapsPeek<{ place: PlaceCard }>(placePath);
+    return cached?.ok ? { status: 'ok', place: cached.data.place } : { status: 'loading' };
+  }, [fetched, placePath, placeTry]);
 
   useEffect(() => {
     let current = true;
-    const qs = new URLSearchParams({ id: placeId, lang: locale });
-    void kioskFetch<{ place: PlaceCard }>(`/api/maps/place?${qs}`).then((res) => {
-      if (current) setPlace(res.ok ? { status: 'ok', place: res.data.place } : { status: 'error', error: res.error });
+    void mapsGet<{ place: PlaceCard }>(placePath).then((res) => {
+      if (current) {
+        setFetched({ path: placePath, attempt: placeTry, place: res.ok ? { status: 'ok', place: res.data.place } : { status: 'error', error: res.error } });
+      }
     });
     return () => {
       current = false;
     };
-  }, [placeId, locale, placeTry]);
+  }, [placePath, placeTry]);
 
   const choose = (m: RouteMode) => {
     setMode(m);
@@ -82,10 +89,7 @@ export function RouteScreen({ placeId, initialMode, fake, hotel }: { placeId: st
     return (
       <ErrorState
         message={place.error === 'maps_unavailable' ? errorText(place) : t('placeUnavailable')}
-        onRetry={() => {
-          setPlace({ status: 'loading' });
-          setPlaceTry((n) => n + 1);
-        }}
+        onRetry={() => setPlaceTry((n) => n + 1)}
       />
     );
   }
@@ -128,7 +132,7 @@ export function RouteScreen({ placeId, initialMode, fake, hotel }: { placeId: st
 
       <div className="grid gap-5 min-[1000px]:grid-cols-[minmax(0,1fr)_300px] min-[1000px]:items-start">
         <div role="tabpanel" className="flex min-w-0 flex-col gap-5">
-          <MapView fake={fake} hotel={hotel} pins={pins} activeId={null} polyline={r?.polyline || null} className="h-[clamp(260px,30vh,560px)]" />
+          <MapView fake={fake} hotel={hotel} pins={pins} activeId={null} polyline={r?.polyline || null} className="h-[clamp(260px,32vh,600px)]" />
           {route.status === 'loading' ? <LoadingState label={t('loading')} /> : null}
           {route.status === 'error' ? <ErrorState message={errorText(route)} onRetry={retry} /> : null}
           {route.status === 'ok' && !r ? (

@@ -36,7 +36,7 @@ export function PlaceCardItem({ n, place, active }: { n: number; place: PlaceCar
           {place.photo ? (
             // Google photo through our redirect, so the key stays on the server.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={photoSrc(place.photo.name)} alt="" loading="lazy" className="size-full object-cover" />
+            <img src={photoSrc(place.photo.name)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
           ) : (
             <NoPhoto className="size-full" />
           )}

@@ -647,6 +647,10 @@ export type Database = {
         Args: { p_keys: string[]; p_lock_seconds: number; p_max: number }
         Returns: number
       }
+      register_rate_hit: {
+        Args: { p_key: string; p_max: number; p_window_seconds: number }
+        Returns: number
+      }
       reset_demo: { Args: { p_seed: Json }; Returns: number }
       room_topic: { Args: { p_token: string }; Returns: string }
     }

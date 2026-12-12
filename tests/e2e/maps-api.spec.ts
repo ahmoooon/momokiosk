@@ -64,3 +64,16 @@ test('photo redirects to the image, so the key never reaches the browser', async
   expect(res.status()).toBe(302);
   expect(res.headers().location).toContain('/photos/');
 });
+
+test('each kiosk gets 60 maps calls a minute, then a short wait', async ({ request }) => {
+  const device = randomUUID();
+  for (let i = 0; i < 60; i++) expect((await get(request, '/api/maps/search?cat=malls', device)).status(), `call ${i + 1}`).toBe(200);
+  const over = await get(request, '/api/maps/search?cat=malls', device);
+  expect(over.status()).toBe(429);
+  const body = await over.json();
+  expect(body.error).toBe('rate_limited');
+  expect(body.retryAfterSec).toBeGreaterThan(0);
+  expect(body.retryAfterSec).toBeLessThanOrEqual(60);
+  // Another kiosk is not affected.
+  expect((await get(request, '/api/maps/search?cat=malls')).status()).toBe(200);
+});

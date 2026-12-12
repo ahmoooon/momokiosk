@@ -10,10 +10,11 @@ import type { ApiErrorCode } from '@/lib/api-errors';
 import type { Category } from '@/lib/maps/categories';
 import { mapsSearchUrl } from '@/lib/maps/directions-url';
 import type { LatLng, PlaceCard } from '@/lib/maps/place-card';
-import { kioskFetch } from '@/lib/kiosk/api';
+import type { KioskResult } from '@/lib/kiosk/api';
+import { mapsGet, mapsPeek } from '@/lib/kiosk/maps-client';
 import { useErrorText } from '../useErrorText';
 import { CategoryChips } from './CategoryChips';
-import { MapView } from './MapView';
+import { LazyMapView as MapView } from './LazyMapView';
 import { PlaceCardItem } from './PlaceCard';
 
 export type DiscoverQuery = { cat: Category; q: string; openNow: boolean };
@@ -21,6 +22,9 @@ type Results =
   | { status: 'loading' }
   | { status: 'ok'; places: PlaceCard[] }
   | { status: 'error'; error: ApiErrorCode; retryAfterSec?: number };
+
+const toResults = (res: KioskResult<{ places: PlaceCard[] }>): Results =>
+  res.ok ? { status: 'ok', places: res.data.places } : { status: 'error', error: res.error, retryAfterSec: res.retryAfterSec };
 
 function queryString({ cat, q, openNow }: DiscoverQuery): string {
   const p = new URLSearchParams({ mode: 'discover' });
@@ -44,25 +48,25 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
   const [fetched, setFetched] = useState<{ key: string; results: Results } | null>(null);
   const [active, setActive] = useState<{ key: string; id: string } | null>(null);
   const qs = queryString(query);
-  const key = `${qs}|${locale}`;
-  // Results belong to the query that asked for them; a newer query shows loading until its answer lands.
-  const results: Results = useMemo(() => (fetched?.key === key ? fetched.results : { status: 'loading' }), [fetched, key]);
-  const activeId = active?.key === key ? active.id : null;
+  const path = `/api/maps/search?${qs}&lang=${encodeURIComponent(locale)}`;
+  // A query asked before in this session shows at once from memory; a new one shows loading until it lands.
+  const results: Results = useMemo(() => {
+    if (fetched?.key === path) return fetched.results;
+    const cached = mapsPeek<{ places: PlaceCard[] }>(path);
+    return cached ? toResults(cached) : { status: 'loading' };
+  }, [fetched, path]);
+  const activeId = active?.key === path ? active.id : null;
 
   useEffect(() => {
     window.history.replaceState(null, '', `?${qs}`);
     let current = true;
-    void kioskFetch<{ places: PlaceCard[] }>(`/api/maps/search?${qs}&lang=${encodeURIComponent(locale)}`).then((res) => {
-      if (!current) return;
-      setFetched({
-        key: `${qs}|${locale}`,
-        results: res.ok ? { status: 'ok', places: res.data.places } : { status: 'error', error: res.error, retryAfterSec: res.retryAfterSec },
-      });
+    void mapsGet<{ places: PlaceCard[] }>(path).then((res) => {
+      if (current) setFetched({ key: path, results: toResults(res) });
     });
     return () => {
       current = false;
     };
-  }, [qs, locale]);
+  }, [qs, path]);
 
   const places = useMemo(() => (results.status === 'ok' ? results.places : []), [results]);
   const pins = useMemo(() => places.map((p, i) => ({ n: i + 1, id: p.id, name: p.name, location: p.location })), [places]);
@@ -73,7 +77,7 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
     if (q) setQuery((s) => ({ ...s, q }));
   };
   const onPin = (id: string) => {
-    setActive({ key, id });
+    setActive({ key: path, id });
     document.getElementById(`place-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
@@ -117,7 +121,7 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
         </span>
       </div>
 
-      <MapView fake={fake} hotel={hotel} pins={pins} activeId={activeId} onPin={onPin} className="h-[clamp(280px,34vh,640px)]" />
+      <MapView fake={fake} hotel={hotel} pins={pins} activeId={activeId} onPin={onPin} className="h-[clamp(260px,32vh,600px)]" />
 
       {results.status === 'loading' ? <LoadingState label={t('loading')} /> : null}
       {results.status === 'error' ? (

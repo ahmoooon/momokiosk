@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { apiError } from '../api-errors.ts';
-import { registerLookupAttempt } from '../db/rate-limits.ts';
+import { registerRateHit } from '../db/rate-limits.ts';
 import { isLocale, type Locale } from '../i18n/locales.ts';
 import { MapsUnavailable } from './types.ts';
 
-/** 60 Google-backed calls per kiosk device, then a one-minute pause (reuses the lookup counter). */
-const LIMIT = { max: 60, lockSeconds: 60 } as const;
+/** At most 60 Google-backed calls per kiosk device per minute. */
+export const MAPS_LIMIT = { max: 60, windowSeconds: 60 } as const;
 const deviceSchema = z.uuid();
 
 /** Google wants region subtags for Chinese. */
@@ -25,7 +25,7 @@ export async function mapsHandler(request: Request, handler: () => Promise<Respo
   const device = deviceSchema.safeParse(request.headers.get('x-kiosk-device'));
   if (!device.success) return apiError('invalid_input', 400);
   try {
-    const wait = await registerLookupAttempt([`maps:device:${device.data}`], LIMIT.max, LIMIT.lockSeconds);
+    const wait = await registerRateHit(`maps:device:${device.data}`, MAPS_LIMIT.max, MAPS_LIMIT.windowSeconds);
     if (wait > 0) return apiError('rate_limited', 429, { retryAfterSec: wait });
     return await handler();
   } catch (e) {

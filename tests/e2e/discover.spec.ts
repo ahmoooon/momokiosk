@@ -116,3 +116,45 @@ test('a mode with no route says so and still offers the Google Maps QR', async (
   await expect(page.getByText(r.noRoute.walk)).toBeVisible();
   await expect(page.getByRole('img', { name: r.qrLabel })).toHaveAttribute('data-qr-payload', /destination_place_id=fake-noroute/);
 });
+
+function countRequests(page: Page, path: string) {
+  const urls: string[] = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).pathname === path) urls.push(req.url());
+  });
+  return urls;
+}
+
+test('switching chips back and forth asks once per chip; the answer is kept', async ({ page }) => {
+  const searches = countRequests(page, '/api/maps/search');
+  await open(page);
+  await expect(cards(page)).toHaveCount(4);
+  for (const chip of [d.chips.malls, d.chips.food, d.chips.malls, d.chips.food]) {
+    await page.getByRole('radio', { name: chip }).click();
+    await expect(cards(page).first()).toBeVisible();
+  }
+  await expect(cards(page)).toHaveCount(4);
+  expect(searches).toHaveLength(2);
+});
+
+test('Take Me There asks once per mode, and coming back to the place asks nothing new', async ({ page }) => {
+  const routes = countRequests(page, '/api/maps/route');
+  const places = countRequests(page, '/api/maps/place');
+  const searches = countRequests(page, '/api/maps/search');
+  await open(page);
+  await cards(page).first().click();
+  const summary = page.getByTestId('route-summary');
+  await expect(summary).toContainText('3 min');
+  for (const [mode, time] of [[r.modes.drive, '11 min'], [r.modes.walk, '3 min'], [r.modes.drive, '11 min']] as const) {
+    await page.getByRole('tab', { name: mode }).click();
+    await expect(summary).toContainText(time);
+  }
+  expect(routes).toHaveLength(2);
+  await page.getByRole('button', { name: en.common.back }).click();
+  await expect(cards(page).first()).toBeVisible();
+  await cards(page).first().click(); // the card opens on Walk again
+  await expect(summary).toContainText('3 min');
+  expect(routes).toHaveLength(2);
+  expect(places).toHaveLength(1);
+  expect(searches).toHaveLength(1);
+});
