@@ -17,7 +17,7 @@ export default async function PlaygroundPage() {
     <div className="flex flex-col gap-8">
       <LiveRefresh topic={EVENTS_TOPIC} />
       <div className="flex flex-col gap-3">
-        <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('title')}</h1>
+        <h1 className="text-sign font-bold">{t('title')}</h1>
         <p className="text-kiosk-body text-ink-muted">{t('intro')}</p>
       </div>
       {events.length === 0 ? (

@@ -75,7 +75,7 @@ export default function CheckInPage() {
   return (
     <KioskPage>
     <div className="flex flex-col gap-8">
-      <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('kiosk.checkin.title')}</h1>
+      <h1 className="text-sign font-bold">{t('kiosk.checkin.title')}</h1>
 
       {state.step === 'verify' ? <VerifyStep purpose="checkin" onVerified={onVerified} /> : null}
 
@@ -101,8 +101,8 @@ export default function CheckInPage() {
       {state.step === 'done' ? (
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p className="text-kiosk-small font-semibold text-status-checked-in">{t('kiosk.keycard.ready')}</p>
-            <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+            <p className="self-start rounded-full border-2 border-ink bg-sage px-4 py-1 text-kiosk-small font-bold">{t('kiosk.keycard.ready')}</p>
+            <h2 className="text-kiosk-title font-semibold">
               {t('kiosk.checkin.doneTitle', { firstName: state.result.firstName })}
             </h2>
             <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkin.doneIntro')}</p>
@@ -110,16 +110,16 @@ export default function CheckInPage() {
               {t('common.autoReturn')}
             </p>
           </div>
-          <div className="grid items-center gap-6 border-y border-ink py-6 sm:grid-cols-[1fr_auto]">
+          <div className="grid items-center gap-6 rounded-card border-3 border-ink bg-butter p-6 shadow-slab sm:grid-cols-[1fr_auto]">
             <div className="flex flex-col gap-1">
-              <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.room')}</p>
-              <p data-testid="room-number" className="text-[clamp(4rem,2rem+8vw,7rem)] leading-none font-bold tabular-nums [font-stretch:87.5%]">
+              <p className="text-kiosk-small font-bold">{t('kiosk.checkin.room')}</p>
+              <p data-testid="room-number" className="font-display text-[clamp(4rem,2rem+8vw,7rem)] leading-none font-extrabold tracking-tight tabular-nums">
                 {state.result.roomNumber}
               </p>
             </div>
             <div className="flex flex-col items-center gap-2">
               <QrCodeClient value={state.result.roomUrl} label={t('kiosk.checkin.roomLinkLabel')} size={180} />
-              <p className="max-w-48 text-center text-kiosk-small text-ink-muted">{t('kiosk.checkin.roomLinkHint')}</p>
+              <p className="max-w-48 text-center text-kiosk-small">{t('kiosk.checkin.roomLinkHint')}</p>
             </div>
           </div>
           <Button size="kiosk" onClick={returnToWelcome} className="w-full">
@@ -129,7 +129,7 @@ export default function CheckInPage() {
       ) : null}
 
       {state.step === 'error' ? (
-        <div role="alert" className="flex flex-col gap-6 border-s-4 border-status-cancelled ps-6">
+        <div role="alert" className="flex flex-col gap-6 rounded-tile border-3 border-peach bg-white p-6">
           <p className="text-kiosk-body">{state.message}</p>
           {state.leaving ? (
             <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.sessionEnded')}</p>

@@ -46,36 +46,40 @@
       "stillHere": "I’m still here"
     },
     "verify": {
-      "scanTitle": "Scan your booking QR",
-      "scanHint": "Hold the QR code from your confirmation up to the camera, or use the scanner.",
+      "scanTitle": "Hold up your booking QR",
+      "scanHint": "Hold the QR code from your booking email up to the camera.",
       "cameraLabel": "Camera preview",
       "cameraStarting": "Starting camera…",
       "scannerReady": "Scanner ready",
       "cameraUnavailable": "Camera not available — use a scanner or enter your details.",
       "or": "or",
-      "manualTitle": "Enter your details",
+      "manualTitle": "No QR code? Type your email and booking ID",
       "email": "Email",
       "bookingId": "Booking ID",
       "bookingIdHint": "Format MOMO-XXXX-XXXX, from your confirmation",
       "submit": "Find booking",
-      "searching": "Looking up your booking…"
+      "searching": "Looking up your booking…",
+      "found": "Booking found"
     },
     "checkin": {
       "title": "Check in",
-      "detailsTitle": "Hello, {firstName}",
+      "detailsTitle": "Welcome, {firstName}.",
       "detailsIntro": "Please check your booking.",
       "bookingId": "Booking ID",
       "dates": "Dates",
       "nights": "Nights",
       "roomType": "Room type",
-      "confirm": "Confirm",
+      "confirm": "Make my key card",
       "notMe": "Not me",
       "doneTitle": "Welcome, {firstName}",
       "doneIntro": "Your keycard is ready. Enjoy your stay.",
       "room": "Your room",
       "roomLinkLabel": "Room link QR code",
       "roomLinkHint": "Scan with your phone to open your room page.",
-      "sessionEnded": "Returning to the welcome screen…"
+      "sessionEnded": "Returning to the welcome screen…",
+      "found": "Booking found",
+      "stay": "Stay",
+      "nightsUnit": "{count, plural, one {night} other {nights}}"
     },
     "keycard": {
       "title": "Make your keycard",

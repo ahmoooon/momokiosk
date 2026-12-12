@@ -32,7 +32,7 @@ export default async function SelectRoom({ searchParams }: PageProps<'/book/sele
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-bold [font-stretch:87.5%]">{t('book.select.title')}</h1>
+          <h1 className="text-4xl font-bold">{t('book.select.title')}</h1>
           <p className="text-ink-muted">
             {t('book.select.stay', {
               nights,
@@ -47,7 +47,7 @@ export default async function SelectRoom({ searchParams }: PageProps<'/book/sele
         </Link>
       </div>
       {param(sp, 'error') === 'no_availability' ? (
-        <p role="alert" className="border-s-4 border-status-cancelled ps-4 text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-status-cancelled">
           {t('book.select.soldOutBetweenSteps')}
         </p>
       ) : null}

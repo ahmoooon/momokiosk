@@ -37,8 +37,10 @@ test('manual check-in: details, keycard, room link', async ({ page }) => {
   const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 2 });
   await openCheckIn(page);
   await manualLookup(page, r.email, r.bookingId);
-  await expect(page.getByRole('heading', { name: c.detailsTitle.replace('{firstName}', 'E2E') })).toBeVisible();
+  await expect(page.getByText(c.found, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Welcome, E2E.' })).toBeVisible();
   await expect(page.getByTestId('nights')).toHaveText('2');
+  await expect(page.getByRole('button', { name: 'Make my key card' })).toBeVisible();
   await page.getByRole('button', { name: c.confirm }).click();
 
   await page.getByRole('button', { name: k.simulate }).click();

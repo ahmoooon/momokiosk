@@ -20,7 +20,7 @@ export default async function Confirmation() {
   }
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-4xl font-bold [font-stretch:87.5%] sm:text-5xl">{t('confirmation.title')}</h1>
+      <h1 className="text-4xl font-bold sm:text-5xl">{t('confirmation.title')}</h1>
       <div className="grid items-start gap-8 md:grid-cols-[1fr_auto]">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">

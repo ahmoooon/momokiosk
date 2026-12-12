@@ -18,11 +18,11 @@ export default function RoomInfoPage() {
   return (
     <KioskPage>
     <div className="flex flex-col gap-8">
-      <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('title')}</h1>
+      <h1 className="text-sign font-bold">{t('title')}</h1>
 
       {guest ? (
         <section className="flex flex-col gap-8">
-          <p className="text-[clamp(3rem,8vw,5rem)] leading-none font-bold tabular-nums [font-stretch:87.5%]">
+          <p className="text-[clamp(3rem,8vw,5rem)] leading-none font-bold tabular-nums">
             {t('roomLabel', { room: guest.roomNumber })}
           </p>
           <div className="flex flex-wrap items-center gap-8 border-y border-hairline py-8">
@@ -35,7 +35,7 @@ export default function RoomInfoPage() {
         </section>
       ) : ready ? (
         <section className="flex flex-col gap-6">
-          <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">{t('verifyTitle')}</h2>
+          <h2 className="text-kiosk-title font-semibold">{t('verifyTitle')}</h2>
           <VerifyStep purpose="instay" onVerified={() => void refresh()} />
         </section>
       ) : (

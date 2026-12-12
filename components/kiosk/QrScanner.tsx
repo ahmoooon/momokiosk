@@ -10,7 +10,7 @@ type CameraState = 'starting' | 'ready' | 'unavailable';
  * so it behaves like a mirror. If the camera is denied or missing, the guest
  * is told to use the scanner or the form instead.
  */
-export function QrScanner({ onResult }: { onResult: (text: string) => void }) {
+export function QrScanner({ onResult, found = false }: { onResult: (text: string) => void; found?: boolean }) {
   const t = useTranslations('kiosk.verify');
   const videoRef = useRef<HTMLVideoElement>(null);
   const onResultRef = useRef(onResult);
@@ -55,7 +55,7 @@ export function QrScanner({ onResult }: { onResult: (text: string) => void }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink bg-surface">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[34px] border-3 border-ink bg-[#1b221e]">
         <video
           ref={videoRef}
           aria-label={t('cameraLabel')}
@@ -63,21 +63,30 @@ export function QrScanner({ onResult }: { onResult: (text: string) => void }) {
           playsInline
           className={`size-full -scale-x-100 object-cover ${state === 'ready' ? '' : 'invisible'}`}
         />
-        {state !== 'ready' ? (
-          // The status line below carries the message; the frame only shows a camera glyph.
-          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-ink-muted">
-            <svg viewBox="0 0 24 24" className={state === 'starting' ? 'size-16 animate-pulse' : 'size-16'} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+        {/* Butter corners and a peach beam; on a find the corners close in and a check draws. */}
+        <span aria-hidden="true" className={`scan-frame ${found ? 'is-found' : ''}`}>
+          <i />
+          <i />
+          <i />
+          <i />
+          {state !== 'unavailable' && !found ? <span className="scan-beam" /> : null}
+          <svg className="scan-ok" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" fill="#94a497" stroke="#26302a" strokeWidth="5" />
+            <path d="M36 62l16 16 32-34" fill="none" stroke="#26302a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        {state === 'unavailable' ? (
+          <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-cream/70">
+            <svg viewBox="0 0 24 24" className="size-16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 8.5h3l1.5-2h9l1.5 2h3v10H3z" />
               <circle cx="12" cy="13" r="3.5" />
-              {state === 'unavailable' ? <path d="M4 4l16 16" /> : null}
+              <path d="M4 4l16 16" />
             </svg>
           </span>
-        ) : (
-          <span aria-hidden="true" className="absolute inset-[18%] border-2 border-paper/90" />
-        )}
+        ) : null}
       </div>
       <p role="status" className="flex items-center gap-2 text-kiosk-small">
-        <span aria-hidden="true" className={`size-3 rounded-full ${state === 'ready' ? 'bg-status-checked-in' : 'bg-hairline'}`} />
+        <span aria-hidden="true" className={`size-3 rounded-full ${state === 'ready' ? 'bg-sage' : state === 'starting' ? 'bg-butter' : 'bg-peach'} border-2 border-ink`} />
         {state === 'ready' ? t('scannerReady') : state === 'unavailable' ? t('cameraUnavailable') : t('cameraStarting')}
       </p>
     </div>

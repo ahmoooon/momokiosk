@@ -8,7 +8,7 @@ export default async function BookHome() {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex max-w-2xl flex-col gap-3">
-        <h1 className="text-4xl font-bold [font-stretch:87.5%] sm:text-5xl">{t('title')}</h1>
+        <h1 className="text-4xl font-bold sm:text-5xl">{t('title')}</h1>
         <p className="text-lg text-ink-muted">{t('intro')}</p>
       </div>
       <SearchForm />

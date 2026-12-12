@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { NOTES_MAX, REQUEST_CATEGORIES, REQUEST_ITEMS, type RequestCategory } from '@/lib/rules/requests';
 
-const stepTitle = 'text-kiosk-title font-semibold [font-stretch:87.5%]';
+const stepTitle = 'text-kiosk-title font-semibold';
 
 /** Step 1: the six things a guest can ask for. */
 export function ItemGrid({ onPick }: { onPick: (c: RequestCategory) => void }) {

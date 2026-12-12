@@ -22,7 +22,7 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
       <div className="flex flex-col items-start gap-8">
         <LiveRefresh topic={EVENTS_TOPIC} />
         <PlaygroundBack />
-        <p role="alert" className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+        <p role="alert" className="text-kiosk-title font-semibold">
           {t('gone')}
         </p>
         <NavLink dir="back" href="/kiosk/playground" className={buttonClass('primary', 'kiosk')}>
@@ -44,7 +44,7 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
       <Placeholder className="aspect-[2/1] w-full" />
       <div className="flex flex-col items-start gap-3">
         <SampleBadge event={event} />
-        <h1 className="text-sign font-bold [font-stretch:87.5%]">{event.title}</h1>
+        <h1 className="text-sign font-bold">{event.title}</h1>
         {event.description ? <p className="text-kiosk-body whitespace-pre-wrap">{event.description}</p> : null}
       </div>
 
@@ -85,7 +85,7 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
 
       {canRegister ? (
         <section aria-labelledby="register-h" className="flex flex-col gap-4 border-t border-ink pt-6">
-          <h2 id="register-h" className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+          <h2 id="register-h" className="text-kiosk-title font-semibold">
             {t('register')}
           </h2>
           <p className="text-kiosk-body text-ink-muted">{t('registerHint')}</p>

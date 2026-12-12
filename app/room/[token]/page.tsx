@@ -53,7 +53,7 @@ export default async function RoomPage({ params }: PageProps<'/room/[token]'>) {
 
       <div className="flex flex-col gap-2">
         <p className="text-ink-muted">{t('room.greeting', { firstName: firstName(stay.guestName) })}</p>
-        <h1 className="text-5xl font-bold [font-stretch:87.5%]">{t('room.title', { room: stay.roomNumber })}</h1>
+        <h1 className="text-5xl font-bold">{t('room.title', { room: stay.roomNumber })}</h1>
         <p className="text-lg">
           {t('room.stay', {
             arrival: format.dateTime(dayToDate(stay.arrival), DAY_FORMAT),

@@ -13,11 +13,20 @@ type EncodeResult = { ok: true; data: CheckInSuccess } | { ok: false; error: Api
 type Phase = 'idle' | 'detecting' | 'encoding' | 'success' | 'failed';
 
 const LED: Record<Phase, string> = {
-  idle: '#d9d9d9',
-  detecting: '#a16207',
-  encoding: '#2457f5',
-  success: '#15803d',
-  failed: '#b91c1c',
+  idle: '#fff8ec',
+  detecting: '#fbce81',
+  encoding: '#f59b7e',
+  success: '#94a497',
+  failed: '#a8432a',
+};
+
+/** The key card button: peach to start, butter while busy, sage when the card is ready. */
+const BUTTON: Record<Phase, 'primary' | 'butter' | 'sage'> = {
+  idle: 'primary',
+  detecting: 'butter',
+  encoding: 'butter',
+  success: 'sage',
+  failed: 'primary',
 };
 
 /**
@@ -99,18 +108,18 @@ export function KeycardSimulator({
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-2">
-        <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">{phase === 'success' ? t('kiosk.keycard.ready') : t('kiosk.keycard.title')}</h2>
+        <h2 className="text-kiosk-title font-semibold">{phase === 'success' ? t('kiosk.keycard.ready') : t('kiosk.keycard.title')}</h2>
         <p className="text-kiosk-body text-ink-muted">{t('kiosk.keycard.instruction')}</p>
       </div>
 
       <svg viewBox="0 0 320 200" role="img" aria-label={t('kiosk.keycard.readerLabel')} className="w-full max-w-md self-center">
-        <rect x="40" y="70" width="240" height="110" rx="10" fill="#161616" />
-        <rect x="70" y="84" width="180" height="10" rx="5" fill="#3a3a3a" />
-        <circle cx="250" cy="150" r="10" fill={LED[phase]} className={phase === 'encoding' || phase === 'detecting' ? 'animate-pulse' : ''} />
+        <rect x="40" y="70" width="240" height="110" rx="22" fill="#26302a" />
+        <rect x="70" y="84" width="180" height="10" rx="5" fill="#4f5c53" />
+        <circle cx="250" cy="150" r="11" fill={LED[phase]} stroke="#fff8ec" strokeWidth="2" className={phase === 'encoding' || phase === 'detecting' ? 'loop animate-pulse' : ''} />
         <g className={`transition-transform duration-500 ${phase === 'idle' ? '' : 'translate-y-[34px]'}`}>
-          <rect x="95" y="10" width="130" height="82" rx="8" fill="#ffffff" stroke="#161616" strokeWidth="3" />
-          <text x="110" y="42" fontSize="18" fontWeight="700" fill="#161616">MoMo’s</text>
-          <rect x="110" y="58" width="36" height="22" rx="3" fill="#a16207" />
+          <rect x="95" y="10" width="130" height="82" rx="12" fill="#f59b7e" stroke="#26302a" strokeWidth="3" />
+          <text x="110" y="42" fontSize="19" fontWeight="800" fill="#26302a" fontFamily="var(--font-display)">MoMo’s</text>
+          <rect x="110" y="58" width="36" height="22" rx="4" fill="#fbce81" stroke="#26302a" strokeWidth="2" />
         </g>
       </svg>
 
@@ -131,7 +140,7 @@ export function KeycardSimulator({
       </div>
 
       {phase === 'failed' ? (
-        <div role="alert" className="flex flex-col gap-4 border-s-4 border-status-cancelled ps-6">
+        <div role="alert" className="flex flex-col gap-4 rounded-tile border-3 border-peach bg-white p-6">
           <p className="text-kiosk-body">{t('kiosk.keycard.failed')}</p>
           <div className="grid grid-cols-2 gap-2">
             <Button size="kiosk" variant="secondary" onClick={onCancel}>
@@ -143,7 +152,7 @@ export function KeycardSimulator({
           </div>
         </div>
       ) : (
-        <Button size="kiosk" onClick={start} disabled={phase !== 'idle'} className="w-full">
+        <Button size="kiosk" variant={BUTTON[phase]} onClick={start} disabled={phase !== 'idle'} className="w-full transition-colors duration-300 disabled:opacity-100">
           {t('kiosk.keycard.simulate')}
         </Button>
       )}

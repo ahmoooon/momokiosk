@@ -21,14 +21,13 @@ export function ManualLookupForm({ busy, onSubmit }: { busy: boolean; onSubmit: 
         e.preventDefault();
         if (email.trim() && bookingId.trim()) onSubmit(email, bookingId);
       }}
-      className="flex flex-col gap-4"
-      aria-labelledby={`${id}-h`}
+      className="flex flex-col gap-4 rounded-tile border-3 border-ink bg-white p-[clamp(1.25rem,3vw,2rem)]"
     >
-      <h2 id={`${id}-h`} className="text-kiosk-body font-semibold">
+      <h2 className="text-kiosk-body">
         {t('manualTitle')}
       </h2>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-e`} className="text-kiosk-small font-medium">
+        <label htmlFor={`${id}-e`} className="text-kiosk-small font-bold">
           {t('email')}
         </label>
         <input
@@ -45,7 +44,7 @@ export function ManualLookupForm({ busy, onSubmit }: { busy: boolean; onSubmit: 
         />
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-b`} className="text-kiosk-small font-medium">
+        <label htmlFor={`${id}-b`} className="text-kiosk-small font-bold">
           {t('bookingId')}
         </label>
         <input

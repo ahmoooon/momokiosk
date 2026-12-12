@@ -18,6 +18,7 @@ export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'chec
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [formKey, setFormKey] = useState(0);
+  const [found, setFound] = useState(false);
   const inFlight = useRef(false);
   const lastQr = useRef<{ token: string; at: number } | null>(null);
 
@@ -33,7 +34,13 @@ export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'chec
       });
       inFlight.current = false;
       setBusy(false);
-      if (res.ok) onVerified(res.data.stay);
+      if (res.ok) {
+        // Let the camera card show the find (corners close, check draws) before moving on.
+        setFound(true);
+        const pause = matchMedia('(prefers-reduced-motion: reduce)').matches ? 250 : 650;
+        const stay = res.data.stay;
+        window.setTimeout(() => onVerified(stay), pause);
+      }
       else setError(errorText(res));
     },
     [purpose, onVerified, errorText],
@@ -55,21 +62,16 @@ export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'chec
       <ScannerInput onScan={onQr} />
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-kiosk-body font-semibold">{t('scanTitle')}</h2>
+          <h2 className="text-kiosk-title">{t('scanTitle')}</h2>
           <p className="text-kiosk-small text-ink-muted">{t('scanHint')}</p>
         </div>
-        <QrScanner onResult={onQr} />
+        <QrScanner onResult={onQr} found={found} />
       </section>
       {error ? (
-        <p role="alert" className="border-s-4 border-status-cancelled ps-4 text-kiosk-body text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body font-bold text-ink">
           {error}
         </p>
       ) : null}
-      <div className="flex items-center gap-4 text-kiosk-small text-ink-muted" aria-hidden="true">
-        <span className="h-px flex-1 bg-hairline" />
-        {t('or')}
-        <span className="h-px flex-1 bg-hairline" />
-      </div>
       <ManualLookupForm
         key={formKey}
         busy={busy}

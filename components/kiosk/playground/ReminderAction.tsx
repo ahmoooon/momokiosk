@@ -71,7 +71,7 @@ export function ReminderAction({ eventId }: { eventId: string }) {
 
   if (state.step === 'gone') {
     return (
-      <p role="alert" className="border-s-4 border-status-cancelled ps-4 text-kiosk-body text-status-cancelled">
+      <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body text-status-cancelled">
         {t('gone')}
       </p>
     );
@@ -82,7 +82,7 @@ export function ReminderAction({ eventId }: { eventId: string }) {
   if (state.step === 'verify') {
     return (
       <section ref={scrollIntoView} className="flex scroll-mt-4 flex-col gap-6 border-t border-ink pt-6">
-        <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">{t('verifyTitle')}</h2>
+        <h2 className="text-kiosk-title font-semibold">{t('verifyTitle')}</h2>
         <VerifyStep purpose="instay" onVerified={() => void refresh().then(save)} />
       </section>
     );
@@ -103,7 +103,7 @@ export function ReminderAction({ eventId }: { eventId: string }) {
         {state.step === 'saved' ? t(state.already ? 'alreadySaved' : 'saved') : null}
       </p>
       {state.step === 'error' ? (
-        <p role="alert" className="border-s-4 border-status-cancelled ps-4 text-kiosk-body text-status-cancelled">
+        <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body text-status-cancelled">
           {state.text}
         </p>
       ) : null}

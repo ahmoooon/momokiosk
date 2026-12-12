@@ -57,13 +57,13 @@ export function FakePayment({
         value={value}
         disabled
         readOnly
-        className="min-h-11 rounded-control border border-hairline bg-surface px-3 font-mono text-ink-muted"
+        className="min-h-11 rounded-input border-3 border-ink/30 bg-cream px-3 font-mono text-ink-muted"
       />
     </div>
   );
 
   return (
-    <section aria-labelledby={`${id}-h`} className="flex flex-col gap-5 border border-ink p-5">
+    <section aria-labelledby={`${id}-h`} className="flex flex-col gap-5 rounded-tile border-3 border-ink bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 id={`${id}-h`} className="font-semibold">
           {t('heading')}

@@ -90,12 +90,12 @@ export default function ServicesPage() {
     [end, errorText],
   );
 
-  const stepTitle = 'text-kiosk-title font-semibold [font-stretch:87.5%]';
+  const stepTitle = 'text-kiosk-title font-semibold';
 
   return (
     <KioskPage>
     <div className="flex flex-col gap-8">
-      <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('title')}</h1>
+      <h1 className="text-sign font-bold">{t('title')}</h1>
 
       {state.step === 'item' ? (
         <ItemGrid
@@ -178,7 +178,7 @@ export default function ServicesPage() {
             </div>
           </dl>
           {state.error ? (
-            <p role="alert" className="border-s-4 border-status-cancelled ps-4 text-kiosk-body text-status-cancelled">
+            <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body text-status-cancelled">
               {state.error}
             </p>
           ) : null}

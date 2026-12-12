@@ -93,7 +93,7 @@ export default function CheckOutPage() {
   return (
     <KioskPage>
     <div className="flex flex-col gap-8">
-      <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('kiosk.checkout.title')}</h1>
+      <h1 className="text-sign font-bold">{t('kiosk.checkout.title')}</h1>
 
       {state.step === 'verify' ? <VerifyStep purpose="checkout" onVerified={() => void onVerified()} /> : null}
 
@@ -101,13 +101,13 @@ export default function CheckOutPage() {
 
       {state.step === 'summary' ? (
         <div className="flex flex-col gap-8">
-          <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+          <h2 className="text-kiosk-title font-semibold">
             {t('kiosk.checkout.summaryTitle', { firstName: state.summary.firstName })}
           </h2>
-          <dl className="grid grid-cols-2 gap-x-6 border-t border-ink">
+          <dl className="grid grid-cols-2 gap-x-6 rounded-card border-3 border-ink bg-cream px-6 py-2 shadow-slab">
             <div className={row}>
               <dt className="text-kiosk-small text-ink-muted">{t('kiosk.checkout.room')}</dt>
-              <dd data-testid="room-number" className="text-kiosk-title font-bold tabular-nums [font-stretch:87.5%]">
+              <dd data-testid="room-number" className="font-display text-kiosk-title font-extrabold tabular-nums">
                 {state.summary.roomNumber}
               </dd>
             </div>
@@ -130,7 +130,7 @@ export default function CheckOutPage() {
                 <h3 id="charges-h" className="pb-2 text-kiosk-body font-semibold">
                   {t('kiosk.checkout.chargesTitle')}
                 </h3>
-                <ul className="border-t border-ink">
+                <ul className="rounded-tile border-3 border-ink bg-white px-5">
                   {state.summary.lines.map((line, i) => (
                     <li key={i} className="flex justify-between gap-4 border-b border-hairline py-3 text-kiosk-body">
                       <span>{line.name}</span>
@@ -167,7 +167,7 @@ export default function CheckOutPage() {
       {state.step === 'done' ? (
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <h2 className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+            <h2 className="text-kiosk-title font-semibold">
               {t('kiosk.checkout.doneTitle', { firstName: state.firstName })}
             </h2>
             <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkout.doneIntro')}</p>
@@ -182,7 +182,7 @@ export default function CheckOutPage() {
       ) : null}
 
       {state.step === 'error' ? (
-        <div role="alert" className="flex flex-col gap-6 border-s-4 border-status-cancelled ps-6">
+        <div role="alert" className="flex flex-col gap-6 rounded-tile border-3 border-peach bg-white p-6">
           <p className="text-kiosk-body">{state.message}</p>
           {state.leaving ? (
             <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.sessionEnded')}</p>

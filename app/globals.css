@@ -21,7 +21,7 @@
   /* Legacy names kept as aliases so un-restyled code still reads as v4. */
   --color-paper: #fff8ec;
   --color-surface: #ffffff;
-  --color-hairline: #26302a;
+  --color-hairline: rgb(38 48 42 / 0.22);
   --color-pressed: #3d4a42;
   --color-focus: #26302a;
   --color-status-confirmed: #26302a;
@@ -241,6 +241,117 @@
       transform: translateY(-4px);
     }
   }
+  /* Scan card: butter corners, peach beam; found = sage corners close in, check draws. */
+  .scan-frame {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(58%, 380px);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
+  .scan-frame i {
+    position: absolute;
+    width: 18%;
+    height: 18%;
+    border: 7px solid var(--color-butter);
+    transition:
+      border-color 0.25s ease,
+      transform 0.4s var(--ease-back);
+  }
+  .scan-frame i:nth-child(1) {
+    top: 0;
+    left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 22px 0 0 0;
+  }
+  .scan-frame i:nth-child(2) {
+    top: 0;
+    right: 0;
+    border-left: 0;
+    border-bottom: 0;
+    border-radius: 0 22px 0 0;
+  }
+  .scan-frame i:nth-child(3) {
+    bottom: 0;
+    left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-radius: 0 0 0 22px;
+  }
+  .scan-frame i:nth-child(4) {
+    bottom: 0;
+    right: 0;
+    border-left: 0;
+    border-top: 0;
+    border-radius: 0 0 22px 0;
+  }
+  .scan-frame.is-found i {
+    border-color: var(--color-sage);
+  }
+  .scan-frame.is-found i:nth-child(1) {
+    transform: translate(26px, 26px);
+  }
+  .scan-frame.is-found i:nth-child(2) {
+    transform: translate(-26px, 26px);
+  }
+  .scan-frame.is-found i:nth-child(3) {
+    transform: translate(26px, -26px);
+  }
+  .scan-frame.is-found i:nth-child(4) {
+    transform: translate(-26px, -26px);
+  }
+  .scan-beam {
+    position: absolute;
+    inset-inline: 6%;
+    top: 6%;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--color-peach);
+    box-shadow: 0 0 18px 4px rgb(245 155 126 / 0.7);
+    animation: scan-beam 2.2s cubic-bezier(0.645, 0.045, 0.355, 1) infinite alternate;
+  }
+  @keyframes scan-beam {
+    to {
+      top: 93%;
+    }
+  }
+  .scan-ok {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 40%;
+    height: 40%;
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--ease-back);
+  }
+  .scan-ok path {
+    stroke-dasharray: 90;
+    stroke-dashoffset: 90;
+  }
+  .is-found .scan-ok {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.12s;
+  }
+  .is-found .scan-ok path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.4s var(--ease-enter) 0.3s;
+  }
+  /* The booking card slides up into place once a booking is found. */
+  .booking-card {
+    animation: card-up var(--t-card) var(--ease-move) both;
+  }
+  @keyframes card-up {
+    from {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+  }
   /* Language menu grows from the pill. */
   .lang-menu:not([hidden]) {
     animation: modal-in var(--t-menu) var(--ease-enter);
@@ -322,8 +433,16 @@
   .loop {
     animation: none !important;
   }
+  .scan-beam {
+    animation: none;
+  }
+  .scan-frame i,
+  .scan-ok {
+    transition-property: border-color, opacity;
+  }
   .page-in-forward,
-  .page-in-back {
+  .page-in-back,
+  .booking-card {
     animation: 200ms ease-out both vt-fade;
   }
 }
