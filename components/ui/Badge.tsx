@@ -1,21 +1,40 @@
 import type { ReactNode } from 'react';
 
-export type BadgeTone = 'confirmed' | 'checked_in' | 'checked_out' | 'cancelled' | 'in_progress' | 'neutral';
+export type BadgeTone =
+  | 'butter'
+  | 'sage'
+  | 'peach'
+  | 'white'
+  | 'cream'
+  | 'confirmed'
+  | 'checked_in'
+  | 'checked_out'
+  | 'cancelled'
+  | 'in_progress'
+  | 'neutral';
 
-const tones: Record<BadgeTone, string> = {
-  confirmed: 'text-status-confirmed border-status-confirmed',
-  checked_in: 'text-status-checked-in border-status-checked-in',
-  checked_out: 'text-status-checked-out border-status-checked-out',
-  cancelled: 'text-status-cancelled border-status-cancelled',
-  in_progress: 'text-hue-transport border-hue-transport',
-  neutral: 'text-ink-muted border-hairline',
+const fills: Record<BadgeTone, string> = {
+  butter: 'bg-butter',
+  sage: 'bg-sage',
+  peach: 'bg-peach',
+  white: 'bg-white',
+  cream: 'bg-cream',
+  confirmed: 'bg-butter',
+  checked_in: 'bg-sage',
+  checked_out: 'bg-cream',
+  cancelled: 'bg-peach',
+  in_progress: 'bg-white',
+  neutral: 'bg-cream',
 };
 
-/** Status label: colour always comes with text, never alone. */
-export function Badge({ tone = 'neutral', children }: { tone?: BadgeTone; children: ReactNode }) {
+/** Status pill: ink text on a v4 fill, always with a word. In progress carries a pulsing peach dot. */
+export function Badge({ tone = 'neutral', dot, children }: { tone?: BadgeTone; dot?: boolean; children: ReactNode }) {
+  const showDot = dot ?? tone === 'in_progress';
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-sm font-medium ${tones[tone]}`}>
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+    <span
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border-2 border-ink px-3 py-0.5 text-sm font-bold text-ink ${fills[tone]}`}
+    >
+      {showDot ? <span aria-hidden="true" className="loop size-2 animate-[pulse-dot_2s_var(--ease-enter)_infinite] rounded-full bg-peach" /> : null}
       {children}
     </span>
   );

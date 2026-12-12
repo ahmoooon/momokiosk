@@ -4,9 +4,9 @@ import type { HotelEvent } from '@/lib/db/events';
 import type { EventAvailability } from '@/lib/rules/event-form';
 
 const AVAILABILITY_TONES: Record<EventAvailability, BadgeTone> = {
-  open: 'checked_in',
-  limited: 'confirmed',
-  full: 'cancelled',
+  open: 'sage',
+  limited: 'butter',
+  full: 'peach',
 };
 
 /** "Free" or "MYR 45.00": a zero or missing fee is free. */
@@ -22,5 +22,5 @@ export function AvailabilityBadge({ availability }: { availability: EventAvailab
 
 export function SampleBadge({ event }: { event: Pick<HotelEvent, 'isSample'> }) {
   const t = useTranslations('kiosk.playground');
-  return event.isSample ? <Badge>{t('sample')}</Badge> : null;
+  return event.isSample ? <Badge tone="white">{t('sample')}</Badge> : null;
 }

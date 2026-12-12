@@ -17,7 +17,7 @@ export function ErrorState({
 }) {
   const t = useTranslations('common');
   return (
-    <div role="alert" className="flex flex-col gap-6 border-s-4 border-status-cancelled bg-paper py-2 ps-6">
+    <div role="alert" className="flex flex-col gap-5 rounded-tile border-3 border-peach bg-white p-6 text-ink">
       <p className={size === 'kiosk' ? 'text-kiosk-body' : 'text-base'}>{message}</p>
       {onRetry || onCancel ? (
         <div className="flex flex-wrap gap-3">

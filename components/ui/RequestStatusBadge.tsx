@@ -3,10 +3,10 @@ import type { WorkStatus } from '@/lib/db/status';
 import { Badge, type BadgeTone } from './Badge';
 
 const TONES: Record<WorkStatus, BadgeTone> = {
-  pending: 'confirmed',
+  pending: 'butter',
   in_progress: 'in_progress',
-  completed: 'checked_in',
-  cancelled: 'cancelled',
+  completed: 'sage',
+  cancelled: 'peach',
 };
 
 /** Request status with its text label (colour never carries meaning alone). */

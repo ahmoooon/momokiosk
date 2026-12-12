@@ -3,8 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { fieldClass } from '@/components/ui/Field';
 
-const input = 'min-h-14 rounded-control border border-ink bg-paper px-4 text-kiosk-body';
+const input = fieldClass('kiosk');
 
 /** Email + booking ID. Typing a room number is never a way in. */
 export function ManualLookupForm({ busy, onSubmit }: { busy: boolean; onSubmit: (email: string, bookingId: string) => void }) {

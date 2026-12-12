@@ -65,6 +65,7 @@ test('showcase: a kiosk request appears in the queue, and Start and Complete rea
   await expect(row).toContainText(en.kiosk.services.items.towels.label);
   await expect(row).toContainText('2');
   await expect(row.getByText(status.pending, { exact: true })).toBeVisible();
+  await expect(row.getByText(status.pending, { exact: true })).toHaveCSS('background-color', 'rgb(251, 206, 129)');
 
   const roomPage = await page.context().newPage();
   await roomPage.goto(`/room/${roomToken}`);

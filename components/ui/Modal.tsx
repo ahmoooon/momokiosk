@@ -37,11 +37,11 @@ export function Modal({
         e.preventDefault();
         if (dismissible) onClose();
       }}
-      className="m-auto w-[min(92vw,44rem)] border border-ink bg-paper p-0 text-ink"
+      className="modal m-auto w-[min(92vw,44rem)] rounded-card border-3 border-ink bg-cream p-0 text-ink shadow-slab"
     >
       {open ? (
         <div className="flex flex-col gap-6 p-8">
-          <h2 id={titleId} className="text-kiosk-title font-semibold [font-stretch:87.5%]">
+          <h2 id={titleId} className="text-kiosk-title">
             {title}
           </h2>
           {children}
