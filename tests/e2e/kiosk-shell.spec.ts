@@ -33,8 +33,8 @@ test('choosing Arabic switches to right-to-left, and back', async ({ page }) => 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-// M2 opens Hotel Services and The Playground; the other tiles stay "Available soon".
-const LIVE_TILES = ['services', 'playground'];
+// M2 opens Hotel Services, The Playground and Room information; the other tiles stay "Available soon".
+const LIVE_TILES = ['services', 'playground', 'room'];
 
 test('dashboard shows check-in/out, the live tiles as links and the rest as not available yet', async ({ page }) => {
   await page.goto('/kiosk/home');

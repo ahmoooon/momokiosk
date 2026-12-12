@@ -19,7 +19,7 @@ const TILES = [
   { key: 'playground', hue: 'bg-hue-playground', icon: <PaletteIcon />, href: '/kiosk/playground' },
   { key: 'discover', hue: 'bg-hue-discover', icon: <MapPinIcon /> },
   { key: 'transport', hue: 'bg-hue-transport', icon: <TaxiIcon /> },
-  { key: 'room', hue: 'bg-hue-room', icon: <KeyIcon /> },
+  { key: 'room', hue: 'bg-hue-room', icon: <KeyIcon />, href: '/kiosk/room' },
 ] as const;
 
 /** Black sign plate: the two primary journeys. */

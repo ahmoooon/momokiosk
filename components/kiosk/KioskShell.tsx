@@ -13,11 +13,13 @@ type BackHandler = (() => void) | null;
 const BackContext = createContext<(handler: BackHandler) => void>(() => {});
 
 /** The verified in-stay guest on this kiosk (M2 spec §6.1), shown as the top-bar chip. */
-export type KioskGuest = { roomNumber: string; firstName: string };
-type GuestState = { guest: KioskGuest | null; refresh: () => Promise<void>; end: () => void };
+export type KioskGuest = { roomNumber: string; firstName: string; roomUrl: string };
+/** `ready` turns true once the first session check has answered, so pages don't flash a scan step. */
+type GuestState = { guest: KioskGuest | null; ready: boolean; refresh: () => Promise<void>; end: () => void };
 const endSession = () => kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true });
 const GuestContext = createContext<GuestState>({
   guest: null,
+  ready: false,
   refresh: async () => {},
   end: () => void endSession(),
 });
@@ -25,7 +27,7 @@ const GuestContext = createContext<GuestState>({
 async function loadGuest(pendingEnd: Promise<unknown> | null): Promise<KioskGuest | null> {
   if (pendingEnd) await pendingEnd;
   const res = await kioskFetch<KioskSessionState>('/api/kiosk/session');
-  return res.ok && res.data.verified ? { roomNumber: res.data.roomNumber, firstName: res.data.firstName } : null;
+  return res.ok && res.data.verified ? { roomNumber: res.data.roomNumber, firstName: res.data.firstName, roomUrl: res.data.roomUrl } : null;
 }
 
 /** Verified-guest state: `refresh` after a successful verify; `end` signs the guest out at once. */
@@ -71,6 +73,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
 
   const router = useRouter();
   const [guest, setGuest] = useState<KioskGuest | null>(null);
+  const [ready, setReady] = useState(false);
   // A sign-out still in flight must land before we ask again, or the chip could come back.
   const pendingEnd = useRef<Promise<unknown> | null>(null);
   const refresh = useCallback(async () => setGuest(await loadGuest(pendingEnd.current)), []);
@@ -86,13 +89,15 @@ export function KioskShell({ children }: { children: ReactNode }) {
     if (isWelcome) return;
     let current = true;
     void loadGuest(pendingEnd.current).then((g) => {
-      if (current) setGuest(g);
+      if (!current) return;
+      setGuest(g);
+      setReady(true);
     });
     return () => {
       current = false;
     };
   }, [pathname, isWelcome]);
-  const guestState = useMemo(() => ({ guest, refresh, end }), [guest, refresh, end]);
+  const guestState = useMemo(() => ({ guest, ready, refresh, end }), [guest, ready, refresh, end]);
 
   const onExpire = useCallback(() => {
     end();

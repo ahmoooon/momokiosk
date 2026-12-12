@@ -203,6 +203,13 @@
       "register": "Register",
       "registerHint": "Registration is separate from your reminder. Scan to register on your phone.",
       "verifyTitle": "Scan your booking QR to save this reminder"
+    },
+    "roomInfo": {
+      "title": "Room information",
+      "verifyTitle": "Scan your booking QR to see your room",
+      "roomLabel": "Room {room}",
+      "qrHint": "Scan with your phone to open your room page.",
+      "done": "Done"
     }
   },
   "errors": {
