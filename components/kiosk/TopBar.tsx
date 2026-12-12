@@ -1,23 +1,13 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { BackIcon } from '@/components/icons/BackIcon';
-import { GlobeIcon } from '@/components/icons/GlobeIcon';
-import { HomeIcon } from '@/components/icons/HomeIcon';
-import { Modal } from '@/components/ui/Modal';
-import { setLocale } from '@/lib/i18n/client';
 import { kioskFetch } from '@/lib/kiosk/api';
-import { LOCALE_META, isLocale } from '@/lib/i18n/locales';
-import { LanguageGrid } from './LanguageGrid';
+import { LanguageMenu } from './LanguageMenu';
 
-const control =
-  'inline-flex min-h-14 items-center gap-2 rounded-control px-4 text-kiosk-small font-medium text-ink ' +
-  'transition-colors duration-150 active:bg-surface hover:bg-surface';
+const BACK = ['nav-back'];
 
-/** Always-visible kiosk navigation: Home, Back (when there is a previous step), Language. */
+/** Inner kiosk screens: round Back (when there is a previous step) and Home, the guest chip, the language pill. */
 export function TopBar({
   onBack,
   guest,
@@ -31,57 +21,45 @@ export function TopBar({
 }) {
   const t = useTranslations('common');
   const tChip = useTranslations('kiosk.guestChip');
-  const locale = useLocale();
-  const router = useRouter();
-  const [picking, setPicking] = useState(false);
-  const current = isLocale(locale) ? locale : 'en';
 
   return (
-    <header className="flex items-center justify-between gap-2 border-b border-hairline px-4 py-2">
-      <nav className="flex items-center gap-1">
-        <Link
-          href="/kiosk/home"
-          className={control}
-          onClick={() => (onHome ? onHome() : void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true }))}
-        >
-          <HomeIcon className="size-6" />
-          {t('home')}
-        </Link>
+    <header style={{ viewTransitionName: 'kiosk-bar' }} className="relative z-40 flex items-center justify-between gap-3 px-[clamp(1.5rem,4vw,3.5rem)] pt-6 pb-2">
+      <nav className="flex items-center gap-3">
         {onBack ? (
-          <button type="button" onClick={onBack} className={control}>
-            <BackIcon className="size-6 rtl:-scale-x-100" />
-            {t('back')}
+          <button type="button" onClick={onBack} aria-label={t('back')} className="round-btn">
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" className="rtl:-scale-x-100">
+              <path d="M16 5l-8 8 8 8" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
         ) : null}
+        <Link
+          href="/kiosk"
+          transitionTypes={BACK}
+          aria-label={t('home')}
+          className="round-btn"
+          onClick={() => (onHome ? onHome() : void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true }))}
+        >
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 13 14 4l10 9" />
+            <path d="M7 11v12h14V11" />
+          </svg>
+        </Link>
       </nav>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-3">
         {guest ? (
-          <span data-testid="guest-chip" className="inline-flex min-h-14 items-center gap-1 rounded-control border border-ink ps-4 text-kiosk-small font-semibold">
+          <span data-testid="guest-chip" className="inline-flex min-h-14 items-center gap-2 rounded-full border-3 border-ink bg-butter ps-5 pe-1.5 text-kiosk-small font-bold">
             {tChip('label', { room: guest.roomNumber })}
-            <button type="button" onClick={onEndGuest} className={control}>
+            <button
+              type="button"
+              onClick={onEndGuest}
+              className="min-h-11 rounded-full bg-ink px-4 text-cream transition-transform duration-150 active:scale-95"
+            >
               {tChip('end')}
             </button>
           </span>
         ) : null}
-        <button type="button" onClick={() => setPicking(true)} className={control} aria-label={t('language')}>
-          <GlobeIcon className="size-6" />
-          <span aria-hidden="true">{LOCALE_META[current].endonym}</span>
-        </button>
+        <LanguageMenu tone="onCream" />
       </div>
-      <Modal open={picking} onClose={() => setPicking(false)} title={t('chooseLanguageTitle')}>
-        <LanguageGrid
-          label={t('chooseLanguageTitle')}
-          current={current}
-          onSelect={(l) => {
-            setLocale(l);
-            setPicking(false);
-            router.refresh();
-          }}
-        />
-        <button type="button" onClick={() => setPicking(false)} className={`${control} self-end border border-ink`}>
-          {t('close')}
-        </button>
-      </Modal>
     </header>
   );
 }

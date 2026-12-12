@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import type { KioskSessionState } from '@/app/api/kiosk/session/route';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -61,13 +62,15 @@ export function useReturnToWelcome(): () => void {
 }
 
 /**
- * Wraps every /kiosk route: top bar everywhere except Welcome, and the idle
- * timeout (also not on Welcome). On expiry: end the guest session, reset the
- * language to English and return to Welcome.
+ * Wraps every /kiosk route: the top bar on every screen but the start screen,
+ * and the idle timeout. The start screen only times out when a guest left it
+ * in another language. On expiry: end the guest session, reset the language
+ * to English and return to the start screen.
  */
 export function KioskShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isWelcome = pathname === '/kiosk';
+  const isStart = pathname === '/kiosk';
+  const locale = useLocale();
   const [onBack, setOnBack] = useState<BackHandler>(null);
   const register = useCallback((h: BackHandler) => setOnBack(() => h), []);
 
@@ -86,7 +89,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
     });
   }, []);
   useEffect(() => {
-    if (isWelcome) return;
+    if (isStart) return;
     let current = true;
     void loadGuest(pendingEnd.current).then((g) => {
       if (!current) return;
@@ -96,7 +99,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
     return () => {
       current = false;
     };
-  }, [pathname, isWelcome]);
+  }, [pathname, isStart]);
   const guestState = useMemo(() => ({ guest, ready, refresh, end }), [guest, ready, refresh, end]);
 
   const onExpire = useCallback(() => {
@@ -105,7 +108,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
     router.replace('/kiosk');
     router.refresh();
   }, [end, router]);
-  const idle = useIdleTimer({ enabled: !isWelcome, onExpire });
+  const idle = useIdleTimer({ enabled: !isStart || locale !== 'en', onExpire });
 
   // Marks the shell as interactive (timers armed); e2e tests wait for this before faking time.
   const rootRef = useRef<HTMLDivElement>(null);
@@ -116,21 +119,25 @@ export function KioskShell({ children }: { children: ReactNode }) {
   return (
     <GuestContext.Provider value={guestState}>
       <BackContext.Provider value={register}>
-        <div ref={rootRef} className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
-          {isWelcome ? null : (
+        <div ref={rootRef} className="kiosk grain flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+          {isStart ? null : (
             <TopBar
               onBack={onBack ?? undefined}
               guest={guest}
               onEndGuest={() => {
                 end();
-                router.push('/kiosk/home');
+                router.push('/kiosk', { transitionTypes: ['nav-back'] });
               }}
               onHome={end}
             />
           )}
-          <main className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1.5rem,3vw,3rem)]">
-            {children}
-          </main>
+          {isStart ? (
+            children
+          ) : (
+            <main className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1.25rem,2.5vw,2.5rem)]">
+              {children}
+            </main>
+          )}
           <IdleWarning open={idle.warning} secondsLeft={idle.secondsLeft} onStillHere={idle.stillHere} />
         </div>
       </BackContext.Provider>

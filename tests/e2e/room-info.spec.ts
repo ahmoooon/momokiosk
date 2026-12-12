@@ -15,7 +15,7 @@ async function stayInfo(id: string): Promise<{ roomNumber: string; roomToken: st
 }
 
 async function openRoomInfo(page: Page) {
-  await page.goto('/kiosk/home');
+  await page.goto('/kiosk');
   await page.locator('[data-hydrated="true"]').waitFor();
   await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.room) }).click();
   await expect(page.getByRole('heading', { name: ri.title, level: 1 })).toBeVisible();

@@ -183,7 +183,7 @@ export default function CheckOutPage() {
           {state.leaving ? (
             <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.sessionEnded')}</p>
           ) : (
-            <Button size="kiosk" onClick={() => void leave('/kiosk/home')} className="self-start">
+            <Button size="kiosk" onClick={() => void leave('/kiosk')} className="self-start">
               {t('common.startAgain')}
             </Button>
           )}

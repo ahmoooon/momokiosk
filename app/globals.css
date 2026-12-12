@@ -241,6 +241,10 @@
       transform: translateY(-4px);
     }
   }
+  /* Language menu grows from the pill. */
+  .lang-menu:not([hidden]) {
+    animation: modal-in var(--t-menu) var(--ease-enter);
+  }
   /* Modal opens from .95 on the enter curve. */
   dialog.modal[open] {
     animation: modal-in var(--t-menu) var(--ease-enter);
@@ -299,6 +303,17 @@
   animation:
     180ms var(--ease-enter) 100ms both vt-fade,
     var(--t-page-back) var(--ease-move) both vt-slide;
+}
+/* The kiosk top bar stays put while the content slides. */
+::view-transition-group(kiosk-bar) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(kiosk-bar) {
+  display: none;
+}
+::view-transition-new(kiosk-bar) {
+  animation: none;
 }
 [dir="rtl"]::view-transition-old(.nav-forward),
 [dir="rtl"]::view-transition-new(.nav-back) {

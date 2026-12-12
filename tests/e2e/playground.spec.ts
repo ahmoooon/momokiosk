@@ -61,7 +61,7 @@ async function verifyManually(page: Page, stay: { email: string; bookingId: stri
 test('the list shows upcoming events with fee and availability, and hides ended ones', async ({ page }) => {
   await addEvent('Upcoming batik', 120, { fee_myr: 45, availability: 'limited' });
   await addEvent('Ended yoga', -180);
-  await openKiosk(page, '/kiosk/home');
+  await openKiosk(page, '/kiosk');
   await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.playground) }).click();
   await expect(page.getByRole('heading', { name: p.title, level: 1 })).toBeVisible();
 

@@ -25,27 +25,19 @@
     "autoReturn": "This screen returns to the start in a few seconds."
   },
   "kiosk": {
-    "welcome": {
-      "title": "Welcome to MoMo’s",
-      "campaign": "Skip the reception queue. Check in and out right here.",
-      "chooseLanguage": "Choose your language to begin"
-    },
     "home": {
-      "title": "How can we help?",
       "checkIn": "Check in",
-      "checkInHint": "Have your booking QR or booking ID ready",
+      "checkInHint": "Scan the QR in your booking email, or type your email instead.",
       "checkOut": "Check out",
-      "checkOutHint": "Settle any charges and return your key",
-      "servicesLabel": "Hotel services",
-      "availableSoon": "Available soon",
+      "checkOutHint": "Settle up and drop your key.",
       "tiles": {
-        "services": "Hotel Services",
-        "ai": "Ask MoMo AI",
+        "services": "Hotel help",
+        "ai": "Ask MoMo",
         "bigBuns": "Big Buns",
         "playground": "The Playground",
-        "discover": "Discover Kuala Lumpur",
-        "transport": "Transport / Airport",
-        "room": "Room information"
+        "discover": "Discover KL",
+        "transport": "Rides",
+        "room": "Your room"
       }
     },
     "idle": {
@@ -119,7 +111,7 @@
       "end": "End session"
     },
     "services": {
-      "title": "Hotel Services",
+      "title": "Hotel help",
       "chooseItem": "What can we bring you?",
       "items": {
         "towels": {
@@ -210,6 +202,61 @@
       "roomLabel": "Room {room}",
       "qrHint": "Scan with your phone to open your room page.",
       "done": "Done"
+    },
+    "start": {
+      "welcome": "Welcome to MoMo’s Kuala Lumpur",
+      "greeting": {
+        "morning": "Good morning.",
+        "afternoon": "Good afternoon.",
+        "evening": "Good evening."
+      },
+      "sticker": "skip the queue ✦ check in here ✦",
+      "whileHere": "While you’re here",
+      "tapCard": "Tap a card",
+      "toYourRoom": "To your room",
+      "chip": {
+        "now": "On now",
+        "tonight": "Tonight · {time}",
+        "today": "Today · {time}",
+        "tomorrow": "Tomorrow · {time}",
+        "later": "{date}"
+      },
+      "tickerLabel": "What’s on",
+      "ticker": "The Playground: {title}, {when}",
+      "footerHelp": "Need a person? Our team is at the front desk.",
+      "footerLanguages": "16 languages",
+      "photoCredits": "Photo credits",
+      "comingSoon": "Coming soon",
+      "sheets": {
+        "bigBuns": {
+          "title": "Big Buns",
+          "body": "Order burgers and Malaysian plates from our kitchen, brought up to your room."
+        },
+        "ai": {
+          "title": "Ask MoMo",
+          "body": "Ask about the hotel and the city in your own language, any time of day."
+        },
+        "discover": {
+          "title": "Discover KL",
+          "body": "Food streets, sights and shops near the hotel, and how to get there."
+        },
+        "rides": {
+          "title": "Rides",
+          "body": "Trains, taxis and the LRT: getting to the airport and around the city."
+        }
+      },
+      "askSamples": [
+        "What time is breakfast?",
+        "Where can I eat nasi lemak nearby?",
+        "How do I get to KLCC?"
+      ],
+      "credits": {
+        "intro": "Stand-in photos from Wikimedia Commons, used until MoMo’s own photos arrive.",
+        "by": "Photo: {author}",
+        "licence": "Licence: {licence}",
+        "source": "Source"
+      },
+      "tickerPause": "What’s on. Tap to pause or play"
     }
   },
   "errors": {

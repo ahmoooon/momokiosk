@@ -79,7 +79,7 @@ export default function CheckInPage() {
         <StayDetails
           stay={state.stay}
           onConfirm={() => setState({ step: 'keycard', stay: state.stay })}
-          onNotMe={() => void leave('/kiosk/home')}
+          onNotMe={() => void leave('/kiosk')}
         />
       ) : null}
 
@@ -90,7 +90,7 @@ export default function CheckInPage() {
             setState({ step: 'done', result });
             returnToWelcomeIn(DONE_AUTO_RETURN_MS);
           }}
-          onCancel={() => void leave('/kiosk/home')}
+          onCancel={() => void leave('/kiosk')}
         />
       ) : null}
 
@@ -130,7 +130,7 @@ export default function CheckInPage() {
           {state.leaving ? (
             <p className="text-kiosk-small text-ink-muted">{t('kiosk.checkin.sessionEnded')}</p>
           ) : (
-            <Button size="kiosk" onClick={() => void leave('/kiosk/home')} className="self-start">
+            <Button size="kiosk" onClick={() => void leave('/kiosk')} className="self-start">
               {t('common.startAgain')}
             </Button>
           )}

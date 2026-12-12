@@ -26,7 +26,7 @@ export function nightsBetween(arrival: string, departure: string): number {
   return Math.round((toUtcMs(departure) - toUtcMs(arrival)) / 86_400_000);
 }
 
-const KL_OFFSET_MS = 8 * 3_600_000; // Kuala Lumpur is UTC+8 all year (no DST).
+export const KL_OFFSET_MS = 8 * 3_600_000; // Kuala Lumpur is UTC+8 all year (no DST).
 
 /** `'YYYY-MM-DDTHH:MM'` in KL time (as typed into a datetime-local input) → UTC ISO string. */
 export function klLocalToIso(local: string): string {
