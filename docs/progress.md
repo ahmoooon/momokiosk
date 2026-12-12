@@ -4,7 +4,7 @@
 |---|---|
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
-| M3 City | in progress 2026-12-13: design approved, locations confirmed, plan `docs/superpowers/plans/2026-12-13-m3-city.md` |
+| M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
 | M4 Ask MoMo AI | not started |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
@@ -113,3 +113,10 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Airports (confirmed): KLIA T1 `ChIJw_aELYe_zTERW_kdoxnF2zE` (2.75427, 101.70466); KLIA T2 `ChIJd15z4ZW_zTERZcqP9BDPhvo` (2.74471, 101.68521); Subang, Sultan Abdul Aziz Shah Airport `ChIJr03Y-mlOzDERlMh7TQEFEvM` (3.12816, 101.55232). Google files the KLIA picks as the terminal rail stations inside each terminal.
 - KL transit: covered. Hotel to KLIA T1: walk, KL Monorail, walk, KLIA Ekspres; 72 min, 63 km.
 - Cycling: Routes API returns no bicycle route hotel to KLCC, so there is no Cycle tab (brief: "cycling only if supported").
+
+## M3 build (2026-12-13)
+
+- Screens: `/kiosk/discover` (map, chips, search, open now, numbered cards and pins), `/kiosk/discover/[placeId]` (Take Me There: walk, drive, public transport; directions QR + link + address), `/kiosk/rides` (KLIA T1/T2/Subang, live drive and train routes, Grab guidance). The Discover KL and Rides start-screen tiles are links now; Big Buns and Ask MoMo stay Coming soon.
+- Google is called only from `lib/maps/google.ts` (server key). `MAPS_FAKE=1` answers from `tests/fixtures/maps/`; Playwright starts its server that way and every maps spec checks `/api/maps/health` first. `check-bundle` fails if `MAPS_FAKE` reaches the client.
+- Maps API calls are capped per kiosk device: 60 calls, then a one-minute pause (reuses the lookup counter in `rate_limits`). Routes use Google's basic (non-traffic-aware) routing to stay on the larger free tier.
+- Verification: lint, typecheck, vitest 139/139, Playwright 130/130, production build, bundle check clean.

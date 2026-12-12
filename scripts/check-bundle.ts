@@ -17,6 +17,8 @@ const SECRET_NAMES = [
   'TELEGRAM_WEBHOOK_SECRET',
   'DEMO_GUEST_A_EMAIL',
   'DEMO_GUEST_B_EMAIL',
+  // Not a secret, but the fake-Google switch for tests must stay server-side (M3 spec §5.7).
+  'MAPS_FAKE',
 ];
 
 async function walk(dir: string): Promise<string[]> {
