@@ -92,7 +92,7 @@ export async function placeDetails(id: string, lang: string): Promise<RawPlace> 
   return call(url, { method: 'GET', fieldMask: placesMask('') });
 }
 
-export async function computeRoute(body: { destination: { placeId: string } } & object): Promise<{ routes?: RawRoute[] }> {
+export async function computeRoute(body: { destination: { placeId: string } } & Record<string, unknown>): Promise<{ routes?: RawRoute[] }> {
   if (isMapsFake()) return fakeComputeRoute(body);
   return call('https://routes.googleapis.com/directions/v2:computeRoutes', { method: 'POST', fieldMask: ROUTE_FIELDS, body });
 }
