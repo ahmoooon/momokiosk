@@ -1,9 +1,7 @@
 import { createHash } from 'node:crypto';
 
-/** Realtime channel names. Pings carry no data; see migration 20261212000005. */
-export const STAFF_TOPIC = 'staff';
-export const EVENTS_TOPIC = 'events';
-export const CHANGED_EVENT = 'changed';
+// Pings carry no data; see migration 20261212000005. Names live in channels.ts (browser-safe).
+export { CHANGED_EVENT, EVENTS_TOPIC, STAFF_TOPIC } from './channels.ts';
 
 /**
  * A stay's channel: a hash of its room token, so the channel name never

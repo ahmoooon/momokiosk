@@ -326,7 +326,25 @@
     "title": "Room {room}",
     "greeting": "Hello, {firstName}",
     "stay": "{arrival} to {departure}",
-    "comingSoon": "Requests, orders and messages will appear here soon.",
-    "stayEnded": "This stay has ended. Thank you for staying at MoMo’s."
+    "stayEnded": "This stay has ended. Thank you for staying at MoMo’s.",
+    "requestsTitle": "Your requests",
+    "requestsEmpty": "No requests yet. Ask at the kiosk any time.",
+    "remindersTitle": "Event reminders",
+    "remindersEmpty": "Save events from The Playground at the kiosk.",
+    "chargesTitle": "Room charges",
+    "chargesTotal": "Total",
+    "chargesHint": "Settle at check-out.",
+    "cancelledNote": "Cancelled — please see reception if you still need this.",
+    "updated": "Updated {time}",
+    "endedTag": "Ended",
+    "banner": {
+      "minutes": "{title} starts in {minutes} min",
+      "hours": "{title} starts in {hours} h",
+      "later": "{title} · {when}",
+      "now": "{title} is happening now"
+    },
+    "live": {
+      "paused": "Live updates paused — reconnecting"
+    }
   }
 }
