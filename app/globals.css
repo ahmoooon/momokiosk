@@ -1,75 +1,229 @@
 @import "tailwindcss";
 
 /*
- * MoMo Access design tokens — "lobby wayfinding".
- * White paper, near-black ink, hairline rules, colour only in the icons (one
- * hue per service). Primary actions are black sign plates set in Archivo
- * semi-condensed, like building signage. 8 px spacing scale (Tailwind steps
- * of 2), 12-column grid. All icon hues and text pairs meet 4.5:1 on white.
+ * MoMo Access design tokens — v4 "colourful and chunky" (approved 2026-12-12).
+ * Cream ground, sage-charcoal ink, butter / sage / peach fills, 3 px ink
+ * borders with hard ink shadows that press down on touch. Bricolage Grotesque
+ * for display, Figtree for text. Muted ink never sits on sage or peach.
  */
 @theme {
-  --color-paper: #ffffff;
-  --color-ink: #161616;
-  --color-ink-muted: #575757;
-  --color-hairline: #d9d9d9;
-  --color-surface: #f4f4f3;
-  --color-pressed: #3a3a3a;
-  --color-focus: #2457f5;
+  --color-cream: #fff8ec;
+  --color-ink: #26302a;
+  --color-ink-muted: #4f5c53;
+  --color-butter: #fbce81;
+  --color-sage: #94a497;
+  --color-peach: #f59b7e;
+  --color-white: #ffffff;
+  /* Text-safe darker tones for status words on cream (≥ 4.5:1). */
+  --color-danger: #a8432a;
+  --color-ok: #3f5446;
 
-  /* One hue per service tile icon. */
-  --color-hue-services: #c2410c;
-  --color-hue-ai: #6d28d9;
-  --color-hue-bigbuns: #dc2626;
-  --color-hue-playground: #db2777;
-  --color-hue-discover: #047857;
-  --color-hue-transport: #a16207;
-  --color-hue-room: #0369a1;
-  --color-hue-checkin: #161616;
-
-  /* Status badges always pair colour with a text label. */
-  --color-status-confirmed: #1d4ed8;
-  --color-status-checked-in: #15803d;
-  --color-status-checked-out: #525252;
-  --color-status-cancelled: #b91c1c;
+  /* Legacy names kept as aliases so un-restyled code still reads as v4. */
+  --color-paper: #fff8ec;
+  --color-surface: #ffffff;
+  --color-hairline: #26302a;
+  --color-pressed: #3d4a42;
+  --color-focus: #26302a;
+  --color-status-confirmed: #26302a;
+  --color-status-checked-in: #3f5446;
+  --color-status-checked-out: #4f5c53;
+  --color-status-cancelled: #a8432a;
+  --color-hue-services: #94a497;
+  --color-hue-ai: #fbce81;
+  --color-hue-bigbuns: #f59b7e;
+  --color-hue-playground: #f59b7e;
+  --color-hue-discover: #94a497;
+  --color-hue-transport: #f59b7e;
+  --color-hue-room: #fbce81;
+  --color-hue-checkin: #f59b7e;
 
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Kiosk type scales with viewport width: 820 px iPad and 1080 px kiosk. */
-  --text-sign: clamp(2.25rem, 0.5rem + 4.6vw, 3.5rem);
+  --text-greeting: clamp(3.5rem, 0.6rem + 9vw, 7rem);
+  --text-greeting--line-height: 0.92;
+  --text-slab: clamp(2.25rem, 0.4rem + 5.4vw, 4rem);
+  --text-slab--line-height: 1;
+  --text-sign: clamp(2.25rem, 0.25rem + 5.3vw, 4rem);
   --text-sign--line-height: 1;
+  --text-section: clamp(1.75rem, 0.6rem + 2.6vw, 2.5rem);
+  --text-section--line-height: 1.05;
   --text-kiosk-title: clamp(1.75rem, 0.5rem + 3.4vw, 2.75rem);
-  --text-kiosk-title--line-height: 1.1;
-  --text-kiosk-body: clamp(1.125rem, 0.5rem + 1.4vw, 1.5rem);
-  --text-kiosk-body--line-height: 1.45;
-  --text-kiosk-small: clamp(1rem, 0.5rem + 0.9vw, 1.25rem);
-  --text-kiosk-small--line-height: 1.4;
+  --text-kiosk-title--line-height: 1.05;
+  --text-kiosk-body: clamp(1.125rem, 0.5rem + 1.75vw, 1.625rem);
+  --text-kiosk-body--line-height: 1.35;
+  --text-kiosk-small: clamp(1rem, 0.45rem + 1.2vw, 1.375rem);
+  --text-kiosk-small--line-height: 1.3;
 
-  --radius-control: 6px;
+  --radius-control: 16px;
+  --radius-input: 16px;
+  --radius-button: 22px;
+  --radius-tile: 24px;
+  --radius-slab: 30px;
+  --radius-card: 30px;
+
+  --shadow-slab: 0 7px 0 var(--color-ink);
+  --shadow-tile: 0 5px 0 var(--color-ink);
+  --shadow-button: 0 6px 0 var(--color-ink);
+  --shadow-small: 0 4px 0 var(--color-ink);
+
+  /* Motion tokens (spec "Motion"). */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+:root {
+  --t-press: 0.14s;
+  --t-hover: 0.15s;
+  --t-menu: 0.2s;
+  --t-menu-out: 0.14s;
+  --t-swap: 0.32s;
+  --t-swap-out: 0.15s;
+  --t-page: 0.38s;
+  --t-page-back: 0.3s;
+  --t-sheet: 0.38s;
+  --t-sheet-out: 0.28s;
+  --t-card: 0.34s;
 }
 
 @theme inline {
-  /* Archivo for Latin/Vietnamese; system faces for every other script. */
-  --font-sans: var(--font-archivo), system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC",
+  /* Latin/Vietnamese from the web fonts; system faces for every other script. */
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "PingFang SC",
     "PingFang TC", "Microsoft YaHei", "Apple SD Gothic Neo", "Malgun Gothic", "Thonburi", "Leelawadee UI",
     "Geeza Pro", "Tamil Sangam MN", "Kohinoor Devanagari", "Nirmala UI", "Noto Sans", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), system-ui, -apple-system, "Segoe UI",
+    "Hiragino Sans", "PingFang SC", "PingFang TC", "Microsoft YaHei", "Apple SD Gothic Neo", "Malgun Gothic",
+    "Thonburi", "Leelawadee UI", "Geeza Pro", "Tamil Sangam MN", "Kohinoor Devanagari", "Nirmala UI",
+    "Noto Sans", sans-serif;
 }
 
 @layer base {
   html {
-    background: var(--color-paper);
+    background: var(--color-cream);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
   }
   body {
+    background: var(--color-cream);
     font-family: var(--font-sans);
+    font-weight: 600;
     -webkit-font-smoothing: antialiased;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
   :focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 3px;
+    outline: 4px solid var(--color-ink);
+    outline-offset: 5px;
   }
   dialog::backdrop {
-    background: rgb(22 22 22 / 0.45);
+    background: rgb(38 48 42 / 0.5);
+  }
+}
+
+@layer components {
+  /* Chunky surface: 3 px ink border. Shadow depth comes from --depth. */
+  .chunky {
+    border: 3px solid var(--color-ink);
+  }
+
+  /*
+   * Press-down: the shadow is the depth. On :active the element sinks by its
+   * depth at once (0 s) and springs back over 140 ms when released.
+   */
+  .press {
+    --depth: 6px;
+    border: 3px solid var(--color-ink);
+    box-shadow: 0 var(--depth) 0 var(--color-ink);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform var(--t-press) var(--ease-press),
+      box-shadow var(--t-press) var(--ease-press),
+      background-color var(--t-hover) ease;
+  }
+  .press-sm {
+    --depth: 4px;
+  }
+  .press-slab {
+    --depth: 7px;
+  }
+  .press-tile {
+    --depth: 5px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .press:not(:disabled):hover,
+    .hv:hover .press {
+      transform: translateY(-2px);
+      box-shadow: 0 calc(var(--depth) + 2px) 0 var(--color-ink);
+    }
+  }
+  .press:not(:disabled):active,
+  .hv .press:not(:disabled):active {
+    transform: translateY(calc(var(--depth) - 1px));
+    box-shadow: 0 1px 0 var(--color-ink);
+    transition-duration: 0s;
+  }
+  .press:disabled {
+    box-shadow: 0 1px 0 var(--color-ink);
+    transform: translateY(calc(var(--depth) - 1px));
+  }
+
+  /* Round icon button (back, home, close): 64 px, presses by scaling. */
+  .round-btn {
+    display: grid;
+    place-items: center;
+    inline-size: 64px;
+    block-size: 64px;
+    flex: none;
+    border-radius: 999px;
+    border: 3px solid var(--color-ink);
+    background: var(--color-cream);
+    color: var(--color-ink);
+    touch-action: manipulation;
+    transition:
+      background-color var(--t-hover) ease,
+      transform var(--t-press) var(--ease-press);
+  }
+  .round-btn:active {
+    transform: scale(0.94);
+    transition-duration: 0s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .round-btn:hover {
+      background: var(--color-butter);
+    }
+  }
+
+  /* Film grain over the kiosk (decorative, never blocks taps). */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.13;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Entrance: each .enter element rises in, delayed by --d. */
+  .enter {
+    animation: rise-in 0.55s var(--ease-enter) var(--d, 0ms) both;
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
   }
 }
 
@@ -86,11 +240,75 @@
   user-select: text;
 }
 
+/* Page slides between kiosk screens (React <ViewTransition>, Next guide). */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    var(--t-page) var(--ease-move) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+  animation:
+    210ms var(--ease-enter) 120ms both vt-fade,
+    var(--t-page) var(--ease-move) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+  animation:
+    120ms ease-in both vt-fade reverse,
+    var(--t-page-back) var(--ease-move) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+  animation:
+    180ms var(--ease-enter) 100ms both vt-fade,
+    var(--t-page-back) var(--ease-move) both vt-slide;
+}
+[dir="rtl"]::view-transition-old(.nav-forward),
+[dir="rtl"]::view-transition-new(.nav-back) {
+  --slide-offset: 60px;
+}
+[dir="rtl"]::view-transition-new(.nav-forward),
+[dir="rtl"]::view-transition-old(.nav-back) {
+  --slide-offset: -60px;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* Reduced motion: loops stop, travel becomes a fade, press feedback stays. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .enter {
+    animation-name: fade-in;
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  .loop {
+    animation: none !important;
+  }
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 150ms ease-in both vt-fade reverse;
+  }
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: 200ms ease-out both vt-fade;
   }
 }
