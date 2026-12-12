@@ -119,7 +119,7 @@ export default async function StartScreen() {
     : null;
   const ticker = events.slice(0, 6).map((e) => s('ticker', { title: e.title, when: when(e.startsAt) }));
   const tile = `${styles.tile} press press-tile`;
-  const soon = (key: 'bigBuns' | 'ai' | 'discover' | 'rides') => (
+  const soon = (key: 'bigBuns' | 'ai') => (
     <>
       <p className={styles.sub}>{s(`sheets.${key}.body`)}</p>
       <span className={styles.soon}>{s('comingSoon')}</span>
@@ -261,23 +261,14 @@ export default async function StartScreen() {
               </SheetButton>
             </Cell>
             <Cell span="span3" d={550}>
-              <SheetButton
-                className={tile}
-                title={s('sheets.discover.title')}
-                header={<SheetHeader photo={PHOTOS.nasiLemak} />}
-                content={
-                  <>
-                    <span className={styles.photo}>
-                      <Photo photo={PHOTOS.nasiLemak} sizes="25vw" />
-                    </span>
-                    <span className={styles.lab} data-fit="discover">
-                      {t('home.tiles.discover')}
-                    </span>
-                  </>
-                }
-              >
-                {soon('discover')}
-              </SheetButton>
+              <NavLink dir="forward" href="/kiosk/discover" className={tile}>
+                <span className={styles.photo}>
+                  <Photo photo={PHOTOS.nasiLemak} sizes="25vw" />
+                </span>
+                <span className={styles.lab} data-fit="discover">
+                  {t('home.tiles.discover')}
+                </span>
+              </NavLink>
             </Cell>
             <Cell span="span2" d={590}>
               <NavLink dir="forward" href="/kiosk/services" className={`${tile} ${styles.icon} bg-sage!`} data-fit="help">
@@ -286,21 +277,10 @@ export default async function StartScreen() {
               </NavLink>
             </Cell>
             <Cell span="span2" d={630}>
-              <SheetButton
-                className={`${tile} ${styles.icon} bg-peach!`}
-                title={s('sheets.rides.title')}
-                header={<SheetHeader photo={PHOTOS.train} />}
-                content={
-                  <>
-                    {TAXI}
-                    <span className={styles.tileTitle} data-fit="rides">
-                      {t('home.tiles.transport')}
-                    </span>
-                  </>
-                }
-              >
-                {soon('rides')}
-              </SheetButton>
+              <NavLink dir="forward" href="/kiosk/rides" className={`${tile} ${styles.icon} bg-peach!`} data-fit="rides">
+                {TAXI}
+                <span className={styles.tileTitle}>{t('home.tiles.transport')}</span>
+              </NavLink>
             </Cell>
             <Cell span="span2" d={660}>
               <NavLink dir="forward" href="/kiosk/room" className={`${tile} ${styles.icon}`} data-fit="room">

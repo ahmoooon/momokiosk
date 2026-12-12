@@ -71,7 +71,9 @@ test('built services are links; unbuilt ones open a Coming soon sheet', async ({
   for (const key of ['services', 'playground', 'room']) {
     await expect(page.getByRole('link', { name: new RegExp(tiles[key]) })).toBeVisible();
   }
-  for (const key of ['bigBuns', 'ai', 'discover', 'rides'] as const) {
+  await expect(page.getByRole('link', { name: new RegExp(tiles.discover) })).toHaveAttribute('href', '/kiosk/discover');
+  await expect(page.getByRole('link', { name: new RegExp(tiles.transport) })).toHaveAttribute('href', '/kiosk/rides');
+  for (const key of ['bigBuns', 'ai'] as const) {
     await page.getByRole('button', { name: new RegExp(s.sheets[key].title) }).click();
     const sheet = page.getByRole('dialog', { name: s.sheets[key].title });
     await expect(sheet).toContainText(s.comingSoon);

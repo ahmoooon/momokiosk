@@ -237,14 +237,6 @@
         "ai": {
           "title": "Ask MoMo",
           "body": "Ask about the hotel and the city in your own language, any time of day."
-        },
-        "discover": {
-          "title": "Discover KL",
-          "body": "Food streets, sights and shops near the hotel, and how to get there."
-        },
-        "rides": {
-          "title": "Rides",
-          "body": "Trains, taxis and the LRT: getting to the airport and around the city."
         }
       },
       "askSamples": [
@@ -259,6 +251,102 @@
         "source": "Source"
       },
       "tickerPause": "What’s on. Tap to pause or play"
+    },
+    "discover": {
+      "title": "Discover KL",
+      "searchLabel": "Search places near MoMo's",
+      "searchPlaceholder": "Food, shops, a street name…",
+      "search": "Search",
+      "chipsLabel": "What are you looking for?",
+      "chips": {
+        "food": "Local food",
+        "malls": "Malls",
+        "cafes": "Cafés",
+        "sights": "Sights",
+        "transit": "Public transport",
+        "airports": "Airports"
+      },
+      "openNow": "Open now",
+      "sorted": "Nearest first",
+      "results": "{count, plural, one {# place} other {# places}}",
+      "loading": "Finding places…",
+      "empty": "Nothing found nearby. Try another category or different words.",
+      "mapsQr": "Search on Google Maps",
+      "mapsQrHint": "Scan with your phone camera.",
+      "hoursUnavailable": "Hours unavailable",
+      "open": "Open",
+      "closed": "Closed",
+      "rating": "{rating} out of 5 from {count} reviews",
+      "photoBy": "Photo: {author}",
+      "hotel": "MoMo's",
+      "pin": "Place {n}: {name}",
+      "map": "Map of places around MoMo's",
+      "away": "{distance} from MoMo's"
+    },
+    "route": {
+      "modesLabel": "How do you want to go?",
+      "modes": {
+        "walk": "Walk",
+        "drive": "Drive",
+        "transit": "Public transport"
+      },
+      "loading": "Finding the way…",
+      "noRoute": {
+        "walk": "No walking route found.",
+        "drive": "No driving route found.",
+        "transit": "No public transport route found."
+      },
+      "noRouteHint": "Google Maps on your phone may still find a way: scan the code.",
+      "fromHotel": "From MoMo's",
+      "distance": "Distance",
+      "duration": "Time",
+      "leave": "Leave",
+      "arrive": "Arrive",
+      "fare": "Fare",
+      "fareUnavailable": "Fare unavailable",
+      "steps": "Step by step",
+      "walkLeg": "Walk {distance}",
+      "towards": "towards {headsign}",
+      "stops": "{count, plural, one {# stop} other {# stops}}",
+      "qrTitle": "Take the route with you",
+      "qrHint": "Scan with your phone camera to open the directions in Google Maps.",
+      "qrLabel": "QR code: directions in Google Maps",
+      "address": "Address",
+      "minutes": "{m} min",
+      "hoursMinutes": "{h} h {m} min",
+      "placeUnavailable": "We couldn't load this place."
+    },
+    "rides": {
+      "title": "Rides",
+      "intro": "Getting to the airport from MoMo's. We don't book rides: here are your options and how to get them.",
+      "airportsLabel": "Which airport?",
+      "airports": {
+        "klia1": "KLIA Terminal 1",
+        "klia2": "KLIA Terminal 2",
+        "subang": "Subang Airport (Sultan Abdul Aziz Shah)"
+      },
+      "selected": "Selected",
+      "byCar": "By taxi or car",
+      "byTransit": "By train",
+      "nextDeparture": "Leaves at {time}",
+      "showRoute": "Show route",
+      "grab": {
+        "title": "Getting a Grab",
+        "note": "MoMo's doesn't book rides for you. Grab is its own app: check the fare there before you book.",
+        "steps": [
+          "Open the Grab app, or get it with the codes below.",
+          "Set pickup to \"MoMo's Kuala Lumpur\".",
+          "Scan the drop-off code and paste the address as your destination.",
+          "Check the fare and the car before you book."
+        ],
+        "pickup": "Pickup",
+        "dropOff": "Drop-off",
+        "grabQr": "Grab in Malaysia (grab.com)",
+        "dropOffQr": "Drop-off address to paste",
+        "appStore": "App Store",
+        "googlePlay": "Google Play",
+        "getApp": "Get the Grab app"
+      }
     }
   },
   "errors": {
