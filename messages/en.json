@@ -12,9 +12,9 @@
     "logoPlaceholder": "MoMo’s logo – placeholder until the handwritten logo is supplied",
     "chooseLanguageTitle": "Choose a language",
     "status": {
-      "confirmed": "Confirmed",
-      "checked_in": "Checked in",
-      "checked_out": "Checked out",
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "completed": "Completed",
       "cancelled": "Cancelled"
     },
     "startAgain": "Start again",
@@ -114,6 +114,65 @@
     "guestChip": {
       "label": "Room {room}",
       "end": "End session"
+    },
+    "services": {
+      "title": "Hotel Services",
+      "chooseItem": "What can we bring you?",
+      "items": {
+        "towels": {
+          "label": "Fresh towels",
+          "hint": "Bath and hand towels"
+        },
+        "water": {
+          "label": "Drinking water",
+          "hint": "Bottled water"
+        },
+        "toiletries": {
+          "label": "Toiletries",
+          "hint": "Toothbrush, shampoo and more"
+        },
+        "housekeeping": {
+          "label": "Housekeeping",
+          "hint": "Room cleaning"
+        },
+        "maintenance": {
+          "label": "Maintenance",
+          "hint": "Something isn’t working"
+        },
+        "other": {
+          "label": "Other",
+          "hint": "Anything else"
+        }
+      },
+      "quantityTitle": "How many?",
+      "quantityLabel": "Quantity",
+      "increase": "One more",
+      "decrease": "One fewer",
+      "notesTitle": "Anything we should know?",
+      "notesLabel": "Notes",
+      "notesOptional": "Optional",
+      "notesRequired": "Please tell us what you need.",
+      "notesPlaceholder": {
+        "towels": "e.g. extra bath towel",
+        "water": "e.g. sparkling if you have it",
+        "toiletries": "e.g. toothbrush, shampoo",
+        "housekeeping": "e.g. clean now, skip today",
+        "maintenance": "What needs fixing?",
+        "other": "What do you need?"
+      },
+      "next": "Next",
+      "verifyTitle": "Scan your booking QR to confirm your room",
+      "verifiedAs": "Room {room} · {firstName}",
+      "notYou": "Not you?",
+      "summaryTitle": "Check your request",
+      "item": "Request",
+      "room": "Room",
+      "send": "Send request",
+      "sending": "Sending…",
+      "doneTitle": "Request sent",
+      "doneBody": "We’ll update your room page as it moves along.",
+      "another": "Make another request",
+      "done": "Done"
     }
   },
   "errors": {

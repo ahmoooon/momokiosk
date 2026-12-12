@@ -13,7 +13,7 @@ import { TaxiIcon } from '@/components/icons/TaxiIcon';
 import { Tile } from '@/components/ui/Tile';
 
 const TILES = [
-  { key: 'services', hue: 'bg-hue-services', icon: <BellIcon /> },
+  { key: 'services', hue: 'bg-hue-services', icon: <BellIcon />, href: '/kiosk/services' },
   { key: 'ai', hue: 'bg-hue-ai', icon: <ChatIcon /> },
   { key: 'bigBuns', hue: 'bg-hue-bigbuns', icon: <BurgerIcon /> },
   { key: 'playground', hue: 'bg-hue-playground', icon: <PaletteIcon /> },
@@ -52,7 +52,11 @@ export default function Dashboard() {
         <ul aria-label={t('servicesLabel')} className="grid grid-cols-2 gap-2">
           {TILES.map((tile) => (
             <li key={tile.key}>
-              <Tile icon={tile.icon} hueClass={tile.hue} label={t(`tiles.${tile.key}`)} note={t('availableSoon')} disabled />
+              {'href' in tile ? (
+                <Tile icon={tile.icon} hueClass={tile.hue} label={t(`tiles.${tile.key}`)} href={tile.href} />
+              ) : (
+                <Tile icon={tile.icon} hueClass={tile.hue} label={t(`tiles.${tile.key}`)} note={t('availableSoon')} disabled />
+              )}
             </li>
           ))}
         </ul>
