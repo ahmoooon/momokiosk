@@ -1,0 +1,33 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 220,
+      "duration": "190s",
+      "polyline": {
+        "encodedPolyline": "}ghRutukRhAuBz@gE"
+      },
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 120,
+              "staticDuration": "100s",
+              "travelMode": "WALK",
+              "navigationInstruction": {
+                "instructions": "Head south on Jalan Tuanku Abdul Rahman"
+              }
+            },
+            {
+              "distanceMeters": 100,
+              "staticDuration": "90s",
+              "travelMode": "WALK",
+              "navigationInstruction": {
+                "instructions": "Turn left; the destination is on the right"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

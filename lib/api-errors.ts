@@ -25,6 +25,8 @@ export const API_ERROR_CODES = [
   'too_many_open',
   'event_ended',
   'conflict',
+  'maps_unavailable',
+  'rate_limited',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

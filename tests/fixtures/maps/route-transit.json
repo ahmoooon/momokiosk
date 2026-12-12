@@ -1,0 +1,133 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 63290,
+      "duration": "4322s",
+      "polyline": {
+        "encodedPolyline": "}ghRutukRqRyE~wD~iAnul@_Xxm[szA"
+      },
+      "travelAdvisory": {
+        "transitFare": {
+          "currencyCode": "MYR",
+          "units": "57",
+          "nanos": 200000000
+        }
+      },
+      "localizedValues": {
+        "transitFare": {
+          "text": "RM57.20"
+        }
+      },
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 250,
+              "staticDuration": "240s",
+              "travelMode": "WALK",
+              "navigationInstruction": {
+                "instructions": "Walk to Chow Kit Monorail Station"
+              }
+            },
+            {
+              "distanceMeters": 3900,
+              "staticDuration": "720s",
+              "travelMode": "TRANSIT",
+              "transitDetails": {
+                "stopDetails": {
+                  "departureStop": {
+                    "name": "Chow Kit"
+                  },
+                  "arrivalStop": {
+                    "name": "KL Sentral"
+                  }
+                },
+                "localizedValues": {
+                  "departureTime": {
+                    "time": {
+                      "text": "10:05"
+                    }
+                  },
+                  "arrivalTime": {
+                    "time": {
+                      "text": "10:17"
+                    }
+                  }
+                },
+                "headsign": "KL Sentral",
+                "stopCount": 9,
+                "transitLine": {
+                  "name": "KL Monorail",
+                  "nameShort": "MRL",
+                  "color": "#7cb342",
+                  "vehicle": {
+                    "type": "MONORAIL",
+                    "name": {
+                      "text": "Monorail"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "distanceMeters": 300,
+              "staticDuration": "360s",
+              "travelMode": "WALK",
+              "navigationInstruction": {
+                "instructions": "Walk to KL Sentral (KLIA Ekspres)"
+              }
+            },
+            {
+              "distanceMeters": 58000,
+              "staticDuration": "1680s",
+              "travelMode": "TRANSIT",
+              "transitDetails": {
+                "stopDetails": {
+                  "departureStop": {
+                    "name": "KL Sentral"
+                  },
+                  "arrivalStop": {
+                    "name": "KLIA T1"
+                  }
+                },
+                "localizedValues": {
+                  "departureTime": {
+                    "time": {
+                      "text": "10:30"
+                    }
+                  },
+                  "arrivalTime": {
+                    "time": {
+                      "text": "10:58"
+                    }
+                  }
+                },
+                "headsign": "KLIA T2",
+                "stopCount": 1,
+                "transitLine": {
+                  "name": "KLIA Ekspres",
+                  "nameShort": "KLIA Ekspres",
+                  "color": "#6a1b9a",
+                  "vehicle": {
+                    "type": "HEAVY_RAIL",
+                    "name": {
+                      "text": "Train"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "distanceMeters": 120,
+              "staticDuration": "120s",
+              "travelMode": "WALK",
+              "navigationInstruction": {
+                "instructions": "Walk to the terminal"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

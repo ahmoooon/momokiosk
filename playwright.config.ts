@@ -20,6 +20,8 @@ export default defineConfig({
   webServer: {
     command: 'npm run build && npm run start',
     url: 'http://localhost:3000',
+    // Maps answer from tests/fixtures/maps: tests never call Google. Specs check /api/maps/health.
+    env: { MAPS_FAKE: '1' },
     reuseExistingServer: true,
     timeout: 240_000,
   },

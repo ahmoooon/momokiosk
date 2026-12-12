@@ -1,0 +1,285 @@
+{
+  "shopping_mall": [
+    {
+      "id": "fake-mall-1",
+      "displayName": {
+        "text": "Sogo Kuala Lumpur"
+      },
+      "formattedAddress": "190 Jalan Tuanku Abdul Rahman, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1557,
+        "longitude": 101.6951
+      },
+      "primaryType": "shopping_mall",
+      "primaryTypeDisplayName": {
+        "text": "Shopping mall"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 10:00 PM",
+          "Tuesday: 10:00 AM – 10:00 PM",
+          "Wednesday: 10:00 AM – 10:00 PM",
+          "Thursday: 10:00 AM – 10:00 PM",
+          "Friday: 10:00 AM – 10:00 PM",
+          "Saturday: 10:00 AM – 10:00 PM",
+          "Sunday: 10:00 AM – 10:00 PM"
+        ]
+      },
+      "rating": 4.2,
+      "userRatingCount": 15880,
+      "photos": [
+        {
+          "name": "places/fake-mall-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-mall-2",
+      "displayName": {
+        "text": "Quill City Mall"
+      },
+      "formattedAddress": "1018 Jalan Sultan Ismail, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1606,
+        "longitude": 101.6931
+      },
+      "primaryType": "shopping_mall",
+      "primaryTypeDisplayName": {
+        "text": "Shopping mall"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 10:00 PM",
+          "Tuesday: 10:00 AM – 10:00 PM",
+          "Wednesday: 10:00 AM – 10:00 PM",
+          "Thursday: 10:00 AM – 10:00 PM",
+          "Friday: 10:00 AM – 10:00 PM",
+          "Saturday: 10:00 AM – 10:00 PM",
+          "Sunday: 10:00 AM – 10:00 PM"
+        ]
+      },
+      "rating": 4.1,
+      "userRatingCount": 9120,
+      "photos": [
+        {
+          "name": "places/fake-mall-2/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-mall-3",
+      "displayName": {
+        "text": "Suria KLCC"
+      },
+      "formattedAddress": "Kuala Lumpur City Centre, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1579,
+        "longitude": 101.7123
+      },
+      "primaryType": "shopping_mall",
+      "primaryTypeDisplayName": {
+        "text": "Shopping mall"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 10:00 AM – 10:00 PM",
+          "Tuesday: 10:00 AM – 10:00 PM",
+          "Wednesday: 10:00 AM – 10:00 PM",
+          "Thursday: 10:00 AM – 10:00 PM",
+          "Friday: 10:00 AM – 10:00 PM",
+          "Saturday: 10:00 AM – 10:00 PM",
+          "Sunday: 10:00 AM – 10:00 PM"
+        ]
+      },
+      "rating": 4.6,
+      "userRatingCount": 88210,
+      "photos": [
+        {
+          "name": "places/fake-mall-3/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cafe": [
+    {
+      "id": "fake-cafe-1",
+      "displayName": {
+        "text": "VCR Café"
+      },
+      "formattedAddress": "2 Jalan Galloway, Bukit Bintang, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1452,
+        "longitude": 101.708
+      },
+      "primaryType": "cafe",
+      "primaryTypeDisplayName": {
+        "text": "Café"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 8:00 AM – 6:00 PM",
+          "Tuesday: 8:00 AM – 6:00 PM",
+          "Wednesday: 8:00 AM – 6:00 PM",
+          "Thursday: 8:00 AM – 6:00 PM",
+          "Friday: 8:00 AM – 6:00 PM",
+          "Saturday: 8:00 AM – 6:00 PM",
+          "Sunday: 8:00 AM – 6:00 PM"
+        ]
+      },
+      "rating": 4.3,
+      "userRatingCount": 812,
+      "photos": [
+        {
+          "name": "places/fake-cafe-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tourist_attraction": [
+    {
+      "id": "fake-sight-1",
+      "displayName": {
+        "text": "Petronas Twin Towers"
+      },
+      "formattedAddress": "Kuala Lumpur City Centre, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1579,
+        "longitude": 101.7116
+      },
+      "primaryType": "tourist_attraction",
+      "primaryTypeDisplayName": {
+        "text": "Tourist attraction"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 9:00 AM – 9:00 PM",
+          "Tuesday: 9:00 AM – 9:00 PM",
+          "Wednesday: 9:00 AM – 9:00 PM",
+          "Thursday: 9:00 AM – 9:00 PM",
+          "Friday: 9:00 AM – 9:00 PM",
+          "Saturday: 9:00 AM – 9:00 PM",
+          "Sunday: 9:00 AM – 9:00 PM"
+        ]
+      },
+      "rating": 4.7,
+      "userRatingCount": 180000,
+      "photos": [
+        {
+          "name": "places/fake-sight-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "subway_station": [
+    {
+      "id": "fake-transit-1",
+      "displayName": {
+        "text": "Chow Kit Monorail Station"
+      },
+      "formattedAddress": "Jalan Sultan Ismail, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1636,
+        "longitude": 101.698
+      },
+      "primaryType": "transit_station",
+      "primaryTypeDisplayName": {
+        "text": "Monorail station"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 6:00 AM – 12:00 AM",
+          "Tuesday: 6:00 AM – 12:00 AM",
+          "Wednesday: 6:00 AM – 12:00 AM",
+          "Thursday: 6:00 AM – 12:00 AM",
+          "Friday: 6:00 AM – 12:00 AM",
+          "Saturday: 6:00 AM – 12:00 AM",
+          "Sunday: 6:00 AM – 12:00 AM"
+        ]
+      },
+      "rating": 4.0,
+      "userRatingCount": 640,
+      "photos": [
+        {
+          "name": "places/fake-transit-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "airport": [
+    {
+      "id": "ChIJw_aELYe_zTERW_kdoxnF2zE",
+      "displayName": {
+        "text": "KLIA Terminal 1"
+      },
+      "formattedAddress": "Sepang, Selangor",
+      "location": {
+        "latitude": 2.75427,
+        "longitude": 101.70466
+      },
+      "primaryType": "airport",
+      "primaryTypeDisplayName": {
+        "text": "Airport"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: Open 24 hours",
+          "Tuesday: Open 24 hours",
+          "Wednesday: Open 24 hours",
+          "Thursday: Open 24 hours",
+          "Friday: Open 24 hours",
+          "Saturday: Open 24 hours",
+          "Sunday: Open 24 hours"
+        ]
+      },
+      "rating": 4.4,
+      "userRatingCount": 60000,
+      "photos": [
+        {
+          "name": "places/ChIJw_aELYe_zTERW_kdoxnF2zE/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

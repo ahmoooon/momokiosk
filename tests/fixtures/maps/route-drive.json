@@ -1,0 +1,41 @@
+{
+  "routes": [
+    {
+      "distanceMeters": 2900,
+      "duration": "660s",
+      "polyline": {
+        "encodedPolyline": "}ghRutukRlNaL~p@gE~\\~R"
+      },
+      "legs": [
+        {
+          "steps": [
+            {
+              "distanceMeters": 900,
+              "staticDuration": "180s",
+              "travelMode": "DRIVE",
+              "navigationInstruction": {
+                "instructions": "Head south on Jalan Tuanku Abdul Rahman"
+              }
+            },
+            {
+              "distanceMeters": 1400,
+              "staticDuration": "300s",
+              "travelMode": "DRIVE",
+              "navigationInstruction": {
+                "instructions": "Continue onto Jalan Raja"
+              }
+            },
+            {
+              "distanceMeters": 600,
+              "staticDuration": "180s",
+              "travelMode": "DRIVE",
+              "navigationInstruction": {
+                "instructions": "Turn right onto Jalan Hang Kasturi"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

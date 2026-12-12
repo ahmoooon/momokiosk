@@ -1,0 +1,257 @@
+{
+  "mamak": [
+    {
+      "id": "fake-food-1",
+      "displayName": {
+        "text": "Restoran Kudu Bin Abdul"
+      },
+      "formattedAddress": "Jalan Tuanku Abdul Rahman, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1598,
+        "longitude": 101.6985
+      },
+      "primaryType": "malaysian_restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Malaysian restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: Open 24 hours",
+          "Tuesday: Open 24 hours",
+          "Wednesday: Open 24 hours",
+          "Thursday: Open 24 hours",
+          "Friday: Open 24 hours",
+          "Saturday: Open 24 hours",
+          "Sunday: Open 24 hours"
+        ]
+      },
+      "rating": 4.3,
+      "userRatingCount": 812,
+      "photos": [
+        {
+          "name": "places/fake-food-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-food-2",
+      "displayName": {
+        "text": "Nasi Kandar Pelita Chow Kit"
+      },
+      "formattedAddress": "Jalan Raja Laut, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1622,
+        "longitude": 101.6992
+      },
+      "primaryType": "restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": false,
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 2:00 AM",
+          "Tuesday: 11:00 AM – 2:00 AM",
+          "Wednesday: 11:00 AM – 2:00 AM",
+          "Thursday: 11:00 AM – 2:00 AM",
+          "Friday: 11:00 AM – 2:00 AM",
+          "Saturday: 11:00 AM – 2:00 AM",
+          "Sunday: 11:00 AM – 2:00 AM"
+        ]
+      },
+      "rating": 4.0,
+      "userRatingCount": 5120,
+      "photos": [
+        {
+          "name": "places/fake-food-2/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-food-3",
+      "displayName": {
+        "text": "Restoran Yusoof dan Zakhir"
+      },
+      "formattedAddress": "Jalan Hang Kasturi, City Centre, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1452,
+        "longitude": 101.6968
+      },
+      "primaryType": "restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 7:00 AM – 11:00 PM",
+          "Tuesday: 7:00 AM – 11:00 PM",
+          "Wednesday: 7:00 AM – 11:00 PM",
+          "Thursday: 7:00 AM – 11:00 PM",
+          "Friday: 7:00 AM – 11:00 PM",
+          "Saturday: 7:00 AM – 11:00 PM",
+          "Sunday: 7:00 AM – 11:00 PM"
+        ]
+      },
+      "rating": 4.1,
+      "userRatingCount": 3311,
+      "photos": [
+        {
+          "name": "places/fake-food-3/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-noroute",
+      "displayName": {
+        "text": "Mamak Island Stall"
+      },
+      "formattedAddress": "Jalan Sultan Ismail, Kuala Lumpur",
+      "location": {
+        "latitude": 3.164,
+        "longitude": 101.705
+      },
+      "primaryType": "restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: 7:00 AM – 11:00 PM",
+          "Tuesday: 7:00 AM – 11:00 PM",
+          "Wednesday: 7:00 AM – 11:00 PM",
+          "Thursday: 7:00 AM – 11:00 PM",
+          "Friday: 7:00 AM – 11:00 PM",
+          "Saturday: 7:00 AM – 11:00 PM",
+          "Sunday: 7:00 AM – 11:00 PM"
+        ]
+      },
+      "rating": 3.9,
+      "userRatingCount": 95,
+      "photos": [
+        {
+          "name": "places/fake-noroute/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "e2e-bare": [
+    {
+      "id": "fake-bare",
+      "displayName": {
+        "text": "Gerai Pak Ali"
+      },
+      "formattedAddress": "Lorong Haji Taib, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1615,
+        "longitude": 101.6981
+      },
+      "primaryType": "restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Restaurant"
+      }
+    }
+  ],
+  "default": [
+    {
+      "id": "fake-food-1",
+      "displayName": {
+        "text": "Restoran Kudu Bin Abdul"
+      },
+      "formattedAddress": "Jalan Tuanku Abdul Rahman, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1598,
+        "longitude": 101.6985
+      },
+      "primaryType": "malaysian_restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Malaysian restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": true,
+        "weekdayDescriptions": [
+          "Monday: Open 24 hours",
+          "Tuesday: Open 24 hours",
+          "Wednesday: Open 24 hours",
+          "Thursday: Open 24 hours",
+          "Friday: Open 24 hours",
+          "Saturday: Open 24 hours",
+          "Sunday: Open 24 hours"
+        ]
+      },
+      "rating": 4.3,
+      "userRatingCount": 812,
+      "photos": [
+        {
+          "name": "places/fake-food-1/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fake-food-2",
+      "displayName": {
+        "text": "Nasi Kandar Pelita Chow Kit"
+      },
+      "formattedAddress": "Jalan Raja Laut, Chow Kit, Kuala Lumpur",
+      "location": {
+        "latitude": 3.1622,
+        "longitude": 101.6992
+      },
+      "primaryType": "restaurant",
+      "primaryTypeDisplayName": {
+        "text": "Restaurant"
+      },
+      "currentOpeningHours": {
+        "openNow": false,
+        "weekdayDescriptions": [
+          "Monday: 11:00 AM – 2:00 AM",
+          "Tuesday: 11:00 AM – 2:00 AM",
+          "Wednesday: 11:00 AM – 2:00 AM",
+          "Thursday: 11:00 AM – 2:00 AM",
+          "Friday: 11:00 AM – 2:00 AM",
+          "Saturday: 11:00 AM – 2:00 AM",
+          "Sunday: 11:00 AM – 2:00 AM"
+        ]
+      },
+      "rating": 4.0,
+      "userRatingCount": 5120,
+      "photos": [
+        {
+          "name": "places/fake-food-2/photos/fake-photo-1",
+          "authorAttributions": [
+            {
+              "displayName": "A Google user"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
