@@ -3,7 +3,7 @@
 | Milestone | Status |
 |---|---|
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
-| M2 In-stay | not started |
+| M2 In-stay | done (2026-12-12), awaiting iPad test |
 | M3 City | not started |
 | M4 Ask MoMo AI | not started |
 | M5 Big Buns | not started |
@@ -46,6 +46,32 @@ After the full run the database holds exactly the 12 seed bookings (Reset demo r
 
 Manual test list: `docs/milestones/M1-test-list.md`.
 
+## M2 log
+- 2026-12-12: design (`docs/superpowers/specs/2026-12-12-m2-in-stay-design.md`) and plan approved. Requests and reminders at the kiosk only; the room page is read-only.
+- Migrations `m2_schema` (instay sessions, event availability and sample flag, request idempotency key, Realtime ping triggers) and `m2_reset_demo` (sample events and seed requests).
+- Built: in-stay verification with the guest chip; Hotel Services requests; live room page (requests, reminders, event banner, charges); The Playground with reminders and registration QR; staff request queue with live tab count; staff event management; Room information.
+- Found and fixed during M2: the reservation status labels had been dropped from `common.status` (staff Reservations table showed raw keys); the M1 dashboard test still expected every tile disabled.
+
+## M2 verification (2026-12-12, local, against the momokiosk database)
+| Command | Result |
+|---|---|
+| `npm run lint` | OK, 0 problems |
+| `npm run typecheck` | OK |
+| `npm test` | 90 passed (90), 19 files |
+| `npm run build` | OK (Next.js 16.5) |
+| `npm run check-bundle` | No server secrets in client bundle (41 files scanned) |
+| `npm run check-realtime` | realtime OK (2 pings) |
+| `npx playwright test` | 82 passed (desktop 20, ipad WebKit 820×1180 50, kiosk-1080 11, reset 1) |
+
+After the full run the database holds the 12 seed bookings, 4 sample events, 2 seed requests and no reminders.
+
+Manual test list: `docs/milestones/M2-test-list.md`.
+
+## Known limitations (M2)
+- Live updates normally arrive in about a second. Realtime occasionally drops a ping; the page then catches up within 20 seconds (safety refresh).
+- Event photos are labelled placeholders; the four sample events are labelled "Sample".
+- Registration links open on the guest's phone via QR; the kiosk never opens external sites.
+
 ## Known limitations (M1)
 - Running `npx playwright test` ends with Reset demo on the shared `momokiosk` database, so it wipes hand-made bookings. Do not run it during a demo.
 - On iPad home-screen apps, Safari may ask for camera permission again after the app is closed. The scanner and the email + booking ID form remain available.
@@ -56,5 +82,5 @@ Manual test list: `docs/milestones/M1-test-list.md`.
 
 ## What the user supplies next
 - The team's handwritten logo, approved photos, the real room types, rates and descriptions (any time; placeholders until then).
-- M2 needs nothing new.
+- M2 needed nothing new. Real Playground events can be added in `/staff` → Events at any time (the samples can be edited or removed).
 - Before M4: check the Gemini free-tier limits at https://aistudio.google.com/rate-limit.

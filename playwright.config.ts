@@ -37,7 +37,7 @@ export default defineConfig({
     {
       name: 'kiosk-1080',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1080, height: 1920 } },
-      testMatch: /kiosk-shell\.spec\.ts/,
+      testMatch: /(kiosk-shell|services)\.spec\.ts/,
     },
     {
       name: 'reset',

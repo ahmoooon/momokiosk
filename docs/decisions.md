@@ -49,6 +49,17 @@ Final decisions from `docs/implementation-prompt.md` (the brief) and the M1 desi
 - Daily keep-alive: Vercel Cron → `/api/cron/keepalive`, protected by `Authorization: Bearer CRON_SECRET`.
 - i18n: next-intl without locale URL prefixes; locale in the `NEXT_LOCALE` cookie; 16 locales (en source; ar right-to-left); missing keys fall back to English.
 
+## M2 In-stay (2026-12-12)
+- **Actions happen at the kiosk only.** Requests and reminders are made at the kiosk after a QR scan; the phone room page (`/room/<token>`) is read-only. User's choice.
+- **Verify once per visit.** An in-stay scan (`purpose = instay`) keeps the guest signed in at the kiosk, shown as a top-bar chip "Room N · End session". The session is re-checked on every call (the stay must still be checked in) and ends with **End session**, **Home**, **Done**, idle reset or "Not you?".
+- **Live updates by database pings.** Triggers on `service_requests`, `reminders` and `events` send an empty Realtime broadcast to `stay:<sha256(room token)>`, `staff` or `events`; the page then re-renders from the server. No data travels over Realtime, and the browser never holds a database key beyond the public anon key for subscribing. The room token is hashed so the topic name doesn't reveal it.
+- **Safety refresh.** Realtime occasionally drops a ping (seen about 1 in 14 in testing), so live pages also refresh every 20 s while visible and when they become visible again. A missed update shows within 20 s; normally it shows in about 1 s.
+- **Request rules.** Items: towels 1–4 (default 2), drinking water 1–6 (default 2), toiletries 1–4 (default 1), housekeeping (no quantity), maintenance and other (description required). Notes up to 300 characters, shown as plain text everywhere. At most 10 open requests per stay. Each request carries an idempotency key, so a double tap or a retry after a lost response creates one request.
+- **Staff status changes are compare-and-set** (`update … where status = <the status the screen showed>`); a stale screen gets "This was updated elsewhere" and a refreshed list.
+- **Events.** Staff add, edit and remove events; times are entered in Kuala Lumpur time. Registration links must be `https://` and are shown as a QR code (the kiosk never opens them). An event without an end time counts as two hours long. Removing an event removes guests' reminders for it, and the confirmation says how many.
+- **Sample events.** Reset demo restores four labelled sample events (`is_sample`) and two seed requests; staff-made events survive a reset.
+- **Reminders are not bookings.** "Remind me" saves the event to the guest's room page, once per event; the room page shows a banner for the next one ("starts in N min / N h").
+
 ## Design tokens
 Direction: **lobby wayfinding**. The two primary journeys are black sign plates set in Archivo semi-condensed (font-stretch 87.5%), like building signage; services sit below as a directory board of hairline-bordered tiles. Colour appears only in the service icons.
 
