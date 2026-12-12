@@ -60,16 +60,18 @@ Final decisions from `docs/implementation-prompt.md` (the brief) and the M1 desi
 - **Sample events.** Reset demo restores four labelled sample events (`is_sample`) and two seed requests; staff-made events survive a reset.
 - **Reminders are not bookings.** "Remind me" saves the event to the guest's room page, once per event; the room page shows a banner for the next one ("starts in N min / N h").
 
-## Design tokens
-Direction: **lobby wayfinding**. The two primary journeys are black sign plates set in Archivo semi-condensed (font-stretch 87.5%), like building signage; services sit below as a directory board of hairline-bordered tiles. Colour appears only in the service icons.
+## Design tokens (v4, approved 2026-12-12)
+Direction: **colourful and chunky** (the approved mockup `momo-v4.html`). It replaced M1's "lobby wayfinding" look, which the user found too empty. Spec: `docs/superpowers/specs/2026-12-12-v4-redesign-design.md`.
 
 Tokens live in `app/globals.css` (Tailwind `@theme`).
 
-- Colour: paper `#FFFFFF`, ink `#161616`, muted ink `#575757` (7:1), hairline `#D9D9D9`, surface `#F4F4F3` (disabled/pressed), pressed ink `#3A3A3A`, focus ring `#2457F5` (3 px, offset 3 px).
-- Service hues (white glyph on hue, all ≥ 4.5:1): Hotel Services `#C2410C`, Ask MoMo AI `#6D28D9`, Big Buns `#DC2626`, The Playground `#DB2777`, Discover KL `#047857`, Transport `#A16207`, Room information `#0369A1`.
-- Status badges (always with a text label): confirmed `#1D4ED8`, checked in `#15803D`, checked out `#525252`, cancelled `#B91C1C`.
-- Type: Archivo variable (wght + wdth) via `next/font` for Latin/Vietnamese; system faces for CJK, Thai, Arabic, Tamil, Devanagari, Cyrillic. Kiosk sizes use `clamp()` on viewport width so 820 px and 1080 px screens need no code change: sign 45→58 px, title 36→45 px, body 20→23 px, small 16→18 px. Monospace only for booking IDs.
-- Shape: sign plates and tiles square-cornered; controls 6 px radius. Spacing on an 8 px scale; ≥ 8 px gap between touch targets; kiosk targets ≥ 56 px (book/staff ≥ 44 px).
-- Motion: only in response to touch (150 ms colour changes, progress bars); `prefers-reduced-motion` disables it.
-- Kiosk surfaces: `touch-action: manipulation`, no tap highlight (pressed states are drawn instead), safe-area padding, native `<dialog>` for modals (focus trap, Escape).
-- Rejected: rounded floating cards with soft shadows (generic SaaS look), all-caps labels.
+- Colour: cream `#FFF8EC` (ground), ink `#26302A`, butter `#FBCE81`, sage `#94A497`, peach `#F59B7E`, white `#FFFFFF`, muted ink `#4F5C53` (never on sage or peach). Text-safe status words on cream: danger `#A8432A`, ok `#3F5446`. Focus ring: ink, 4 px, offset 5 px.
+- Status fills (always with a word): confirmed and pending butter; checked in and completed sage; checked out cream; cancelled peach; in progress white with a pulsing peach dot.
+- Type: Bricolage Grotesque (display, 800, −0.03em; width 88 for the greeting) and Figtree (text 600, buttons 700) via `next/font`; system faces for CJK, Thai, Arabic, Tamil, Devanagari, Cyrillic. Kiosk sizes use `clamp()` on viewport width (820 and 1080 px screens).
+- Shape: 3 px ink borders with hard ink shadows (slab 7, tile 5, button 6, small 4 px); radii slab/card 30, tile 24, button 22, input 16, pills round. Kiosk targets ≥ 56 px (primary buttons 76 px), staff and booking ≥ 44 px.
+- Press-down: on touch the element sinks by its shadow at once and springs back over 140 ms. Hover lift only for a real mouse.
+- Motion tokens: enter `cubic-bezier(.22,1,.36,1)`, move `(.32,.72,0,1)`, expo `(.19,1,.22,1)`, back `(.34,1.56,.64,1)`, press `(.25,.46,.45,.94)`; press .14 s, hover .15 s, menu .2 s, page .38/.3 s, sheet .38 s, card .34 s. Reduced motion stops every loop and turns slides into fades.
+- Page changes: the incoming kiosk page slides in 60 px from the side of travel (CSS on mount, `NavLink`/`setNavDirection` + `KioskPage`). Browser view transitions were tried first and **crashed WebKit** when the page changed mid-transition, so they are not used.
+- Start screen (`/kiosk`) replaces the Welcome language grid and the dashboard: photo hero, KL clock, greeting by KL time, spinning check-in sticker, Check in / Check out slabs, a ticker of real upcoming events (tap to pause), service tiles, "Coming soon" sheets for unbuilt services, photo credits. Languages open from the top pill (16 languages, 2 columns). Grain only on the start screen.
+- Photos: six licensed Wikimedia Commons stand-ins in `public/photos/`, listed with author and licence in `lib/photos.ts`, the kiosk credits sheet and `/credits`. No AI-generated venue photos; the unlicensed bedroom photo from the mockup is not used.
+- Staff: the calm version (no grain, sticker, ticker or entrances): pill tabs, white tables with a butter header, small-shadow buttons.

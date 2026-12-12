@@ -6,8 +6,8 @@ Production: **https://momoaikiosk.vercel.app**. Use the iPad Air (home-screen ap
 
 Before you start: on the laptop, sign in to `/staff` and press **Reset demo**. You need **Demo Guest B** (checked in), from the printed QR sheet or their email + booking ID.
 
-## Hotel Services: a request goes live (iPad, laptop, phone)
-1. On the iPad: Dashboard → **Hotel Services** → **Fresh towels**. The quantity starts at 2; tap **Next** twice (notes are optional).
+## Hotel help: a request goes live (iPad, laptop, phone)
+1. On the iPad: Start screen → **Hotel help** → **Fresh towels**. The quantity starts at 2; tap **Next** twice (notes are optional).
 2. The kiosk asks for your booking QR. Scan Demo Guest B's QR (or type the email + booking ID). The summary shows **Fresh towels × 2** and **Room NNN · <first name>**. Tap **Send request**: "Request sent" with status **Pending**.
 3. The top bar now shows a chip **Room NNN** with **End session**. Tap **Make another request** → **Maintenance** → **Next** with no notes: the kiosk says "Please tell us what you need." Type one and send. There is no second QR scan.
 4. On the iPad, tap **Room information**. Your room number and a QR appear (no scan). Scan the QR with your phone: the room page opens and lists both requests as **Pending**. Keep it open on the phone.
@@ -28,10 +28,10 @@ Before you start: on the laptop, sign in to `/staff` and press **Reset demo**. Y
 15. Save a reminder for "Test night" on the iPad (step 10), then **Remove** it on the laptop: the dialog says "1 guest saved a reminder." Confirm: it disappears from the Playground and from the phone's room page.
 
 ## Session and safety (iPad)
-16. Tap the chip's **End session**: the kiosk returns to the dashboard and the chip is gone. **Room information** asks for a scan again.
+16. Tap the chip's **End session**: the kiosk returns to the start screen and the chip is gone. **Room information** asks for a scan again.
 17. Try **Room information** with a booking that is not checked in (for example Demo Guest A): "This booking hasn't been checked in yet."
 18. Open a request, leave the kiosk for 90 seconds: the idle warning and return to welcome also end the guest session (no chip afterwards).
-19. Press **Home** while verified: the session ends (no chip on the dashboard).
+19. Press **Home** while verified: the session ends (no chip on the start screen).
 
 ## Reset
 20. On the laptop, **Reset demo**: the four sample events and the two seed requests come back; "Test night" (staff-made) is kept unless you removed it; hand-made requests and reminders are gone.

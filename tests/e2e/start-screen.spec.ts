@@ -57,6 +57,7 @@ test('the language pill opens 16 languages; choosing one switches and closes the
   await expect(pill).toHaveAttribute('aria-expanded', 'true');
   const menu = page.getByRole('menu');
   await expect(menu.getByRole('menuitemradio')).toHaveCount(16);
+  for (const item of await menu.getByRole('menuitemradio').all()) await expect(item).toBeInViewport({ ratio: 1 });
   await expect(menu.getByRole('menuitemradio', { name: 'English' })).toHaveAttribute('aria-checked', 'true');
   await menu.getByRole('menuitemradio', { name: 'العربية' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');

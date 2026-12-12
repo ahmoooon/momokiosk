@@ -9,3 +9,6 @@ The brief (`docs/implementation-prompt.md`) is the source of truth. Where it dif
 | 3 | Offline demo mode (spec §07) | **No offline mode** | Brief / M8. The demo always runs online. |
 | 4 | WhatsApp and SMS notifications | **Telegram** replaces WhatsApp; **no SMS** | Brief (cost rule: everything runs at USD 0). |
 | 5 | — | In M1 the kiosk dashboard shows the later services as tiles marked **"Available soon"** | Accepted default during M1 design, so the final layout is visible from the first milestone. |
+| 6 | Venue photos: "labelled placeholder – awaiting approved photo" until real photos arrive | **Licensed stock photos** (Wikimedia Commons, CC0 / CC BY / CC BY-SA) stand in, with credits on the kiosk and at `/credits` | User-approved 2026-12-12: the placeholders made the app look empty. AI-generated venue photos stay banned. |
+| 7 | Separate 16-language Welcome screen before the dashboard | **One start screen**: greeting, check-in/out and services together; languages open from the top-bar pill | User-approved 2026-12-12 ("follow v4"). One fewer tap; every language is still one tap away on every screen. |
+| 8 | — | Tile names "Hotel help" (was Hotel Services), "Rides" (was Transport / Airport), "Your room" on the start-screen tile (the page stays "Room information") | v4 copy; "Room information" does not fit the small tile at 820 px. |

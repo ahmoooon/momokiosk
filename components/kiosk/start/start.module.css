@@ -14,9 +14,13 @@
   position: relative;
   flex: none;
   height: 40dvh;
-  overflow: hidden;
   background: var(--color-ink);
   color: var(--color-cream);
+}
+.slideClip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 .slides {
   position: absolute;

@@ -133,12 +133,14 @@ export default async function StartScreen() {
           <LiveRefresh topic={EVENTS_TOPIC} />
         </div>
         <div className={styles.hero}>
-          <div className={styles.slides} aria-hidden="true">
-            <div className={styles.slide}>
-              <Photo photo={PHOTOS.skyline} sizes="100vw" preload />
-            </div>
-            <div className={styles.slide}>
-              <Photo photo={PHOTOS.rooftop} sizes="100vw" />
+          <div className={styles.slideClip} aria-hidden="true">
+            <div className={styles.slides}>
+              <div className={styles.slide}>
+                <Photo photo={PHOTOS.skyline} sizes="100vw" preload />
+              </div>
+              <div className={styles.slide}>
+                <Photo photo={PHOTOS.rooftop} sizes="100vw" />
+              </div>
             </div>
           </div>
           <header className={styles.top}>

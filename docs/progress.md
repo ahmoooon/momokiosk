@@ -67,6 +67,23 @@ After the full run the database holds the 12 seed bookings, 4 sample events, 2 s
 
 Manual test list: `docs/milestones/M2-test-list.md`.
 
+## v4 redesign log
+- 2026-12-12: the user found the M1 look too empty and approved the colourful v4 mockup for the whole app before M3 (spec `docs/superpowers/specs/2026-12-12-v4-redesign-design.md`, plan `docs/superpowers/plans/2026-12-12-v4-redesign.md`).
+- Built: v4 tokens and fonts; licensed stand-in photos with credits (kiosk sheet and `/credits`); the kiosk start screen (merges Welcome and the dashboard); round top bar and language menu; scan card and booking card; Hotel help, The Playground, Room information; phone room page; staff; booking site.
+- Found and fixed: browser view transitions crashed WebKit when the page changed mid-transition (replaced by a CSS slide-in); the start-screen language menu was clipped by the photo hero.
+
+## v4 verification (2026-12-12, local, against the momokiosk database)
+| Command | Result |
+|---|---|
+| `npm run lint` | OK, 0 problems |
+| `npm run typecheck` | OK |
+| `npm test` | 120 passed (120), 23 files |
+| `npm run build` | OK (Next.js 16.5) |
+| `npm run check-bundle` | No server secrets in client bundle (48 files scanned) |
+| `npx playwright test` | 99 passed (desktop 21, ipad WebKit 820×1180 60, kiosk-1080 17, reset 1) |
+
+Manual test list: `docs/milestones/v4-test-list.md`.
+
 ## Known limitations (M2)
 - Live updates normally arrive in about a second. Realtime occasionally drops a ping; the page then catches up within 20 seconds (safety refresh).
 - Event photos are labelled placeholders; the four sample events are labelled "Sample".

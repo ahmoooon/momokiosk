@@ -8,7 +8,7 @@ Before you start: on the laptop, sign in to `/staff` and press **Reset demo** so
 
 ## iPad setup
 1. On the iPad, open `https://momoaikiosk.vercel.app/kiosk` in Safari → Share → **Add to Home Screen**. Open MoMo Access from the home screen. It fills the screen with no Safari bars.
-2. The welcome screen shows 16 languages. Tap **English**. The dashboard shows **Check in**, **Check out**, and 7 service tiles marked "Available soon".
+2. The start screen shows the greeting, **Check in**, **Check out** and the service tiles (v4; see `v4-test-list.md`).
 
 ## Booking (laptop)
 3. Open `/book`. Choose today → tomorrow, 1 guest, **See available rooms**. Pick a room type, enter your name and an email you can read, pay with the demo payment (it says "Demo – no charge").
