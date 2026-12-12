@@ -31,7 +31,7 @@ export const EMPTY_EVENT: EventFormValues = {
 };
 
 type Field = keyof EventFormValues;
-const control = 'min-h-11 w-full rounded-control border border-ink bg-paper px-3 text-base aria-invalid:border-status-cancelled';
+const control = 'min-h-11 w-full rounded-input border-3 border-ink bg-white px-3 text-base aria-invalid:border-danger aria-invalid:bg-peach/15';
 
 /** Add or edit a Playground event. The server validates; its field errors show beside each field. */
 export function EventForm({
@@ -91,7 +91,7 @@ export function EventForm({
     const describedBy = [hint ? `${id}-hint` : null, invalid ? `${id}-error` : null].filter(Boolean).join(' ') || undefined;
     return (
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={id} className="font-medium">
+        <label htmlFor={id} className="font-bold">
           {label}
         </label>
         {input({ id, 'aria-invalid': invalid || undefined, 'aria-describedby': describedBy })}
@@ -101,7 +101,7 @@ export function EventForm({
           </p>
         ) : null}
         {invalid ? (
-          <p id={`${id}-error`} className="text-sm text-status-cancelled">
+          <p id={`${id}-error`} className="text-sm font-bold text-danger">
             {t(`form.errors.${name}`)}
           </p>
         ) : null}
@@ -154,7 +154,7 @@ export function EventForm({
         t('form.registrationHint'),
       )}
       {formError ? (
-        <p role="alert" className="text-status-cancelled">
+        <p role="alert" className="rounded-xl border-2 border-peach bg-white px-3 py-2 font-bold">
           {formError}
         </p>
       ) : null}

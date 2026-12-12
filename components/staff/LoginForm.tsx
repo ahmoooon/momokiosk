@@ -37,7 +37,7 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id} className="font-bold">
         {t('staff.login.password')}
       </label>
       <input
@@ -49,10 +49,10 @@ export function LoginForm() {
         onChange={(e) => setPassword(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="min-h-11 rounded-control border border-ink px-3 text-base"
+        className="min-h-11 rounded-input border-3 border-ink bg-white px-3 text-base"
       />
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-status-cancelled">
+        <p id={`${id}-error`} role="alert" className="rounded-xl border-2 border-peach bg-white px-3 py-2 font-bold">
           {error}
         </p>
       ) : null}

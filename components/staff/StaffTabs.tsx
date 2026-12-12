@@ -15,16 +15,16 @@ export function StaffTabs({ openRequests }: { openRequests: number }) {
   ] as const;
 
   return (
-    <nav aria-label={t('label')} className="border-b border-hairline">
-      <ul className="mx-auto flex w-full max-w-6xl gap-6 px-6">
+    <nav aria-label={t('label')} className="border-b-3 border-ink bg-cream">
+      <ul className="mx-auto flex w-full max-w-6xl gap-2 px-6 py-3">
         {tabs.map((tab) => (
           <li key={tab.href}>
             <Link
               href={tab.href}
               aria-current={tab.active ? 'page' : undefined}
               className={
-                'flex min-h-11 items-center border-b-2 font-medium tabular-nums ' +
-                (tab.active ? 'border-ink text-ink' : 'border-transparent text-ink-muted hover:text-ink')
+                'flex min-h-11 items-center rounded-full border-2 px-5 font-bold tabular-nums transition-colors ' +
+                (tab.active ? 'border-ink bg-ink text-cream' : 'border-transparent text-ink hover:border-ink hover:bg-butter')
               }
             >
               {tab.label}

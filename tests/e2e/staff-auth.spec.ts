@@ -27,6 +27,10 @@ test('the right password shows the reservations table', async ({ page }) => {
   expect(await rows.count()).toBeGreaterThanOrEqual(12);
   for (const id of await page.getByTestId('booking-id').allTextContents()) expect(id).toMatch(BOOKING_ID_REGEX);
   await expect(page.getByRole('table').getByText(en.common.status.checked_in).first()).toBeVisible();
+  await expect(page.getByRole('table').locator('thead')).toHaveCSS('background-color', 'rgb(251, 206, 129)');
+  const active = page.getByRole('navigation', { name: en.staff.tabs.label }).locator('[aria-current="page"]');
+  await expect(active).toHaveCSS('background-color', 'rgb(38, 48, 42)');
+  await expect(active).toHaveCSS('color', 'rgb(255, 248, 236)');
 });
 
 test('status chips filter the table', async ({ page }) => {

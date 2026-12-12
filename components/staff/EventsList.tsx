@@ -61,9 +61,9 @@ export function EventsList({ upcoming, past }: { upcoming: StaffEventView[]; pas
   }
 
   const list = (events: StaffEventView[], muted: boolean) => (
-    <ul className="flex flex-col border-t border-ink">
+    <ul className="flex flex-col rounded-2xl border-3 border-ink bg-white px-4">
       {events.map((e) => (
-        <li key={e.id} className={`flex flex-wrap items-start justify-between gap-4 border-b border-hairline py-4 ${muted ? 'text-ink-muted' : ''}`}>
+        <li key={e.id} className={`flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink/15 py-4 last:border-b-0 ${muted ? 'text-ink-muted' : ''}`}>
           <div className="flex min-w-0 flex-col gap-1">
             <p className="flex flex-wrap items-center gap-2">
               <span className="text-lg font-semibold">{e.title}</span>
@@ -111,16 +111,16 @@ export function EventsList({ upcoming, past }: { upcoming: StaffEventView[]; pas
       </div>
 
       <section aria-labelledby="events-upcoming" className="flex flex-col gap-3">
-        <h2 id="events-upcoming" className="text-xl font-semibold">
+        <h2 id="events-upcoming" className="text-2xl">
           {t('upcoming')}
         </h2>
-        {upcoming.length ? list(upcoming, false) : <p className="border-t border-ink py-4 text-ink-muted">{t('empty')}</p>}
+        {upcoming.length ? list(upcoming, false) : <p className="rounded-2xl border-3 border-ink bg-white px-4 py-4 text-ink-muted">{t('empty')}</p>}
       </section>
       <section aria-labelledby="events-past" className="flex flex-col gap-3">
-        <h2 id="events-past" className="text-xl font-semibold">
+        <h2 id="events-past" className="text-2xl">
           {t('past')}
         </h2>
-        {past.length ? list(past, true) : <p className="border-t border-ink py-4 text-ink-muted">{t('pastEmpty')}</p>}
+        {past.length ? list(past, true) : <p className="rounded-2xl border-3 border-ink bg-white px-4 py-4 text-ink-muted">{t('pastEmpty')}</p>}
       </section>
 
       <Modal open={editing !== null} onClose={() => setEditing(null)} title={editing?.id ? t('edit') : t('add')}>
@@ -148,7 +148,7 @@ export function EventsList({ upcoming, past }: { upcoming: StaffEventView[]; pas
           <Button
             disabled={removing?.busy || removing?.count === null}
             onClick={() => void remove()}
-            className="bg-status-cancelled hover:bg-status-cancelled/90"
+            className="bg-danger! text-cream!"
           >
             {t('confirmRemove.confirm')}
           </Button>
@@ -160,7 +160,7 @@ export function EventsList({ upcoming, past }: { upcoming: StaffEventView[]; pas
         aria-live="polite"
         className={
           toast
-            ? `fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md border px-4 py-3 shadow-sm ${toast.ok ? 'border-ink bg-ink text-paper' : 'border-status-cancelled bg-paper text-status-cancelled'}`
+            ? `fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md rounded-2xl border-3 px-4 py-3 font-bold shadow-small ${toast.ok ? 'border-ink bg-ink text-cream' : 'border-peach bg-white text-ink'}`
             : 'sr-only'
         }
       >

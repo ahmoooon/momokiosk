@@ -12,9 +12,9 @@ export default async function StaffLayout({ children }: LayoutProps<'/staff'>) {
   const openRequests = signedIn ? await countOpenRequests() : 0;
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="flex items-center justify-between gap-4 border-b border-hairline px-6 py-3">
+      <header className="flex items-center justify-between gap-4 bg-sage px-6 py-3">
         <p className="font-semibold">
-          {t('common.appName')} <span className="font-normal text-ink-muted">{t('staff.signedInAs')}</span>
+          {t('common.appName')} <span className="font-normal">{t('staff.signedInAs')}</span>
         </p>
         {signedIn ? <LogoutButton /> : null}
       </header>

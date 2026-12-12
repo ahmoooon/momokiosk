@@ -40,7 +40,7 @@ export default async function StaffEventsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
+        <h1 className="text-4xl">{t('title')}</h1>
         <p className="text-ink-muted">{t('intro')}</p>
       </div>
       <EventsList upcoming={events.upcoming.map(view)} past={events.past.map(view)} />

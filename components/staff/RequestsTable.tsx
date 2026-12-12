@@ -55,8 +55,8 @@ export function RequestsTable({ rows, filter }: { rows: StaffRequestView[]; filt
   }
 
   const chip = (active: boolean) =>
-    'inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors ' +
-    (active ? 'border-ink bg-ink text-paper' : 'border-hairline bg-paper text-ink hover:border-ink');
+    'inline-flex min-h-11 items-center rounded-full border-2 border-ink px-4 text-sm font-bold transition-colors ' +
+    (active ? 'bg-ink text-cream' : 'bg-white text-ink hover:bg-butter');
 
   return (
     <div className="flex flex-col gap-4">
@@ -75,12 +75,12 @@ export function RequestsTable({ rows, filter }: { rows: StaffRequestView[]; filt
           ))}
         </ul>
       </nav>
-      <div className="overflow-x-auto border border-hairline">
+      <div className="overflow-x-auto rounded-2xl border-3 border-ink bg-white">
         <table className="w-full border-collapse text-start text-sm">
-          <thead className="bg-surface">
+          <thead className="bg-butter">
             <tr>
               {COLUMNS.map((c) => (
-                <th key={c} scope="col" className="border-b border-hairline px-3 py-3 text-start font-semibold whitespace-nowrap">
+                <th key={c} scope="col" className="border-b-3 border-ink px-3 py-3 text-start font-bold whitespace-nowrap">
                   {t(`staff.requests.columns.${c}`)}
                 </th>
               ))}
@@ -140,7 +140,7 @@ export function RequestsTable({ rows, filter }: { rows: StaffRequestView[]; filt
           <Button
             disabled={busyId !== null}
             onClick={() => confirm && void move(confirm)}
-            className="bg-status-cancelled hover:bg-status-cancelled/90"
+            className="bg-danger! text-cream!"
           >
             {t('staff.requests.cancelConfirm')}
           </Button>
@@ -149,7 +149,7 @@ export function RequestsTable({ rows, filter }: { rows: StaffRequestView[]; filt
       <div
         role="status"
         aria-live="polite"
-        className={toast ? 'fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md border border-status-cancelled bg-paper px-4 py-3 text-status-cancelled shadow-sm' : 'sr-only'}
+        className={toast ? 'fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md rounded-2xl border-3 border-peach bg-white px-4 py-3 font-bold text-ink shadow-small' : 'sr-only'}
       >
         {toast}
       </div>

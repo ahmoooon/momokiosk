@@ -23,7 +23,7 @@ export default async function StaffRequestsPage({ searchParams }: PageProps<'/st
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-3xl font-bold">{t('title')}</h1>
+      <h1 className="text-4xl">{t('title')}</h1>
       <RequestsTable rows={rows} filter={filter} />
     </div>
   );

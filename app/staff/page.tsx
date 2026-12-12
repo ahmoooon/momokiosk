@@ -23,7 +23,7 @@ export default async function StaffHome() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
+        <h1 className="text-4xl">{t('title')}</h1>
         <div className="flex gap-3">
           <RefreshButton />
           <ResetDemoButton />

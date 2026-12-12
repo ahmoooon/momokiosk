@@ -24,8 +24,8 @@ export function ReservationsTable({ rows }: { rows: StaffRow[] }) {
   const [filter, setFilter] = useState<ReservationStatus | 'all'>('all');
   const shown = filter === 'all' ? rows : rows.filter((r) => r.status === filter);
   const chip = (active: boolean) =>
-    'min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ' +
-    (active ? 'border-ink bg-ink text-paper' : 'border-hairline bg-paper text-ink hover:border-ink');
+    'min-h-11 rounded-full border-2 border-ink px-4 text-sm font-bold transition-colors ' +
+    (active ? 'bg-ink text-cream' : 'bg-white text-ink hover:bg-butter');
 
   return (
     <div className="flex flex-col gap-4">
@@ -42,12 +42,12 @@ export function ReservationsTable({ rows }: { rows: StaffRow[] }) {
         </div>
         <p className="text-sm text-ink-muted">{t('staff.count', { shown: shown.length, total: rows.length })}</p>
       </div>
-      <div className="overflow-x-auto border border-hairline">
+      <div className="overflow-x-auto rounded-2xl border-3 border-ink bg-white">
         <table className="w-full border-collapse text-start text-sm">
-          <thead className="bg-surface">
+          <thead className="bg-butter">
             <tr>
               {(['bookingId', 'guest', 'room', 'stay', 'guests', 'status', 'updated'] as const).map((c) => (
-                <th key={c} scope="col" className="border-b border-hairline px-3 py-3 text-start font-semibold whitespace-nowrap">
+                <th key={c} scope="col" className="border-b-3 border-ink px-3 py-3 text-start font-bold whitespace-nowrap">
                   {t(`staff.columns.${c}`)}
                 </th>
               ))}

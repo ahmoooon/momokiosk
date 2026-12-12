@@ -39,7 +39,7 @@ export function ResetDemoButton() {
           <Button variant="secondary" disabled={busy} onClick={() => setOpen(false)}>
             {t('common.cancel')}
           </Button>
-          <Button disabled={busy} onClick={reset} className="bg-status-cancelled hover:bg-status-cancelled/90">
+          <Button disabled={busy} onClick={reset} className="bg-danger! text-cream!">
             {t('staff.reset.confirm')}
           </Button>
         </div>
@@ -49,7 +49,7 @@ export function ResetDemoButton() {
         aria-live="polite"
         className={
           toast
-            ? `fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md border px-4 py-3 shadow-sm ${toast.kind === 'ok' ? 'border-ink bg-ink text-paper' : 'border-status-cancelled bg-paper text-status-cancelled'}`
+            ? `fixed inset-x-4 bottom-4 z-10 mx-auto max-w-md rounded-2xl border-3 px-4 py-3 font-bold shadow-small ${toast.kind === 'ok' ? 'border-ink bg-ink text-cream' : 'border-peach bg-white text-ink'}`
             : 'sr-only'
         }
       >
