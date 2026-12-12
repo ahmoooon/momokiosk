@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local tooling, not app code: installed agent skills and scratch space.
+    ".agents/**",
+    ".claude/**",
+    ".superpowers/**",
   ]),
 ]);
 

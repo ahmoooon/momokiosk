@@ -3,7 +3,7 @@ import { getServiceClient } from './client.ts';
 /** Kiosk guest sessions: 15-minute absolute expiry, revocable (spec §6.5). */
 export const KIOSK_SESSION_TTL_SEC = 900;
 
-export type GuestSessionPurpose = 'checkin' | 'checkout';
+export type GuestSessionPurpose = 'checkin' | 'checkout' | 'instay';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

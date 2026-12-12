@@ -14,7 +14,8 @@
     "check-env": "node --env-file-if-exists=.env.local scripts/check-env.ts",
     "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
     "qr-sheet": "node --env-file-if-exists=.env.local scripts/qr-sheet.ts",
-    "check-bundle": "node --env-file-if-exists=.env.local scripts/check-bundle.ts"
+    "check-bundle": "node --env-file-if-exists=.env.local scripts/check-bundle.ts",
+    "check-realtime": "node --env-file-if-exists=.env.local scripts/check-realtime.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

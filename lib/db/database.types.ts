@@ -16,12 +16,14 @@ export type Database = {
     Tables: {
       events: {
         Row: {
+          availability: string
           capacity: number | null
           created_at: string
           description: string
           ends_at: string | null
           fee_myr: number | null
           id: string
+          is_sample: boolean
           photo_url: string | null
           registration_url: string | null
           requirements: string | null
@@ -32,12 +34,14 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          availability?: string
           capacity?: number | null
           created_at?: string
           description?: string
           ends_at?: string | null
           fee_myr?: number | null
           id?: string
+          is_sample?: boolean
           photo_url?: string | null
           registration_url?: string | null
           requirements?: string | null
@@ -47,12 +51,14 @@ export type Database = {
           venue?: string
         }
         Update: {
+          availability?: string
           capacity?: number | null
           created_at?: string
           description?: string
           ends_at?: string | null
           fee_myr?: number | null
           id?: string
+          is_sample?: boolean
           photo_url?: string | null
           registration_url?: string | null
           requirements?: string | null
@@ -531,6 +537,7 @@ export type Database = {
       service_requests: {
         Row: {
           category: string
+          client_key: string | null
           created_at: string
           id: string
           notes: string | null
@@ -542,6 +549,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           category: string
+          client_key?: string | null
           created_at?: string
           id?: string
           notes?: string | null
@@ -552,6 +560,7 @@ export type Database = {
         }
         Update: {
           category?: string
+          client_key?: string | null
           created_at?: string
           id?: string
           notes?: string | null
@@ -639,6 +648,7 @@ export type Database = {
         Returns: number
       }
       reset_demo: { Args: { p_seed: Json }; Returns: number }
+      room_topic: { Args: { p_token: string }; Returns: string }
     }
     Enums: {
       [_ in never]: never
