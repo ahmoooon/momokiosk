@@ -1,6 +1,7 @@
 import { missingEnvNames } from '../env.ts';
 import { seedBookingId } from '../ids/booking-id.ts';
 import { seedToken } from '../ids/tokens.ts';
+import type { RequestCategory } from '../rules/requests.ts';
 import { addDays, klLocalToIso, nightsBetween } from '../time.ts';
 import type { ReservationStatus, WorkStatus } from './status.ts';
 
@@ -58,8 +59,6 @@ export type SeedOrder = {
   total_myr: number;
   items: { name_snapshot: string; unit_price_myr: number; quantity: number }[];
 };
-// Moves to lib/rules/requests.ts in Task 3 of the M2 plan.
-type RequestCategory = 'towels' | 'water' | 'toiletries' | 'housekeeping' | 'maintenance' | 'other';
 export type SeedEvent = {
   title: string;
   description: string;

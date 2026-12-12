@@ -6,6 +6,7 @@ import {
   canTransition,
   checkInEligibility,
   checkOutEligibility,
+  instayEligibility,
 } from '../../lib/db/status.ts';
 
 describe('status transitions', () => {
@@ -44,5 +45,14 @@ describe('check-out eligibility', () => {
     expect(checkOutEligibility({ status: 'checked_out' })).toBe('already_checked_out');
     expect(checkOutEligibility({ status: 'confirmed' })).toBe('not_checked_in');
     expect(checkOutEligibility({ status: 'cancelled' })).toBe('cancelled');
+  });
+});
+
+describe('instayEligibility', () => {
+  it('allows only checked-in stays', () => {
+    expect(instayEligibility({ status: 'checked_in' })).toBe('ok');
+    expect(instayEligibility({ status: 'confirmed' })).toBe('not_checked_in');
+    expect(instayEligibility({ status: 'checked_out' })).toBe('checked_out');
+    expect(instayEligibility({ status: 'cancelled' })).toBe('cancelled');
   });
 });

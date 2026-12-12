@@ -64,3 +64,19 @@ export function checkOutEligibility(r: { status: ReservationStatus }): CheckOutE
       return 'cancelled';
   }
 }
+
+export type InstayEligibility = 'ok' | 'not_checked_in' | 'checked_out' | 'cancelled';
+
+/** In-stay actions (requests, reminders, room information) need a checked-in stay (M2 spec §6.1). */
+export function instayEligibility(r: { status: ReservationStatus }): InstayEligibility {
+  switch (r.status) {
+    case 'checked_in':
+      return 'ok';
+    case 'confirmed':
+      return 'not_checked_in';
+    case 'checked_out':
+      return 'checked_out';
+    case 'cancelled':
+      return 'cancelled';
+  }
+}
