@@ -304,6 +304,55 @@
       "keep": "Keep request",
       "empty": "No requests here.",
       "failed": "That didn’t save. Try again."
+    },
+    "events": {
+      "title": "Events",
+      "intro": "What guests see in The Playground at the kiosk. Times are Kuala Lumpur time.",
+      "add": "Add event",
+      "edit": "Edit",
+      "remove": "Remove",
+      "save": "Save event",
+      "saving": "Saving…",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "empty": "No events yet. Add one and it appears at the kiosk straight away.",
+      "pastEmpty": "No past events.",
+      "saved": "Event saved.",
+      "removed": "Event removed.",
+      "failed": "That didn’t save. Try again.",
+      "noLongerThere": "This event was removed elsewhere. The list has been refreshed.",
+      "confirmRemove": {
+        "title": "Remove this event?",
+        "body": "{count, plural, =0 {No guests saved a reminder.} one {# guest saved a reminder.} other {# guests saved a reminder.}} This can't be undone.",
+        "confirm": "Remove event",
+        "keep": "Keep event"
+      },
+      "form": {
+        "title": "Title",
+        "description": "Description",
+        "venue": "Venue",
+        "startsAt": "Starts (KL time)",
+        "endsAt": "Ends (optional)",
+        "endsHint": "Leave blank and it counts as two hours long.",
+        "fee": "Fee (MYR)",
+        "feeHint": "Leave blank for free",
+        "requirements": "Requirements (optional)",
+        "registrationUrl": "Registration link (optional)",
+        "registrationHint": "Guests scan it as a QR code on their phone.",
+        "availability": "Availability",
+        "errors": {
+          "title": "Add a title of up to 120 characters.",
+          "description": "Keep the description under 2,000 characters.",
+          "venue": "Keep the venue under 120 characters.",
+          "startsAt": "Pick a start date and time.",
+          "endsAt": "The end must be after the start.",
+          "feeMyr": "Enter a fee like 30 or 30.50, or leave it blank.",
+          "requirements": "Keep the requirements under 500 characters.",
+          "registrationUrl": "Use a full link that starts with https://.",
+          "availability": "Pick an availability."
+        }
+      },
+      "sampleTag": "Sample"
     }
   },
   "book": {

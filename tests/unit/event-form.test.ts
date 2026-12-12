@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { eventFormSchema } from '../../lib/rules/event-form.ts';
+import { eventFormSchema, failedFields } from '../../lib/rules/event-form.ts';
 
 const valid = {
   title: ' Pottery night ',
@@ -51,5 +51,17 @@ describe('eventFormSchema', () => {
     expect(fail({ feeMyr: 'abc' })).toEqual(['feeMyr']);
     expect(fail({ startsAt: 'tomorrow' })).toEqual(['startsAt']);
     expect(fail({ availability: 'maybe' })).toEqual(['availability']);
+  });
+});
+
+describe('failedFields', () => {
+  it('lists each failing field once', () => {
+    const r = eventFormSchema.safeParse({ ...valid, title: '', registrationUrl: 'http://x.test', endsAt: '2026-12-12T18:00' });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(failedFields(r.error).sort()).toEqual(['endsAt', 'registrationUrl', 'title']);
+  });
+  it('names a non-object body "form"', () => {
+    const r = eventFormSchema.safeParse(null);
+    if (!r.success) expect(failedFields(r.error)).toEqual(['form']);
   });
 });

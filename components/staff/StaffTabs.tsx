@@ -15,8 +15,8 @@ export function StaffTabs({ openRequests }: { openRequests: number }) {
   ] as const;
 
   return (
-    <nav aria-label={t('label')} className="border-b border-hairline px-6">
-      <ul className="mx-auto flex w-full max-w-6xl gap-6">
+    <nav aria-label={t('label')} className="border-b border-hairline">
+      <ul className="mx-auto flex w-full max-w-6xl gap-6 px-6">
         {tabs.map((tab) => (
           <li key={tab.href}>
             <Link

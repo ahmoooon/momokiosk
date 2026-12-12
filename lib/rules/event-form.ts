@@ -40,3 +40,8 @@ export const eventFormSchema = z
   });
 
 export type EventInput = z.output<typeof eventFormSchema>;
+
+/** Names of the form fields that failed, for per-field messages. */
+export function failedFields(error: z.ZodError): string[] {
+  return [...new Set(error.issues.map((i) => String(i.path[0] ?? 'form')))];
+}
