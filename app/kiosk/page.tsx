@@ -1,6 +1,5 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
 import { KioskPage } from '@/components/kiosk/KioskPage';
 import { LanguageMenu } from '@/components/kiosk/LanguageMenu';
@@ -17,9 +16,9 @@ import { greetingFor } from '@/lib/kiosk/greeting';
 import { PHOTOS, PHOTO_LIST, type Photo } from '@/lib/photos';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
 import { KL_TZ } from '@/lib/time';
+import { NavLink } from '@/components/kiosk/NavLink';
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
-const FORWARD = ['nav-forward'];
 
 function Photo({ photo, sizes, preload = false }: { photo: Photo; sizes: string; preload?: boolean }) {
   return <Image src={photo.src960} alt="" fill sizes={sizes} preload={preload} />;
@@ -129,7 +128,7 @@ export default async function StartScreen() {
 
   return (
     <KioskPage>
-      <div className={styles.screen}>
+      <div className={`${styles.screen} grain`}>
         <div className="pointer-events-none absolute start-4 top-24 z-10">
           <LiveRefresh topic={EVENTS_TOPIC} />
         </div>
@@ -160,7 +159,7 @@ export default async function StartScreen() {
               {s(`greeting.${greetingFor(now)}`)}
             </h1>
           </div>
-          <Link href="/kiosk/check-in" transitionTypes={FORWARD} aria-label={t('home.checkIn')} className={styles.sticker}>
+          <NavLink dir="forward" href="/kiosk/check-in" aria-label={t('home.checkIn')} className={styles.sticker}>
             <svg viewBox="0 0 150 150" aria-hidden="true">
               <defs>
                 <path id="sticker-circle" d="M75 75 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0" />
@@ -173,24 +172,24 @@ export default async function StartScreen() {
               </text>
             </svg>
             <b aria-hidden="true">↓</b>
-          </Link>
+          </NavLink>
         </div>
 
         <main className="flex min-h-0 flex-1 flex-col">
           <div className={styles.acts}>
             <div className={`${styles.hv} hv flex ${styles.e}`} style={delay(240)}>
-              <Link href="/kiosk/check-in" transitionTypes={FORWARD} data-fit="check-in" className={`${styles.slab} ${styles.checkIn} press press-slab flex-1`}>
+              <NavLink dir="forward" href="/kiosk/check-in" data-fit="check-in" className={`${styles.slab} ${styles.checkIn} press press-slab flex-1`}>
                 <span className={styles.qr}>{QR_ART}</span>
                 <h2>{t('home.checkIn')}</h2>
                 <p>{t('home.checkInHint')}</p>
-              </Link>
+              </NavLink>
             </div>
             <div className={`${styles.hv} hv flex ${styles.e}`} style={delay(290)}>
-              <Link href="/kiosk/check-out" transitionTypes={FORWARD} data-fit="check-out" className={`${styles.slab} ${styles.checkOut} press press-slab flex-1`}>
+              <NavLink dir="forward" href="/kiosk/check-out" data-fit="check-out" className={`${styles.slab} ${styles.checkOut} press press-slab flex-1`}>
                 <span className={styles.key}>{KEY_ART}</span>
                 <h2>{t('home.checkOut')}</h2>
                 <p>{t('home.checkOutHint')}</p>
-              </Link>
+              </NavLink>
             </div>
           </div>
 
@@ -222,7 +221,7 @@ export default async function StartScreen() {
               </SheetButton>
             </Cell>
             <Cell span="span6" d={470}>
-              <Link href="/kiosk/playground" transitionTypes={FORWARD} className={tile}>
+              <NavLink dir="forward" href="/kiosk/playground" className={tile}>
                 <span className={styles.photo}>
                   <Photo photo={PHOTOS.rooftop} sizes="50vw" />
                 </span>
@@ -235,7 +234,7 @@ export default async function StartScreen() {
                 <span className={styles.lab} data-fit="playground">
                   {t('home.tiles.playground')}
                 </span>
-              </Link>
+              </NavLink>
             </Cell>
             <Cell span="span3" d={510}>
               <SheetButton
@@ -279,10 +278,10 @@ export default async function StartScreen() {
               </SheetButton>
             </Cell>
             <Cell span="span2" d={590}>
-              <Link href="/kiosk/services" transitionTypes={FORWARD} className={`${tile} ${styles.icon} bg-sage!`} data-fit="help">
+              <NavLink dir="forward" href="/kiosk/services" className={`${tile} ${styles.icon} bg-sage!`} data-fit="help">
                 {BELL}
                 <span className={styles.tileTitle}>{t('home.tiles.services')}</span>
-              </Link>
+              </NavLink>
             </Cell>
             <Cell span="span2" d={630}>
               <SheetButton
@@ -302,10 +301,10 @@ export default async function StartScreen() {
               </SheetButton>
             </Cell>
             <Cell span="span2" d={660}>
-              <Link href="/kiosk/room" transitionTypes={FORWARD} className={`${tile} ${styles.icon}`} data-fit="room">
+              <NavLink dir="forward" href="/kiosk/room" className={`${tile} ${styles.icon}`} data-fit="room">
                 {KEY}
                 <span className={styles.tileTitle}>{t('home.tiles.room')}</span>
-              </Link>
+              </NavLink>
             </Cell>
           </div>
         </main>

@@ -24,3 +24,25 @@ test('kiosk primary button is chunky: 76 px tall, 3 px ink border, hard shadow',
   expect(css.border).toBe('3px');
   expect(css.shadow).not.toBe('none');
 });
+
+test('inner top bar: round 64 px Home and Back buttons', async ({ page }) => {
+  await page.goto('/kiosk/services');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.getByRole('button', { name: en.kiosk.services.items.towels.label }).click();
+  await page.getByRole('button', { name: en.kiosk.services.next }).click();
+  for (const el of [page.getByRole('link', { name: en.common.home }), page.getByRole('button', { name: en.common.back })]) {
+    const box = await el.boundingBox();
+    expect(Math.round(box!.width)).toBe(64);
+    expect(Math.round(box!.height)).toBe(64);
+    await expect(el).toHaveCSS('border-radius', /999px|50%/);
+  }
+});
+
+test('a tap right after a page slides in still lands', async ({ page }) => {
+  await page.goto('/kiosk');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.services) }).click();
+  await page.waitForURL(/\/kiosk\/services$/);
+  await page.getByRole('button', { name: en.kiosk.services.items.towels.label }).click({ timeout: 2000 });
+  await expect(page.getByTestId('quantity')).toBeVisible();
+});

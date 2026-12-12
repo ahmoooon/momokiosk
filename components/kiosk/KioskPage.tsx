@@ -1,16 +1,14 @@
-import { ViewTransition, type ReactNode } from 'react';
+'use client';
 
-const SLIDES = { 'nav-forward': 'nav-forward', 'nav-back': 'nav-back', default: 'none' };
+import { useState, type ReactNode } from 'react';
+import { takeNavDirection } from '@/lib/kiosk/nav-direction';
 
 /**
- * Kiosk page content that slides in the direction of travel when a navigation
- * carries a `nav-forward` or `nav-back` type; anything else (refreshes,
- * Suspense reveals) does not animate. Wrap in each page, not the layout.
+ * Kiosk page content that slides in from the side the guest is travelling
+ * towards (forward from the end, back from the start). A first load or a
+ * refresh does not animate.
  */
 export function KioskPage({ children }: { children: ReactNode }) {
-  return (
-    <ViewTransition enter={SLIDES} exit={SLIDES} default="none">
-      {children}
-    </ViewTransition>
-  );
+  const [dir] = useState(takeNavDirection);
+  return <div className={`flex flex-1 flex-col ${dir ? `page-in-${dir}` : ''}`}>{children}</div>;
 }

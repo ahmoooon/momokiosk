@@ -6,6 +6,7 @@ import { VerifyStep } from '@/components/kiosk/VerifyStep';
 import { Button } from '@/components/ui/Button';
 import { LoadingState } from '@/components/ui/LoadingState';
 import { QrCodeClient } from '@/components/ui/QrCodeClient';
+import { KioskPage } from '@/components/kiosk/KioskPage';
 
 /** Room information: the verified guest's room number and a QR to their room page (M2 spec §6.7). */
 export default function RoomInfoPage() {
@@ -15,6 +16,7 @@ export default function RoomInfoPage() {
   const returnToWelcome = useReturnToWelcome();
 
   return (
+    <KioskPage>
     <div className="flex flex-col gap-8">
       <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('title')}</h1>
 
@@ -40,5 +42,6 @@ export default function RoomInfoPage() {
         <LoadingState />
       )}
     </div>
+    </KioskPage>
   );
 }

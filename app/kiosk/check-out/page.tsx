@@ -13,6 +13,8 @@ import type { CheckoutSummary } from '@/lib/db/reservations';
 import { DAY_FORMAT, MONEY_FORMAT, dayToDate } from '@/lib/i18n/format';
 import { kioskFetch, type KioskResult } from '@/lib/kiosk/api';
 import { DONE_AUTO_RETURN_MS } from '@/lib/kiosk/config';
+import { KioskPage } from '@/components/kiosk/KioskPage';
+import { setNavDirection } from '@/lib/kiosk/nav-direction';
 
 type State =
   | { step: 'verify' }
@@ -46,6 +48,7 @@ export default function CheckOutPage() {
   const leave = useCallback(
     async (to: string) => {
       await endSession();
+      setNavDirection('back');
       router.replace(to);
     },
     [endSession, router],
@@ -88,6 +91,7 @@ export default function CheckOutPage() {
   const row = 'flex flex-col gap-1 border-b border-hairline py-4';
 
   return (
+    <KioskPage>
     <div className="flex flex-col gap-8">
       <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('kiosk.checkout.title')}</h1>
 
@@ -190,5 +194,6 @@ export default function CheckOutPage() {
         </div>
       ) : null}
     </div>
+    </KioskPage>
   );
 }

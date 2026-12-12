@@ -276,65 +276,37 @@
   user-select: text;
 }
 
-/* Page slides between kiosk screens (React <ViewTransition>, Next guide). */
-::view-transition {
-  pointer-events: none;
-}
-::view-transition-old(.nav-forward) {
-  --slide-offset: -60px;
+/* Page slide-in between kiosk screens: the new page arrives from the side of travel. */
+.page-in-forward {
   animation:
-    150ms ease-in both vt-fade reverse,
-    var(--t-page) var(--ease-move) both vt-slide reverse;
+    210ms var(--ease-enter) both vt-fade,
+    var(--t-page) var(--ease-move) both page-from-end;
 }
-::view-transition-new(.nav-forward) {
-  --slide-offset: 60px;
+.page-in-back {
   animation:
-    210ms var(--ease-enter) 120ms both vt-fade,
-    var(--t-page) var(--ease-move) both vt-slide;
-}
-::view-transition-old(.nav-back) {
-  --slide-offset: 60px;
-  animation:
-    120ms ease-in both vt-fade reverse,
-    var(--t-page-back) var(--ease-move) both vt-slide reverse;
-}
-::view-transition-new(.nav-back) {
-  --slide-offset: -60px;
-  animation:
-    180ms var(--ease-enter) 100ms both vt-fade,
-    var(--t-page-back) var(--ease-move) both vt-slide;
-}
-/* The kiosk top bar stays put while the content slides. */
-::view-transition-group(kiosk-bar) {
-  animation: none;
-  z-index: 100;
-}
-::view-transition-old(kiosk-bar) {
-  display: none;
-}
-::view-transition-new(kiosk-bar) {
-  animation: none;
-}
-[dir="rtl"]::view-transition-old(.nav-forward),
-[dir="rtl"]::view-transition-new(.nav-back) {
-  --slide-offset: 60px;
-}
-[dir="rtl"]::view-transition-new(.nav-forward),
-[dir="rtl"]::view-transition-old(.nav-back) {
-  --slide-offset: -60px;
+    180ms var(--ease-enter) both vt-fade,
+    var(--t-page-back) var(--ease-move) both page-from-start;
 }
 @keyframes vt-fade {
   from {
     opacity: 0;
   }
 }
-@keyframes vt-slide {
+@keyframes page-from-end {
   from {
-    translate: var(--slide-offset);
+    translate: 60px;
   }
-  to {
-    translate: 0;
+}
+@keyframes page-from-start {
+  from {
+    translate: -60px;
   }
+}
+[dir="rtl"] .page-in-forward {
+  animation-name: vt-fade, page-from-start;
+}
+[dir="rtl"] .page-in-back {
+  animation-name: vt-fade, page-from-end;
 }
 
 /* Reduced motion: loops stop, travel becomes a fade, press feedback stays. */
@@ -350,12 +322,8 @@
   .loop {
     animation: none !important;
   }
-  ::view-transition-old(.nav-forward),
-  ::view-transition-old(.nav-back) {
-    animation: 150ms ease-in both vt-fade reverse;
-  }
-  ::view-transition-new(.nav-forward),
-  ::view-transition-new(.nav-back) {
+  .page-in-forward,
+  .page-in-back {
     animation: 200ms ease-out both vt-fade;
   }
 }

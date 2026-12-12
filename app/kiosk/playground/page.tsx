@@ -1,17 +1,19 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
-import Link from 'next/link';
+import { NavLink } from '@/components/kiosk/NavLink';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
 import { Placeholder } from '@/components/ui/Placeholder';
 import { listUpcomingEvents } from '@/lib/db/events';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
+import { KioskPage } from '@/components/kiosk/KioskPage';
 
 /** The Playground: upcoming hotel events, soonest first (M2 spec §6.3). */
 export default async function PlaygroundPage() {
   const [t, format, events] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), listUpcomingEvents(new Date())]);
 
   return (
+    <KioskPage>
     <div className="flex flex-col gap-8">
       <LiveRefresh topic={EVENTS_TOPIC} />
       <div className="flex flex-col gap-3">
@@ -24,8 +26,9 @@ export default async function PlaygroundPage() {
         <ul className="flex flex-col border-t border-ink">
           {events.map((e) => (
             <li key={e.id} className="border-b border-hairline">
-              <Link
+              <NavLink
                 href={`/kiosk/playground/${e.id}`}
+                dir="forward"
                 className="flex min-h-14 gap-5 py-5 transition-colors duration-150 active:bg-surface hover:bg-surface"
               >
                 <Placeholder className="aspect-square w-[clamp(5.5rem,14vw,8rem)] shrink-0 text-xs" />
@@ -41,11 +44,12 @@ export default async function PlaygroundPage() {
                     <SampleBadge event={e} />
                   </span>
                 </span>
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
       )}
     </div>
+    </KioskPage>
   );
 }

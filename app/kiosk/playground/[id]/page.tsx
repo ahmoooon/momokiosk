@@ -2,13 +2,15 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
 import { PlaygroundBack, ReminderAction } from '@/components/kiosk/playground/ReminderAction';
-import { ButtonLink } from '@/components/ui/Button';
+import { buttonClass } from '@/components/ui/Button';
 import { Placeholder } from '@/components/ui/Placeholder';
 import { QrCode } from '@/components/ui/QrCode';
 import { getEvent } from '@/lib/db/events';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
 import { isEventEnded } from '@/lib/rules/events';
+import { KioskPage } from '@/components/kiosk/KioskPage';
+import { NavLink } from '@/components/kiosk/NavLink';
 
 /** One Playground event: details, "Remind me", and registration by QR (M2 spec §6.3). */
 export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/playground/[id]'>) {
@@ -23,9 +25,9 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
         <p role="alert" className="text-kiosk-title font-semibold [font-stretch:87.5%]">
           {t('gone')}
         </p>
-        <ButtonLink href="/kiosk/playground" size="kiosk">
+        <NavLink dir="back" href="/kiosk/playground" className={buttonClass('primary', 'kiosk')}>
           {t('backToList')}
-        </ButtonLink>
+        </NavLink>
       </div>
     );
   }
@@ -36,6 +38,7 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
   const label = 'text-kiosk-small text-ink-muted';
 
   return (
+    <KioskPage>
     <article className="flex flex-col gap-8">
       <LiveRefresh topic={EVENTS_TOPIC} />
       <Placeholder className="aspect-[2/1] w-full" />
@@ -93,5 +96,6 @@ export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/
         </section>
       ) : null}
     </article>
+    </KioskPage>
   );
 }

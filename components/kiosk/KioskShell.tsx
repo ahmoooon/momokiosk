@@ -9,6 +9,7 @@ import { kioskFetch } from '@/lib/kiosk/api';
 import { useIdleTimer } from '@/lib/kiosk/use-idle-timer';
 import { IdleWarning } from './IdleWarning';
 import { TopBar } from './TopBar';
+import { setNavDirection } from '@/lib/kiosk/nav-direction';
 
 type BackHandler = (() => void) | null;
 const BackContext = createContext<(handler: BackHandler) => void>(() => {});
@@ -56,6 +57,7 @@ export function useReturnToWelcome(): () => void {
   return useCallback(() => {
     end();
     setLocale('en');
+    setNavDirection('back');
     router.replace('/kiosk');
     router.refresh();
   }, [router, end]);
@@ -119,14 +121,15 @@ export function KioskShell({ children }: { children: ReactNode }) {
   return (
     <GuestContext.Provider value={guestState}>
       <BackContext.Provider value={register}>
-        <div ref={rootRef} className="kiosk grain flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+        <div ref={rootRef} className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
           {isStart ? null : (
             <TopBar
               onBack={onBack ?? undefined}
               guest={guest}
               onEndGuest={() => {
                 end();
-                router.push('/kiosk', { transitionTypes: ['nav-back'] });
+                setNavDirection('back');
+                router.push('/kiosk');
               }}
               onHome={end}
             />

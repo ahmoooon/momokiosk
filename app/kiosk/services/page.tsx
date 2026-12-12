@@ -11,6 +11,7 @@ import { RequestStatusBadge } from '@/components/ui/RequestStatusBadge';
 import type { ServiceRequest } from '@/lib/db/requests';
 import { kioskFetch } from '@/lib/kiosk/api';
 import { REQUEST_ITEMS, type RequestCategory } from '@/lib/rules/requests';
+import { KioskPage } from '@/components/kiosk/KioskPage';
 
 type Draft = { category: RequestCategory; quantity: number; notes: string };
 type State =
@@ -92,6 +93,7 @@ export default function ServicesPage() {
   const stepTitle = 'text-kiosk-title font-semibold [font-stretch:87.5%]';
 
   return (
+    <KioskPage>
     <div className="flex flex-col gap-8">
       <h1 className="text-sign font-bold [font-stretch:87.5%]">{t('title')}</h1>
 
@@ -214,5 +216,6 @@ export default function ServicesPage() {
         </section>
       ) : null}
     </div>
+    </KioskPage>
   );
 }

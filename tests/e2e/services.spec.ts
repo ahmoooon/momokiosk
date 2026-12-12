@@ -66,11 +66,12 @@ test('request towels: item, quantity, notes, verify, summary, sent; then verifie
 
   // The chip signs the guest out at once; the next room action asks for a scan again.
   const chip = page.getByTestId('guest-chip');
+  await expect(chip).toHaveCSS('background-color', 'rgb(251, 206, 129)');
   await expect(chip).toContainText(/Room \d{3}/);
   const signedOut = page.waitForResponse((res) => res.url().endsWith('/api/kiosk/session') && res.request().method() === 'DELETE');
   await chip.getByRole('button', { name: en.kiosk.guestChip.end }).click();
   await signedOut;
-  await expect(page).toHaveURL(/\/kiosk\/home$/);
+  await expect(page).toHaveURL(/\/kiosk$/);
   await expect(chip).toBeHidden();
   await page.getByRole('link', { name: new RegExp(en.kiosk.home.tiles.services) }).click();
   await page.getByRole('button', { name: s.items.housekeeping.label }).click();

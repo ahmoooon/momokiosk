@@ -1,11 +1,9 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import Link from 'next/link';
 import { kioskFetch } from '@/lib/kiosk/api';
 import { LanguageMenu } from './LanguageMenu';
-
-const BACK = ['nav-back'];
+import { NavLink } from './NavLink';
 
 /** Inner kiosk screens: round Back (when there is a previous step) and Home, the guest chip, the language pill. */
 export function TopBar({
@@ -23,7 +21,7 @@ export function TopBar({
   const tChip = useTranslations('kiosk.guestChip');
 
   return (
-    <header style={{ viewTransitionName: 'kiosk-bar' }} className="relative z-40 flex items-center justify-between gap-3 px-[clamp(1.5rem,4vw,3.5rem)] pt-6 pb-2">
+    <header className="relative z-40 flex items-center justify-between gap-3 px-[clamp(1.5rem,4vw,3.5rem)] pt-6 pb-2">
       <nav className="flex items-center gap-3">
         {onBack ? (
           <button type="button" onClick={onBack} aria-label={t('back')} className="round-btn">
@@ -32,9 +30,9 @@ export function TopBar({
             </svg>
           </button>
         ) : null}
-        <Link
+        <NavLink
+          dir="back"
           href="/kiosk"
-          transitionTypes={BACK}
           aria-label={t('home')}
           className="round-btn"
           onClick={() => (onHome ? onHome() : void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true }))}
@@ -43,7 +41,7 @@ export function TopBar({
             <path d="M4 13 14 4l10 9" />
             <path d="M7 11v12h14V11" />
           </svg>
-        </Link>
+        </NavLink>
       </nav>
       <div className="flex items-center gap-3">
         {guest ? (
