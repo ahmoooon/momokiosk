@@ -4,7 +4,7 @@
 |---|---|
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
-| M3 City | not started |
+| M3 City | started 2026-12-13: design drafted; blocked on Google Maps key (403 ACCESS_DENIED on places.googleapis.com) |
 | M4 Ask MoMo AI | not started |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
@@ -101,3 +101,8 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - The team's handwritten logo, approved photos, the real room types, rates and descriptions (any time; placeholders until then).
 - M2 needed nothing new. Real Playground events can be added in `/staff` → Events at any time (the samples can be edited or removed).
 - Before M4: check the Gemini free-tier limits at https://aistudio.google.com/rate-limit.
+
+## M3 research: Grab deep links (2026-12-13)
+- Grab's developer portal (https://developer.grab.com/docs/) lists only the Farefeed API under Rides; it documents no passenger deep link that prefills pickup or drop-off.
+- `grab://open?screenType=BOOKING&dropOffLatitude=…` appears only in unofficial code (https://github.com/Sp4ck0/phamlab-website/pull/326), undocumented.
+- Result: unsupported officially. M3 uses the brief's fallback: official link, the destination written out, step-by-step instructions, separate App Store and Google Play QR codes. Never auto-book.
