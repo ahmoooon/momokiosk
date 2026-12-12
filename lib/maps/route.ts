@@ -36,6 +36,12 @@ export type RouteView = {
   steps: RouteStep[];
 };
 
+/** "KLIA Ekspres 37: Kuala Lumpur - Kuala Lumpur" reads as a timetable label: keep the part before the colon. */
+function lineName(name?: string, nameShort?: string): string {
+  if (name && !name.includes(':')) return name;
+  return nameShort || name?.split(':')[0].trim() || '';
+}
+
 const seconds = (d?: string) => (d ? Math.round(Number.parseFloat(d)) || 0 : 0);
 
 function toStep(s: RawStep): RouteStep {
@@ -44,7 +50,7 @@ function toStep(s: RawStep): RouteStep {
     const line = t.transitLine;
     return {
       kind: 'transit',
-      line: line?.name ?? line?.nameShort ?? '',
+      line: lineName(line?.name, line?.nameShort),
       color: line?.color ?? null,
       vehicle: line?.vehicle?.name?.text ?? '',
       headsign: t.headsign ?? null,

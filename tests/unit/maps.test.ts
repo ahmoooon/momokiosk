@@ -126,6 +126,15 @@ describe('toRoute', () => {
     expect(r.steps).toEqual([{ kind: 'walk', text: 'Walk to Chow Kit', distanceM: 150, durationS: 150 }]);
   });
   it('is null when Google has no route', () => expect(toRoute({}, 'walk')).toBeNull());
+  it('prefers the short line name when Google’s full name is a timetable label', () => {
+    const ride = (name: string, nameShort?: string) => ({
+      routes: [{ legs: [{ steps: [{ travelMode: 'TRANSIT', transitDetails: { transitLine: { name, nameShort } } }] }] }],
+    });
+    const line = (raw: object) => (toRoute(raw, 'transit')!.steps[0] as { line: string }).line;
+    expect(line(ride('KLIA Ekspres 37: Kuala Lumpur - Kuala Lumpur', 'KLIA Ekspres 37'))).toBe('KLIA Ekspres 37');
+    expect(line(ride('KL Monorail Line', 'MRL'))).toBe('KL Monorail Line');
+    expect(line(ride('Route 302: KL Sentral - Chow Kit'))).toBe('Route 302');
+  });
 });
 
 describe('directionsUrl', () => {
