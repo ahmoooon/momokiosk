@@ -8,6 +8,7 @@ import {
   checkOutEligibility,
   instayEligibility,
 } from '../../lib/db/status.ts';
+import en from '../../messages/en.json';
 
 describe('status transitions', () => {
   it('allows only forward reservation moves', () => {
@@ -55,4 +56,11 @@ describe('instayEligibility', () => {
     expect(instayEligibility({ status: 'checked_out' })).toBe('checked_out');
     expect(instayEligibility({ status: 'cancelled' })).toBe('cancelled');
   });
+});
+
+it('every reservation and request status has an English label', () => {
+  const labels: Record<string, unknown> = en.common.status;
+  for (const s of [...Object.keys(RESERVATION_TRANSITIONS), ...Object.keys(REQUEST_TRANSITIONS)]) {
+    expect(labels[s], s).toBeTypeOf('string');
+  }
 });

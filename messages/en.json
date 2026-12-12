@@ -12,6 +12,9 @@
     "logoPlaceholder": "MoMo’s logo – placeholder until the handwritten logo is supplied",
     "chooseLanguageTitle": "Choose a language",
     "status": {
+      "confirmed": "Confirmed",
+      "checked_in": "Checked in",
+      "checked_out": "Checked out",
       "pending": "Pending",
       "in_progress": "In progress",
       "completed": "Completed",
@@ -237,6 +240,43 @@
       "confirm": "Reset demo",
       "done": "Demo data restored: {count} bookings.",
       "failed": "Reset didn’t finish. Nothing was changed; try again."
+    },
+    "tabs": {
+      "label": "Staff sections",
+      "reservations": "Reservations",
+      "requests": "Requests ({count})",
+      "events": "Events"
+    },
+    "requests": {
+      "title": "Requests",
+      "filters": {
+        "label": "Show requests",
+        "open": "Open",
+        "completed": "Completed",
+        "cancelled": "Cancelled",
+        "all": "All"
+      },
+      "columns": {
+        "room": "Room",
+        "guest": "Guest",
+        "item": "Item",
+        "quantity": "Qty",
+        "notes": "Notes",
+        "status": "Status",
+        "requested": "Requested",
+        "actions": "Actions"
+      },
+      "actions": {
+        "start": "Start",
+        "complete": "Complete",
+        "cancel": "Cancel"
+      },
+      "cancelTitle": "Cancel this request?",
+      "cancelBody": "The guest sees it as cancelled on their room page and is asked to see reception.",
+      "cancelConfirm": "Cancel request",
+      "keep": "Keep request",
+      "empty": "No requests here.",
+      "failed": "That didn’t save. Try again."
     }
   },
   "book": {

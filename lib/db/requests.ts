@@ -1,6 +1,7 @@
 import { MAX_OPEN_REQUESTS, type RequestCategory, type ValidRequest } from '../rules/requests.ts';
 import { getServiceClient } from './client.ts';
-import type { WorkStatus } from './status.ts';
+import { firstName } from './stay-rules.ts';
+import { canTransition, REQUEST_TRANSITIONS, type WorkStatus } from './status.ts';
 
 /** A guest's service request as the kiosk, room page and staff queue show it (M2 spec §6.2). */
 export type ServiceRequest = {
@@ -92,4 +93,56 @@ export async function listRequestsForStay(reservationId: string): Promise<Servic
     .order('created_at', { ascending: false });
   if (error) throw new Error(`request list failed: ${error.code}`);
   return data.map(toServiceRequest);
+}
+
+// Staff queue (M2 spec §6.5) -------------------------------------------------------
+
+export type StaffRequestRow = ServiceRequest & { roomNumber: string; firstName: string };
+export type StaffRequestFilter = 'open' | 'completed' | 'cancelled' | 'all';
+export const STAFF_REQUEST_FILTERS: readonly StaffRequestFilter[] = ['open', 'completed', 'cancelled', 'all'];
+const OPEN_STATUSES: WorkStatus[] = ['pending', 'in_progress'];
+
+/** Every stay's requests for the staff queue, newest first. `open` = pending + in progress. */
+export async function listRequestsForStaff(filter: StaffRequestFilter): Promise<StaffRequestRow[]> {
+  let query = getServiceClient()
+    .from('service_requests')
+    .select(`${REQUEST_COLUMNS}, reservations(guest_name, rooms(number))`)
+    .order('created_at', { ascending: false });
+  if (filter === 'open') query = query.in('status', OPEN_STATUSES);
+  else if (filter !== 'all') query = query.eq('status', filter);
+  const { data, error } = await query;
+  if (error) throw new Error(`staff request list failed: ${error.code}`);
+  return data.map((row) => ({
+    ...toServiceRequest(row),
+    roomNumber: row.reservations?.rooms?.number ?? '',
+    firstName: row.reservations ? firstName(row.reservations.guest_name) : '',
+  }));
+}
+
+export async function countOpenRequests(): Promise<number> {
+  const { count, error } = await getServiceClient()
+    .from('service_requests')
+    .select('id', { count: 'exact', head: true })
+    .in('status', OPEN_STATUSES);
+  if (error) throw new Error(`open request count failed: ${error.code}`);
+  return count ?? 0;
+}
+
+/**
+ * Moves a request from `from` to `to` only if it is still `from`
+ * (compare-and-set), so two staff screens can't both act on the same state.
+ */
+export async function transitionRequest(
+  id: string,
+  from: WorkStatus,
+  to: WorkStatus,
+): Promise<'ok' | 'conflict' | 'invalid' | 'not_found'> {
+  if (!canTransition(REQUEST_TRANSITIONS, from, to)) return 'invalid';
+  const db = getServiceClient();
+  const { data, error } = await db.from('service_requests').update({ status: to }).eq('id', id).eq('status', from).select('id');
+  if (error) throw new Error(`request transition failed: ${error.code}`);
+  if (data.length > 0) return 'ok';
+  const { count, error: findError } = await db.from('service_requests').select('id', { count: 'exact', head: true }).eq('id', id);
+  if (findError) throw new Error(`request lookup failed: ${findError.code}`);
+  return count ? 'conflict' : 'not_found';
 }

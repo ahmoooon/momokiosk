@@ -27,12 +27,12 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
-      testMatch: /(book|staff-auth)\.spec\.ts/,
+      testMatch: /(book|staff-auth|staff-requests)\.spec\.ts/,
     },
     {
       name: 'ipad',
       use: { browserName: 'webkit', viewport: { width: 820, height: 1180 }, hasTouch: true },
-      testIgnore: /(book|staff-auth|staff-reset)\.spec\.ts/,
+      testIgnore: /(book|staff-auth|staff-reset|staff-requests)\.spec\.ts/,
     },
     {
       name: 'kiosk-1080',
