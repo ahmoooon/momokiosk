@@ -1,6 +1,6 @@
 # MoMo Access v4 redesign — design
 
-Status: draft for approval, 2026-12-12.
+Status: approved by the user, 2026-12-12.
 Source of the look: the approved mockup `.superpowers/brainstorm/1877-1797059052/content/momo-v4.html` (shown at the design-preview server), its screenshots, and `credits.html` in the same folder.
 
 ## Intent
