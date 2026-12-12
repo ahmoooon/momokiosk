@@ -6,10 +6,10 @@ import { normaliseToken } from '@/lib/ids/tokens';
 import { clearLimits, registerLookupAttempt } from '@/lib/db/rate-limits';
 import { lookupKeys } from '@/lib/db/rate-limit-rules';
 import { findByEmailAndBookingId, findByQrToken, toStaySummary, type ReservationRecord } from '@/lib/db/reservations';
-import { checkInEligibility, checkOutEligibility } from '@/lib/db/status';
+import { checkInEligibility, checkOutEligibility, instayEligibility } from '@/lib/db/status';
 import { klToday } from '@/lib/time';
 
-const purpose = z.enum(['checkin', 'checkout']);
+const purpose = z.enum(['checkin', 'checkout', 'instay']);
 const bodySchema = z.discriminatedUnion('method', [
   z.object({ purpose, method: z.literal('qr'), token: z.string().max(200) }),
   z.object({ purpose, method: z.literal('manual'), email: z.string().trim().min(1).max(254), bookingId: z.string().max(40) }),
@@ -45,7 +45,12 @@ export async function POST(request: Request) {
       await clearLimits(keys);
     }
 
-    const eligibility = body.purpose === 'checkin' ? checkInEligibility(reservation, klToday()) : checkOutEligibility(reservation);
+    const eligibility =
+      body.purpose === 'checkin'
+        ? checkInEligibility(reservation, klToday())
+        : body.purpose === 'checkout'
+          ? checkOutEligibility(reservation)
+          : instayEligibility(reservation);
     if (eligibility !== 'ok') {
       // The guest has proven who they are, so telling them their arrival date is fine.
       return apiError(eligibility, 409, eligibility === 'arrival_future' ? { arrival: reservation.arrival } : undefined);

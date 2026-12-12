@@ -11,8 +11,8 @@ import { useErrorText } from './useErrorText';
 
 type LookupBody = { method: 'qr'; token: string } | { method: 'manual'; email: string; bookingId: string };
 
-/** Booking verification shared by check-in and check-out: camera QR, scanner burst, or email + booking ID. */
-export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'checkout'; onVerified: (stay: StaySummary) => void }) {
+/** Booking verification shared by check-in, check-out and in-stay actions: camera QR, scanner burst, or email + booking ID. */
+export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'checkout' | 'instay'; onVerified: (stay: StaySummary) => void }) {
   const t = useTranslations('kiosk.verify');
   const errorText = useErrorText();
   const [busy, setBusy] = useState(false);

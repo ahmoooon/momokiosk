@@ -1,7 +1,8 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import type { KioskSessionState } from '@/app/api/kiosk/session/route';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { setLocale } from '@/lib/i18n/client';
 import { kioskFetch } from '@/lib/kiosk/api';
 import { useIdleTimer } from '@/lib/kiosk/use-idle-timer';
@@ -10,6 +11,27 @@ import { TopBar } from './TopBar';
 
 type BackHandler = (() => void) | null;
 const BackContext = createContext<(handler: BackHandler) => void>(() => {});
+
+/** The verified in-stay guest on this kiosk (M2 spec §6.1), shown as the top-bar chip. */
+export type KioskGuest = { roomNumber: string; firstName: string };
+type GuestState = { guest: KioskGuest | null; refresh: () => Promise<void>; end: () => void };
+const endSession = () => kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true });
+const GuestContext = createContext<GuestState>({
+  guest: null,
+  refresh: async () => {},
+  end: () => void endSession(),
+});
+
+async function loadGuest(pendingEnd: Promise<unknown> | null): Promise<KioskGuest | null> {
+  if (pendingEnd) await pendingEnd;
+  const res = await kioskFetch<KioskSessionState>('/api/kiosk/session');
+  return res.ok && res.data.verified ? { roomNumber: res.data.roomNumber, firstName: res.data.firstName } : null;
+}
+
+/** Verified-guest state: `refresh` after a successful verify; `end` signs the guest out at once. */
+export function useKioskGuest(): GuestState {
+  return useContext(GuestContext);
+}
 
 /** Pages with a previous step register their Back handler; pass null to hide Back. */
 export function useKioskBack(handler: BackHandler): void {
@@ -27,12 +49,13 @@ export function useKioskBack(handler: BackHandler): void {
  */
 export function useReturnToWelcome(): () => void {
   const router = useRouter();
+  const { end } = useContext(GuestContext);
   return useCallback(() => {
-    void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true });
+    end();
     setLocale('en');
     router.replace('/kiosk');
     router.refresh();
-  }, [router]);
+  }, [router, end]);
 }
 
 /**
@@ -46,7 +69,37 @@ export function KioskShell({ children }: { children: ReactNode }) {
   const [onBack, setOnBack] = useState<BackHandler>(null);
   const register = useCallback((h: BackHandler) => setOnBack(() => h), []);
 
-  const onExpire = useReturnToWelcome();
+  const router = useRouter();
+  const [guest, setGuest] = useState<KioskGuest | null>(null);
+  // A sign-out still in flight must land before we ask again, or the chip could come back.
+  const pendingEnd = useRef<Promise<unknown> | null>(null);
+  const refresh = useCallback(async () => setGuest(await loadGuest(pendingEnd.current)), []);
+  const end = useCallback(() => {
+    setGuest(null);
+    const p = endSession();
+    pendingEnd.current = p;
+    void p.finally(() => {
+      if (pendingEnd.current === p) pendingEnd.current = null;
+    });
+  }, []);
+  useEffect(() => {
+    if (isWelcome) return;
+    let current = true;
+    void loadGuest(pendingEnd.current).then((g) => {
+      if (current) setGuest(g);
+    });
+    return () => {
+      current = false;
+    };
+  }, [pathname, isWelcome]);
+  const guestState = useMemo(() => ({ guest, refresh, end }), [guest, refresh, end]);
+
+  const onExpire = useCallback(() => {
+    end();
+    setLocale('en');
+    router.replace('/kiosk');
+    router.refresh();
+  }, [end, router]);
   const idle = useIdleTimer({ enabled: !isWelcome, onExpire });
 
   // Marks the shell as interactive (timers armed); e2e tests wait for this before faking time.
@@ -56,14 +109,26 @@ export function KioskShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <BackContext.Provider value={register}>
-      <div ref={rootRef} className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
-        {isWelcome ? null : <TopBar onBack={onBack ?? undefined} />}
-        <main className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1.5rem,3vw,3rem)]">
-          {children}
-        </main>
-        <IdleWarning open={idle.warning} secondsLeft={idle.secondsLeft} onStillHere={idle.stillHere} />
-      </div>
-    </BackContext.Provider>
+    <GuestContext.Provider value={guestState}>
+      <BackContext.Provider value={register}>
+        <div ref={rootRef} className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
+          {isWelcome ? null : (
+            <TopBar
+              onBack={onBack ?? undefined}
+              guest={guest}
+              onEndGuest={() => {
+                end();
+                router.push('/kiosk/home');
+              }}
+              onHome={end}
+            />
+          )}
+          <main className="mx-auto flex w-full max-w-[68rem] flex-1 flex-col px-[clamp(1.5rem,4vw,3.5rem)] py-[clamp(1.5rem,3vw,3rem)]">
+            {children}
+          </main>
+          <IdleWarning open={idle.warning} secondsLeft={idle.secondsLeft} onStillHere={idle.stillHere} />
+        </div>
+      </BackContext.Provider>
+    </GuestContext.Provider>
   );
 }

@@ -18,8 +18,19 @@ const control =
   'transition-colors duration-150 active:bg-surface hover:bg-surface';
 
 /** Always-visible kiosk navigation: Home, Back (when there is a previous step), Language. */
-export function TopBar({ onBack }: { onBack?: () => void }) {
+export function TopBar({
+  onBack,
+  guest,
+  onEndGuest,
+  onHome,
+}: {
+  onBack?: () => void;
+  guest?: { roomNumber: string } | null;
+  onEndGuest?: () => void;
+  onHome?: () => void;
+}) {
   const t = useTranslations('common');
+  const tChip = useTranslations('kiosk.guestChip');
   const locale = useLocale();
   const router = useRouter();
   const [picking, setPicking] = useState(false);
@@ -31,7 +42,7 @@ export function TopBar({ onBack }: { onBack?: () => void }) {
         <Link
           href="/kiosk/home"
           className={control}
-          onClick={() => void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true })}
+          onClick={() => (onHome ? onHome() : void kioskFetch('/api/kiosk/session', { method: 'DELETE', keepalive: true }))}
         >
           <HomeIcon className="size-6" />
           {t('home')}
@@ -43,10 +54,20 @@ export function TopBar({ onBack }: { onBack?: () => void }) {
           </button>
         ) : null}
       </nav>
-      <button type="button" onClick={() => setPicking(true)} className={control} aria-label={t('language')}>
-        <GlobeIcon className="size-6" />
-        <span aria-hidden="true">{LOCALE_META[current].endonym}</span>
-      </button>
+      <div className="flex items-center gap-1">
+        {guest ? (
+          <span data-testid="guest-chip" className="inline-flex min-h-14 items-center gap-1 rounded-control border border-ink ps-4 text-kiosk-small font-semibold">
+            {tChip('label', { room: guest.roomNumber })}
+            <button type="button" onClick={onEndGuest} className={control}>
+              {tChip('end')}
+            </button>
+          </span>
+        ) : null}
+        <button type="button" onClick={() => setPicking(true)} className={control} aria-label={t('language')}>
+          <GlobeIcon className="size-6" />
+          <span aria-hidden="true">{LOCALE_META[current].endonym}</span>
+        </button>
+      </div>
       <Modal open={picking} onClose={() => setPicking(false)} title={t('chooseLanguageTitle')}>
         <LanguageGrid
           label={t('chooseLanguageTitle')}

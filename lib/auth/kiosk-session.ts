@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import { findById, type ReservationRecord } from '@/lib/db/reservations';
 import { createGuestSession, getActiveGuestSession, KIOSK_SESSION_TTL_SEC, revokeGuestSession, type GuestSessionPurpose } from '@/lib/db/sessions';
 import { sessionCookieOptions } from './cookies';
 import { signToken, verifyToken } from './jwt';
@@ -29,6 +30,19 @@ export async function getKioskSession(
   if (!row) return null;
   if (purpose && row.purpose !== purpose) return null;
   return { sessionId: row.id, reservationId: row.reservationId, purpose: row.purpose };
+}
+
+/**
+ * The verified guest for in-stay actions (requests, reminders, room information):
+ * an active kiosk session of any purpose whose stay is checked in right now.
+ * The reservation is re-read on every call, so a stay checked out elsewhere
+ * stops working immediately (M2 spec §6.1).
+ */
+export async function getInstayStay(): Promise<ReservationRecord | null> {
+  const session = await getKioskSession();
+  if (!session) return null;
+  const stay = await findById(session.reservationId);
+  return stay && stay.status === 'checked_in' ? stay : null;
 }
 
 export async function endKioskSession(): Promise<void> {

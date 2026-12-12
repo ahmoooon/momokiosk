@@ -110,6 +110,10 @@
       "paying": "Checking you out…",
       "doneTitle": "Thanks for staying, {firstName}",
       "doneIntro": "You’re checked out. Please leave your keycard in the box by the door."
+    },
+    "guestChip": {
+      "label": "Room {room}",
+      "end": "End session"
     }
   },
   "errors": {
@@ -133,7 +137,11 @@
     "departure_before_arrival": "The departure date must be after the arrival date.",
     "too_long": "Stays can be up to 14 nights.",
     "too_far": "Bookings open up to 365 days ahead.",
-    "invalid_guests": "That number of guests doesn't fit this room type."
+    "invalid_guests": "That number of guests doesn't fit this room type.",
+    "not_verified": "Please scan your booking QR to continue.",
+    "too_many_open": "You have several requests in progress — please see reception.",
+    "event_ended": "This event has ended.",
+    "conflict": "This was updated elsewhere. The list has been refreshed."
   },
   "staff": {
     "title": "Reservations",

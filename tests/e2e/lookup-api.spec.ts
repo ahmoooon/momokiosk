@@ -124,3 +124,34 @@ test('ending the kiosk session clears the cookie', async ({ request }) => {
   const cleared = res.headersArray().find((h) => h.name.toLowerCase() === 'set-cookie' && h.value.startsWith('momo_kiosk='));
   expect(cleared?.value).toMatch(/momo_kiosk=;|Max-Age=0|Expires=Thu, 01 Jan 1970/i);
 });
+
+// M2: in-stay verification (spec §6.1).
+test('instay lookup verifies a checked-in stay and the session reports it', async ({ request }) => {
+  const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
+  const before = await request.get('/api/kiosk/session');
+  expect(await before.json()).toEqual({ verified: false });
+
+  const res = await lookup(request, randomUUID(), manual(r.email, r.bookingId, 'instay'));
+  expect(res.status()).toBe(200);
+  const session = await (await request.get('/api/kiosk/session')).json();
+  expect(session).toMatchObject({ verified: true, firstName: 'E2E' });
+  expect(session.roomNumber).toMatch(/^\d{3}$/);
+
+  await request.delete('/api/kiosk/session');
+  expect(await (await request.get('/api/kiosk/session')).json()).toEqual({ verified: false });
+});
+
+test('instay lookup refuses stays that are not checked in', async ({ request }) => {
+  const cases = [
+    { status: 'confirmed' as const, from: 0, to: 2, error: 'not_checked_in' },
+    { status: 'checked_out' as const, from: -2, to: 0, error: 'checked_out' },
+    { status: 'cancelled' as const, from: 0, to: 2, error: 'cancelled' },
+  ];
+  for (const c of cases) {
+    const r = await createTestReservation({ status: c.status, arrivalOffset: c.from, departureOffset: c.to });
+    const res = await lookup(request, randomUUID(), qr(r.qrToken, 'instay'));
+    expect(res.status(), c.status).toBe(409);
+    expect(await res.json(), c.status).toEqual({ error: c.error });
+  }
+  expect(await (await request.get('/api/kiosk/session')).json()).toEqual({ verified: false });
+});

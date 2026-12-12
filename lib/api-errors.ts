@@ -21,6 +21,10 @@ export const API_ERROR_CODES = [
   'too_long',
   'too_far',
   'invalid_guests',
+  'not_verified',
+  'too_many_open',
+  'event_ended',
+  'conflict',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

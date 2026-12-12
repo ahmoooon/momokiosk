@@ -149,8 +149,11 @@ test('Done ends the session', async ({ page }) => {
   await toKeycard(page, r);
   await page.getByRole('button', { name: k.simulate }).click();
   await expect(page.getByTestId('room-number')).toBeVisible({ timeout: 10_000 });
+  // Done signs out with a fire-and-forget DELETE; assert after it has landed, not merely after navigation.
+  const signedOut = page.waitForResponse((r) => r.url().endsWith('/api/kiosk/session') && r.request().method() === 'DELETE');
   await page.getByRole('button', { name: en.common.done }).click();
   await expect(page).toHaveURL(/\/kiosk$/);
+  expect((await signedOut).ok()).toBe(true);
   const res = await page.request.post('/api/kiosk/checkin');
   expect(res.status()).toBe(401);
 });
