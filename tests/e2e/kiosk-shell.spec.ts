@@ -33,13 +33,19 @@ test('choosing Arabic switches to right-to-left, and back', async ({ page }) => 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('dashboard shows check-in/out and 7 tiles that are not available yet', async ({ page }) => {
+// M2 opens Hotel Services and The Playground; the other tiles stay "Available soon".
+const LIVE_TILES = ['services', 'playground'];
+
+test('dashboard shows check-in/out, the live tiles as links and the rest as not available yet', async ({ page }) => {
   await page.goto('/kiosk/home');
   await expect(page.getByRole('link', { name: home.checkIn })).toBeVisible();
   await expect(page.getByRole('link', { name: home.checkOut })).toBeVisible();
-  const tiles = page.getByRole('list', { name: home.servicesLabel }).getByRole('button');
-  await expect(tiles).toHaveCount(7);
-  for (const tile of await tiles.all()) {
+  const list = page.getByRole('list', { name: home.servicesLabel });
+  await expect(list.getByRole('listitem')).toHaveCount(7);
+  for (const key of LIVE_TILES) await expect(list.getByRole('link', { name: new RegExp(home.tiles[key]) })).toBeVisible();
+  const soon = list.getByRole('button');
+  await expect(soon).toHaveCount(7 - LIVE_TILES.length);
+  for (const tile of await soon.all()) {
     await expect(tile).toBeDisabled();
     await expect(tile).toContainText(home.availableSoon);
   }

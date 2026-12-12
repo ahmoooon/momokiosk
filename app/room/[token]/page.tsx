@@ -8,14 +8,11 @@ import { getInbox } from '@/lib/db/inbox';
 import { findByRoomToken } from '@/lib/db/reservations';
 import { firstName } from '@/lib/db/stay-rules';
 import { normaliseToken } from '@/lib/ids/tokens';
-import { DAY_FORMAT, MONEY_FORMAT, dayToDate } from '@/lib/i18n/format';
+import { DAY_FORMAT, EVENT_TIME_FORMAT, MONEY_FORMAT, dayToDate } from '@/lib/i18n/format';
 import { roomTopic } from '@/lib/realtime/topics';
 import { isEventEnded } from '@/lib/rules/events';
-import { KL_TZ } from '@/lib/time';
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
-
-const EVENT_TIME = { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: KL_TZ } as const;
 
 /**
  * The verified guest's room page (M2 spec §6.4): stay, live request statuses,
@@ -108,7 +105,7 @@ export default async function RoomPage({ params }: PageProps<'/room/[token]'>) {
                     {ended ? <span className="text-sm">{t('room.endedTag')}</span> : null}
                   </div>
                   <p>
-                    {format.dateTime(new Date(event.startsAt), EVENT_TIME)}
+                    {format.dateTime(new Date(event.startsAt), EVENT_TIME_FORMAT)}
                     {event.venue ? ` · ${event.venue}` : null}
                   </p>
                 </li>

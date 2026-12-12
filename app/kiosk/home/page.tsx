@@ -16,7 +16,7 @@ const TILES = [
   { key: 'services', hue: 'bg-hue-services', icon: <BellIcon />, href: '/kiosk/services' },
   { key: 'ai', hue: 'bg-hue-ai', icon: <ChatIcon /> },
   { key: 'bigBuns', hue: 'bg-hue-bigbuns', icon: <BurgerIcon /> },
-  { key: 'playground', hue: 'bg-hue-playground', icon: <PaletteIcon /> },
+  { key: 'playground', hue: 'bg-hue-playground', icon: <PaletteIcon />, href: '/kiosk/playground' },
   { key: 'discover', hue: 'bg-hue-discover', icon: <MapPinIcon /> },
   { key: 'transport', hue: 'bg-hue-transport', icon: <TaxiIcon /> },
   { key: 'room', hue: 'bg-hue-room', icon: <KeyIcon /> },

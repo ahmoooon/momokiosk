@@ -176,6 +176,33 @@
       "doneBody": "We’ll update your room page as it moves along.",
       "another": "Make another request",
       "done": "Done"
+    },
+    "playground": {
+      "title": "The Playground",
+      "intro": "What’s on at the hotel. Save a reminder and it appears on your room page.",
+      "empty": "No upcoming events right now. Check back soon.",
+      "sample": "Sample event",
+      "free": "Free",
+      "fee": "MYR {amount}",
+      "availability": {
+        "open": "Places available",
+        "limited": "Few places left",
+        "full": "Full"
+      },
+      "when": "When",
+      "where": "Where",
+      "price": "Price",
+      "requirements": "Requirements",
+      "remindMe": "Remind me",
+      "saving": "Saving…",
+      "saved": "Saved to your room page",
+      "alreadySaved": "Already on your room page",
+      "ended": "This event has ended",
+      "gone": "This event is no longer available.",
+      "backToList": "See all events",
+      "register": "Register",
+      "registerHint": "Registration is separate from your reminder. Scan to register on your phone.",
+      "verifyTitle": "Scan your booking QR to save this reminder"
     }
   },
   "errors": {
