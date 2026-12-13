@@ -11,6 +11,10 @@ export type RawPlace = {
   userRatingCount?: number;
   photos?: { name: string; authorAttributions?: { displayName?: string }[] }[];
   googleMapsUri?: string;
+  /** Requested only by mall searches (M6): the places this one sits inside. */
+  containingPlaces?: { id: string; name?: string }[];
+  /** Requested only for the mall page. */
+  websiteUri?: string;
 };
 
 export type RawStep = {

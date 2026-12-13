@@ -1,0 +1,764 @@
+{
+ "page1": [
+  {
+   "id": "e2e-mall-quill",
+   "displayName": {
+    "text": "Quill City Mall"
+   },
+   "formattedAddress": "1018, Jalan Sultan Ismail, 50250 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1615,
+    "longitude": 101.6985
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-sogo",
+   "displayName": {
+    "text": "Sogo Kuala Lumpur"
+   },
+   "formattedAddress": "190, Jalan Tuanku Abdul Rahman, 50100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1555,
+    "longitude": 101.695
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-klcc",
+   "displayName": {
+    "text": "Suria KLCC"
+   },
+   "formattedAddress": "Persiaran Petronas, 50088 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1579,
+    "longitude": 101.7123
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.6,
+   "userRatingCount": 5000
+  },
+  {
+   "id": "e2e-mall-pavilion",
+   "displayName": {
+    "text": "Pavilion Kuala Lumpur"
+   },
+   "formattedAddress": "168, Jln Bukit Bintang, 55100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1491,
+    "longitude": 101.7129
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.6,
+   "userRatingCount": 5000,
+   "photos": [
+    {
+     "name": "places/e2e-mall-pavilion/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p2",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p3",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p4",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p5",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p6",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "websiteUri": "https://www.pavilion-kl.com/"
+  },
+  {
+   "id": "e2e-mall-trx",
+   "displayName": {
+    "text": "The Exchange TRX"
+   },
+   "formattedAddress": "Persiaran TRX, 55188 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1424,
+    "longitude": 101.7168
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": false,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.5,
+   "userRatingCount": 5000
+  },
+  {
+   "id": "e2e-mall-06",
+   "displayName": {
+    "text": "E2E Mall 06"
+   },
+   "formattedAddress": "Jalan E2E 6, Kuala Lumpur",
+   "location": {
+    "latitude": 3.11166,
+    "longitude": 101.66946
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-07",
+   "displayName": {
+    "text": "E2E Mall 07"
+   },
+   "formattedAddress": "Jalan E2E 7, Kuala Lumpur",
+   "location": {
+    "latitude": 3.09956,
+    "longitude": 101.70848
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-08",
+   "displayName": {
+    "text": "E2E Mall 08"
+   },
+   "formattedAddress": "Jalan E2E 8, Kuala Lumpur",
+   "location": {
+    "latitude": 3.11754,
+    "longitude": 101.74965
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-09",
+   "displayName": {
+    "text": "E2E Mall 09"
+   },
+   "formattedAddress": "Jalan E2E 9, Kuala Lumpur",
+   "location": {
+    "latitude": 3.16171,
+    "longitude": 101.7709
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-10",
+   "displayName": {
+    "text": "E2E Mall 10"
+   },
+   "formattedAddress": "Jalan E2E 10, Kuala Lumpur",
+   "location": {
+    "latitude": 3.21303,
+    "longitude": 101.75723
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-11",
+   "displayName": {
+    "text": "E2E Mall 11"
+   },
+   "formattedAddress": "Jalan E2E 11, Kuala Lumpur",
+   "location": {
+    "latitude": 3.24545,
+    "longitude": 101.7101
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-12",
+   "displayName": {
+    "text": "E2E Mall 12"
+   },
+   "formattedAddress": "Jalan E2E 12, Kuala Lumpur",
+   "location": {
+    "latitude": 3.23909,
+    "longitude": 101.64914
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-13",
+   "displayName": {
+    "text": "E2E Mall 13"
+   },
+   "formattedAddress": "Jalan E2E 13, Kuala Lumpur",
+   "location": {
+    "latitude": 3.19174,
+    "longitude": 101.60404
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-14",
+   "displayName": {
+    "text": "E2E Mall 14"
+   },
+   "formattedAddress": "Jalan E2E 14, Kuala Lumpur",
+   "location": {
+    "latitude": 3.12235,
+    "longitude": 101.60015
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-15",
+   "displayName": {
+    "text": "E2E Mall 15"
+   },
+   "formattedAddress": "Jalan E2E 15, Kuala Lumpur",
+   "location": {
+    "latitude": 3.0637,
+    "longitude": 101.64461
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-16",
+   "displayName": {
+    "text": "E2E Mall 16"
+   },
+   "formattedAddress": "Jalan E2E 16, Kuala Lumpur",
+   "location": {
+    "latitude": 3.04688,
+    "longitude": 101.72046
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-17",
+   "displayName": {
+    "text": "E2E Mall 17"
+   },
+   "formattedAddress": "Jalan E2E 17, Kuala Lumpur",
+   "location": {
+    "latitude": 3.08505,
+    "longitude": 101.79281
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-18",
+   "displayName": {
+    "text": "E2E Mall 18"
+   },
+   "formattedAddress": "Jalan E2E 18, Kuala Lumpur",
+   "location": {
+    "latitude": 3.16477,
+    "longitude": 101.82484
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-19",
+   "displayName": {
+    "text": "E2E Mall 19"
+   },
+   "formattedAddress": "Jalan E2E 19, Kuala Lumpur",
+   "location": {
+    "latitude": 3.25019,
+    "longitude": 101.79644
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-far",
+   "displayName": {
+    "text": "E2E Far Mall"
+   },
+   "formattedAddress": "Far away, Selangor",
+   "location": {
+    "latitude": 3.3854,
+    "longitude": 101.6969
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  }
+ ],
+ "page2": [
+  {
+   "id": "e2e-mall-pavilion",
+   "displayName": {
+    "text": "Pavilion Kuala Lumpur"
+   },
+   "formattedAddress": "168, Jln Bukit Bintang, 55100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1491,
+    "longitude": 101.7129
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.6,
+   "userRatingCount": 5000,
+   "photos": [
+    {
+     "name": "places/e2e-mall-pavilion/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p2",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p3",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p4",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p5",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    },
+    {
+     "name": "places/e2e-mall-pavilion/photos/p6",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "websiteUri": "https://www.pavilion-kl.com/"
+  },
+  {
+   "id": "e2e-mall-21",
+   "displayName": {
+    "text": "E2E Mall 21"
+   },
+   "formattedAddress": "Jalan E2E 21, Kuala Lumpur",
+   "location": {
+    "latitude": 3.05,
+    "longitude": 101.65
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-22",
+   "displayName": {
+    "text": "E2E Mall 22"
+   },
+   "formattedAddress": "Jalan E2E 22, Kuala Lumpur",
+   "location": {
+    "latitude": 3.27,
+    "longitude": 101.75
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  },
+  {
+   "id": "e2e-mall-23",
+   "displayName": {
+    "text": "E2E Mall 23"
+   },
+   "formattedAddress": "Jalan E2E 23, Kuala Lumpur",
+   "location": {
+    "latitude": 3.1,
+    "longitude": 101.6
+   },
+   "primaryType": "shopping_mall",
+   "primaryTypeDisplayName": {
+    "text": "Shopping mall"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   }
+  }
+ ]
+}

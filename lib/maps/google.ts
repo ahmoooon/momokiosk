@@ -1,5 +1,5 @@
 import { MapsUnavailable, type RawPlace, type RawRoute } from './types.ts';
-import { fakeComputeRoute, fakePlaceDetails, fakeSearchNearby, fakeSearchText } from './fake.ts';
+import { fakeComputeRoute, fakePlaceBasics, fakePlaceDetails, fakeSearchNearby, fakeSearchText } from './fake.ts';
 
 /**
  * The only module that calls Google (Places API (New), Routes API). Uses the
@@ -82,15 +82,33 @@ export async function searchNearby(body: object): Promise<{ places?: RawPlace[] 
   return call('https://places.googleapis.com/v1/places:searchNearby', { method: 'POST', fieldMask: placesMask('places.'), body });
 }
 
-export async function searchText(body: object): Promise<{ places?: RawPlace[] }> {
-  if (isMapsFake()) return fakeSearchText(body);
-  return call('https://places.googleapis.com/v1/places:searchText', { method: 'POST', fieldMask: placesMask('places.'), body });
+/** Fields some searches add to the usual mask (M6): `containingPlaces`, `websiteUri`. */
+export type ExtraField = 'containingPlaces' | 'websiteUri';
+const withExtra = (mask: string, prefix: string, extra?: ExtraField[]) => [mask, ...(extra ?? []).map((f) => prefix + f)].join(',');
+
+/** Text Search (New); `nextPageToken` comes back when Google has another page. */
+export async function searchText(body: object, opts?: { extra?: ExtraField[] }): Promise<{ places?: RawPlace[]; nextPageToken?: string }> {
+  if (isMapsFake()) return fakeSearchText(body, opts?.extra);
+  const fieldMask = `${withExtra(placesMask('places.'), 'places.', opts?.extra)},nextPageToken`;
+  return call('https://places.googleapis.com/v1/places:searchText', { method: 'POST', fieldMask, body });
 }
 
-export async function placeDetails(id: string, lang: string): Promise<RawPlace> {
+export async function placeDetails(id: string, lang: string, opts?: { extra?: ExtraField[] }): Promise<RawPlace> {
   if (isMapsFake()) return fakePlaceDetails(id);
   const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?languageCode=${encodeURIComponent(lang)}&regionCode=MY`;
-  return call(url, { method: 'GET', fieldMask: placesMask('') });
+  return call(url, { method: 'GET', fieldMask: withExtra(placesMask(''), '', opts?.extra) });
+}
+
+/** Just a place's name and position (a small mask): names the malls `containingPlaces` points at. */
+export async function placeBasics(id: string, lang: string): Promise<{ id: string; name: string; location: { lat: number; lng: number } | null }> {
+  const raw: RawPlace = isMapsFake()
+    ? await fakePlaceBasics(id)
+    : await call(
+        `https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?languageCode=${encodeURIComponent(lang)}&regionCode=MY`,
+        { method: 'GET', fieldMask: 'id,displayName,location' },
+      );
+  const loc = raw.location;
+  return { id: raw.id, name: raw.displayName?.text ?? '', location: loc ? { lat: loc.latitude, lng: loc.longitude } : null };
 }
 
 export async function computeRoute(body: { destination: { placeId: string } } & Record<string, unknown>): Promise<{ routes?: RawRoute[] }> {

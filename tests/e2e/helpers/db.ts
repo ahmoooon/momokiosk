@@ -196,3 +196,24 @@ export async function restoreMenuItem(s: MenuItemSnapshot): Promise<void> {
   const { error } = await getServiceClient().from('menu_items').update(row).eq('code', code);
   if (error) throw new Error(`menu item ${code} restore failed: ${error.code}`);
 }
+
+/**
+ * Test mall directory (M6): the fixture Pavilion (`e2e-mall-pavilion` in
+ * tests/fixtures/maps) with four listed stores. Teardown removes every
+ * `e2e-` directory; the real Pavilion and TRX snapshots are never touched.
+ */
+export const TEST_MALL_ID = 'e2e-mall-pavilion';
+export async function seedTestMallDirectory(): Promise<void> {
+  const { saveDirectory } = await import('../../../lib/db/malls.ts');
+  await saveDirectory({ placeId: TEST_MALL_ID, name: 'Pavilion Kuala Lumpur', url: 'https://www.pavilion-kl.com/shop/', parser: 'pavilion', minStores: 1 }, [
+    { name: 'Prada', lot: 'Lot 2.22.00 & 3.24.00, Level 2 & 3, Couture Pavilion', category: null, detailUrl: null },
+    { name: 'Prada Beauty', lot: 'Lot 3.01.01, Level 3, Fashion Avenue', category: null, detailUrl: null },
+    { name: 'Miu Miu', lot: 'Lot 2.10.00, Level 2, Couture Pavilion', category: null, detailUrl: null },
+    { name: 'E2E Quota Boutique', lot: 'Lot 1.01.00', category: null, detailUrl: null },
+  ]);
+}
+
+export async function removeTestMallDirectories(): Promise<void> {
+  const { error } = await getServiceClient().from('mall_directories').delete().like('place_id', 'e2e-%');
+  if (error) throw new Error(`test mall directory cleanup failed: ${error.code}`);
+}

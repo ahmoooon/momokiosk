@@ -1,0 +1,252 @@
+{
+ "prada": [
+  {
+   "id": "e2e-store-prada-pav",
+   "displayName": {
+    "text": "Prada Malaysia Kuala Lumpur Pavilion"
+   },
+   "formattedAddress": "168, Jln Bukit Bintang, 55100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.14905,
+    "longitude": 101.71285
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210,
+   "photos": [
+    {
+     "name": "places/e2e-store-prada-pav/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "containingPlaces": [
+    {
+     "name": "places/e2e-mall-pavilion",
+     "id": "e2e-mall-pavilion"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-pradabeauty-pav",
+   "displayName": {
+    "text": "Prada Beauty Pavilion Kuala Lumpur"
+   },
+   "formattedAddress": "168, Jln Bukit Bintang, 55100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.14915,
+    "longitude": 101.71295
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210,
+   "photos": [
+    {
+     "name": "places/e2e-store-pradabeauty-pav/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "containingPlaces": [
+    {
+     "name": "places/e2e-mall-pavilion",
+     "id": "e2e-mall-pavilion"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-prada-trx",
+   "displayName": {
+    "text": "PRADA Malaysia Kuala Lumpur The Exchange TRX"
+   },
+   "formattedAddress": "Lot G.55, Ground Floor, The Exchange TRX, 55188 Kuala Lumpur",
+   "location": {
+    "latitude": 3.14245,
+    "longitude": 101.71685
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210,
+   "photos": [
+    {
+     "name": "places/e2e-store-prada-trx/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "containingPlaces": [
+    {
+     "name": "places/e2e-mall-trx",
+     "id": "e2e-mall-trx"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-prada-klcc",
+   "displayName": {
+    "text": "Prada Malaysia Kuala Lumpur Petronas Tower"
+   },
+   "formattedAddress": "Suria KLCC, Persiaran Petronas, 50088 Kuala Lumpur",
+   "location": {
+    "latitude": 3.15795,
+    "longitude": 101.71235
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210,
+   "photos": [
+    {
+     "name": "places/e2e-store-prada-klcc/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ],
+   "containingPlaces": [
+    {
+     "name": "places/e2e-mall-klcc",
+     "id": "e2e-mall-klcc"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-prada-street",
+   "displayName": {
+    "text": "Prada Outlet Street"
+   },
+   "formattedAddress": "Jalan Bukit Bintang, 55100 Kuala Lumpur",
+   "location": {
+    "latitude": 3.1505,
+    "longitude": 101.714
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210
+  },
+  {
+   "id": "e2e-store-pradaxx",
+   "displayName": {
+    "text": "Pradaxx Cafe"
+   },
+   "formattedAddress": "Jalan Pradaxx, Kuala Lumpur",
+   "location": {
+    "latitude": 3.15,
+    "longitude": 101.71
+   },
+   "primaryType": "clothing_store",
+   "primaryTypeDisplayName": {
+    "text": "Clothing store"
+   },
+   "currentOpeningHours": {
+    "openNow": true,
+    "weekdayDescriptions": [
+     "Monday: 10:00 AM – 10:00 PM",
+     "Tuesday: 10:00 AM – 10:00 PM",
+     "Wednesday: 10:00 AM – 10:00 PM",
+     "Thursday: 10:00 AM – 10:00 PM",
+     "Friday: 10:00 AM – 10:00 PM",
+     "Saturday: 10:00 AM – 10:00 PM",
+     "Sunday: 10:00 AM – 10:00 PM"
+    ]
+   },
+   "rating": 4.4,
+   "userRatingCount": 210,
+   "photos": [
+    {
+     "name": "places/e2e-store-pradaxx/photos/p1",
+     "authorAttributions": [
+      {
+       "displayName": "A Google user"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
