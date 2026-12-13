@@ -77,12 +77,14 @@ test('alcohol is listed but can’t be added', async ({ page }) => {
   await expect(tiger.getByRole('button')).toHaveCount(0);
 });
 
-test('adding confirms on the button and the basket pill counts', async ({ page }) => {
+test('Add turns straight into the quantity stepper and the basket pill counts', async ({ page }) => {
   await openMenu(page);
   const beef = card(page, 'Classic Beef');
   await expect(page.getByTestId('basket-pill')).toBeHidden();
   await beef.getByRole('button', { name: fill(b.addAria, { name: 'Classic Beef' }) }).click();
-  await expect(beef.getByRole('button', { name: fill(b.addAria, { name: 'Classic Beef' }) })).toHaveText(b.added);
+  // No in-between "Added" state: the stepper shows 1 at once, while the dot is still flying.
+  await expect(beef.getByTestId('quantity')).toHaveText('1', { timeout: 300 });
+  await expect(beef.getByRole('button', { name: fill(b.addAria, { name: 'Classic Beef' }) })).toHaveCount(0);
   await expect(page.locator('[data-fly]')).toHaveCount(1);
   await expect(page.locator('[data-fly]')).toHaveCount(0);
   await expect(page.getByTestId('basket-pill')).toBeVisible();
@@ -98,6 +100,17 @@ test('adding confirms on the button and the basket pill counts', async ({ page }
   await beef.getByRole('button', { name: fill(b.decrease, { name: 'Classic Beef' }) }).click();
   await expect(beef.getByRole('button', { name: fill(b.addAria, { name: 'Classic Beef' }) })).toHaveText(b.add);
   await expect(page.getByTestId('basket-pill')).toBeHidden();
+});
+
+test('adding from the keyboard moves focus to the new + button', async ({ page }) => {
+  await openMenu(page);
+  const kimchi = card(page, 'Kimchi');
+  await kimchi.getByRole('button', { name: fill(b.addAria, { name: 'Kimchi' }) }).focus();
+  await page.keyboard.press('Enter');
+  const plus = kimchi.getByRole('button', { name: fill(b.increase, { name: 'Kimchi' }) });
+  await expect(plus).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(kimchi.getByTestId('quantity')).toHaveText('2');
 });
 
 test('with reduced motion the count updates with no flying dot', async ({ page }) => {

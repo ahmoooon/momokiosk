@@ -93,10 +93,12 @@ export function BigBunsScreen({ menu, settings, openAtRender }: { menu: MenuItem
       const count = basket.count + 1;
       setLive(t('basketLive', { name: item.name, count }));
       flying.current += 1;
+      // Measure now: the Add button is replaced by the stepper on this render.
+      const start = button.getBoundingClientRect();
       // Next frame: the pill has appeared, so the dot flies to where it really is.
       requestAnimationFrame(() => {
         const target = pill.current;
-        void (target ? flyToBasket(button, target) : Promise.resolve()).then(() => {
+        void (target ? flyToBasket(start, target) : Promise.resolve()).then(() => {
           flying.current -= 1;
           setShown((n) => Math.max(n, count));
           if (pill.current) popBasket(pill.current);

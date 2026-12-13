@@ -14,12 +14,13 @@ export function prefersReducedMotion(): boolean {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-const centre = (el: Element) => {
-  const r = el.getBoundingClientRect();
+const centre = (at: Element | DOMRect) => {
+  const r = at instanceof Element ? at.getBoundingClientRect() : at;
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
 };
 
-export function flyToBasket(from: Element, to: Element): Promise<void> {
+/** `from` may be a rect measured earlier, for a button that has since been replaced. */
+export function flyToBasket(from: Element | DOMRect, to: Element): Promise<void> {
   if (prefersReducedMotion() || typeof document.body.animate !== 'function') return Promise.resolve();
   const a = centre(from);
   const b = centre(to);

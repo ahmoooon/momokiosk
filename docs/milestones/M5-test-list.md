@@ -13,7 +13,7 @@ Big Buns uses no Google or Gemini calls. Payments are a demo: no card is ever as
 3. Scroll to **Bottled beer**, **Cocktails**, **Wine** or **Liquor**: each item says "Order at the Big Buns counter (ID may be required)" and has no Add button.
 
 ## The add-to-basket animation
-4. Tap **Add** on Classic Beef. The button says it was added, a dot flies in an arc to the basket pill beside the language pill, the pill appears and pops, and the count goes to 1.
+4. Tap **Add** on Classic Beef. The button turns straight into **− 1 +** (no in-between "Added" label), a dot flies in an arc to the basket pill beside the language pill, the pill appears and pops, and the count goes to 1.
 5. Add two more items quickly. Each lands and the count catches up (3). The + and − on an added item change its quantity.
 6. (Optional) With **Reduce Motion** on in iPad Settings → Accessibility → Motion, adding updates the count with no flying dot.
 

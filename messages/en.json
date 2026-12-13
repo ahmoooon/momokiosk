@@ -393,7 +393,6 @@
       "soldOut": "Sold out",
       "counterOnly": "Order at the Big Buns counter (ID may be required)",
       "add": "Add",
-      "added": "Added ✓",
       "addAria": "Add {name}",
       "increase": "One more {name}",
       "decrease": "One less {name}",

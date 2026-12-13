@@ -41,7 +41,7 @@
   flex: none;
 }
 
-/* Add confirms in place: sage and "Added ✓", then the stepper. */
+/* Add becomes the stepper in place; the stepper's count is the confirmation. */
 .add {
   min-height: 56px;
   min-width: 7.5rem;
@@ -51,16 +51,7 @@
   font-weight: 800;
   font-size: 1.125rem;
 }
-.add[data-state='added'] {
-  background: var(--color-sage);
-}
-@media (hover: hover) and (pointer: fine) {
-  .add[data-state='added']:hover {
-    background: var(--color-sage);
-  }
-}
-
-/* A label swapping in place: the new text rises in over 150 ms. */
+/* A label or count swapping in place: the new text rises in over 150 ms. */
 .swap {
   display: inline-block;
   animation: swap-in 150ms var(--ease-enter) both;
@@ -103,6 +94,24 @@
   font-size: 1.375rem;
   font-variant-numeric: tabular-nums;
 }
+/* Just tapped Add: the stepper grows out of where the button was, on sage for a beat. */
+.stepper[data-entering] {
+  transform-origin: right center;
+  animation:
+    stepper-in 200ms var(--ease-enter) both,
+    stepper-flash 700ms ease-out both;
+}
+@keyframes stepper-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes stepper-flash {
+  from {
+    background: var(--color-sage);
+  }
+}
 
 /* Bottom bar: rises in when the basket has something in it. */
 .bar {
@@ -140,7 +149,8 @@
   .bar[data-on='true'] {
     transition: none;
   }
-  .swap {
+  .swap,
+  .stepper[data-entering] {
     animation: none;
   }
 }

@@ -9,9 +9,6 @@ import type { MenuCategory } from '@/lib/db/menu-seed';
 import { MONEY_FORMAT } from '@/lib/i18n/format';
 import styles from './big-buns.module.css';
 
-/** How long the Add button says "Added ✓" before it becomes the stepper (v4: about a second). */
-export const ADDED_MS = 900;
-
 const line = { fill: 'none', stroke: '#26302a', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const CUP = (
   <svg viewBox="0 0 48 48" aria-hidden="true" {...line}>
@@ -70,9 +67,9 @@ function Picture({ item }: { item: MenuItem }) {
 }
 
 /**
- * One dish or drink. Add confirms on the button itself ("Added ✓" on sage),
- * then the button becomes a − n + stepper. Sold-out items and counter-only
- * drinks have no button.
+ * One dish or drink. Add turns straight into a − 1 + stepper (the count pops
+ * in and the dot flies to the basket), so the tap's result is the control the
+ * guest uses next. Sold-out items and counter-only drinks have no button.
  */
 export function MenuItemCard({
   item,
@@ -89,46 +86,57 @@ export function MenuItemCard({
 }) {
   const t = useTranslations('kiosk.bigBuns');
   const format = useFormatter();
-  const [added, setAdded] = useState(false);
-  const timer = useRef<number | null>(null);
-  useEffect(() => () => void (timer.current && window.clearTimeout(timer.current)), []);
+  // Set by an Add tap, so only that stepper animates in (not ones already shown on load).
+  const [justAdded, setJustAdded] = useState(false);
+  const refocus = useRef(false);
+  const increase = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    // Keyboard users keep their place: focus moves from Add to the new + button.
+    if (quantity > 0 && refocus.current) {
+      refocus.current = false;
+      increase.current?.focus();
+    }
+  }, [quantity]);
 
-  const showAdd = quantity === 0 || added;
   let action: React.ReactNode;
   if (item.counterOnly) {
     action = null; // the note sits under the name, where it has room
   } else if (!item.available) {
     action = <span className="rounded-full border-2 border-ink bg-white px-4 py-2 text-kiosk-small font-bold">{t('soldOut')}</span>;
-  } else if (showAdd) {
+  } else if (quantity === 0) {
     action = (
       <button
         type="button"
         aria-label={t('addAria', { name: item.name })}
-        data-state={added ? 'added' : 'idle'}
-        disabled={!added && !canAdd}
+        disabled={!canAdd}
         onClick={(e) => {
-          if (added) return;
-          setAdded(true);
+          refocus.current = document.activeElement === e.currentTarget;
+          setJustAdded(true);
           onAdd(e.currentTarget);
-          timer.current = window.setTimeout(() => setAdded(false), ADDED_MS);
         }}
         className={buttonClass('butter', 'default', styles.add)}
       >
-        <span key={added ? 'added' : 'add'} className={styles.swap}>
-          {added ? t('added') : t('add')}
-        </span>
+        {t('add')}
       </button>
     );
   } else {
     action = (
-      <div className={styles.stepper}>
+      <div className={styles.stepper} data-entering={justAdded || undefined}>
         <button type="button" aria-label={t('decrease', { name: item.name })} onClick={() => onSet(quantity - 1)}>
           −
         </button>
         <output data-testid="quantity" aria-live="polite">
-          {quantity}
+          <span key={quantity} className={styles.swap}>
+            {quantity}
+          </span>
         </output>
-        <button type="button" aria-label={t('increase', { name: item.name })} disabled={!canAdd} onClick={() => onSet(quantity + 1)}>
+        <button
+          ref={increase}
+          type="button"
+          aria-label={t('increase', { name: item.name })}
+          disabled={!canAdd}
+          onClick={() => onSet(quantity + 1)}
+        >
           +
         </button>
       </div>
