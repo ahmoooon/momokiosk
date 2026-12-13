@@ -14,6 +14,7 @@ export function StaffTabs({ openRequests, openOrders }: { openRequests: number; 
     { href: '/staff/orders', label: t('orders', { count: openOrders }), active: pathname.startsWith('/staff/orders') },
     { href: '/staff/events', label: t('events'), active: pathname.startsWith('/staff/events') },
     { href: '/staff/menu', label: t('menu'), active: pathname.startsWith('/staff/menu') },
+    { href: '/staff/malls', label: t('malls'), active: pathname.startsWith('/staff/malls') },
   ] as const;
 
   return (

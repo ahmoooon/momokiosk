@@ -512,7 +512,8 @@
     "ai_busy": "MoMo AI is busy, please try again in a minute. You can still search the map.",
     "closed": "Big Buns is closed. Ordering opens at {time}.",
     "unavailable": "Some items have just sold out. Please check your order.",
-    "counter_only": "Drinks with alcohol can only be ordered at the Big Buns counter (ID may be required)."
+    "counter_only": "Drinks with alcohol can only be ordered at the Big Buns counter (ID may be required).",
+    "import_failed": "The mall's website could not be imported."
   },
   "staff": {
     "title": "Reservations",
@@ -556,7 +557,8 @@
       "requests": "Requests ({count})",
       "orders": "Orders ({count})",
       "events": "Events",
-      "menu": "Menu"
+      "menu": "Menu",
+      "malls": "Malls"
     },
     "requests": {
       "title": "Requests",
@@ -725,6 +727,29 @@
           "promo": "Keep the promotion to 200 characters."
         }
       }
+    },
+    "malls": {
+      "title": "Mall directories",
+      "intro": "Store lists saved from each mall's own website. The kiosk shows a store as \"Listed in mall directory\" only from these lists.",
+      "listLabel": "Mall directories",
+      "asOf": "As of {date} · {count} stores",
+      "never": "Not imported yet",
+      "lastError": "Last import failed {date}: {reason}",
+      "reasons": {
+        "fetch_failed": "the website could not be reached",
+        "too_few": "the page has changed (too few stores found)"
+      },
+      "reimport": "Re-import",
+      "importing": "Importing…",
+      "confirmTitle": "Re-import {mall}?",
+      "confirmBody": "This replaces the saved list with the mall's current website.",
+      "confirm": "Re-import",
+      "cancel": "Cancel",
+      "imported": "Imported {count} stores",
+      "failed": "Import failed: {reason}. The list from {date} is kept.",
+      "failedNoList": "Import failed: {reason}. There is no saved list yet.",
+      "rateLimited": "This mall was imported a moment ago. Please try again in {seconds} seconds.",
+      "error": "The import could not be started. Please try again."
     }
   },
   "book": {

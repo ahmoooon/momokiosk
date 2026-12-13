@@ -31,6 +31,7 @@ export const API_ERROR_CODES = [
   'closed',
   'unavailable',
   'counter_only',
+  'import_failed',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];
