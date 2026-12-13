@@ -5,7 +5,7 @@
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
 | M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
-| M4 Ask MoMo AI | not started |
+| M4 Ask MoMo AI | started 2026-12-13: model IDs confirmed; design in progress |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
 | M7 Languages | not started |
@@ -121,3 +121,10 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Maps API calls are capped at 60 per kiosk device per minute (`register_rate_hit`, migration 0007, applied to Supabase 2026-12-13). The first version reused the lookup lockout, which never resets by time, and blocked a kiosk after 60 calls in total; fixed the same day.
 - The kiosk keeps maps answers (search results, places, routes) in memory for 10 minutes, so switching chips, modes and airports back and forth asks once. The map and Google's script load only on map screens. Routes use Google's basic (non-traffic-aware) routing to stay on the larger free tier.
 - Verification: lint, typecheck, vitest 139/139, Playwright 130/130, production build, bundle check clean.
+
+## M4 research: Gemini model IDs (2026-12-13)
+
+- Source: official Gemini models page (https://ai.google.dev/gemini-api/docs/models, now redirecting to https://aistudio.google.com/docs/models).
+- Primary, Gemini 3.8 Flash: `gemini-3.8-flash` (stable). Fallback, Gemini 3.1 Flash-Lite: `gemini-3.1-flash-lite` (stable). Not to be confused with `gemini-3.1-flash-lite-preview`, which is shut down.
+- Checked with our key (model metadata only, no generation): both return 200, support `generateContent`, 1,048,576 input / 65,536 output tokens.
+- Free-tier rate limits for these two models are not on the public rate-limits page; they are shown per project in AI Studio.
