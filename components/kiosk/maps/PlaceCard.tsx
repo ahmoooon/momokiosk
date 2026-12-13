@@ -22,7 +22,7 @@ export function NoPhoto({ className = '' }: { className?: string }) {
 }
 
 /** One numbered result (spec §5.2). Tapping opens Take Me There. */
-export function PlaceCardItem({ n, place, active }: { n: number; place: PlaceCard; active: boolean }) {
+export function PlaceCardItem({ n, place, active, source }: { n: number; place: PlaceCard; active: boolean; source?: string }) {
   const t = useTranslations('kiosk.discover');
   const distance = useDistance();
   return (
@@ -66,6 +66,12 @@ export function PlaceCardItem({ n, place, active }: { n: number; place: PlaceCar
               </span>
             ) : null}
           </span>
+          {source ? (
+            <span data-testid="place-source" className="text-[13px] text-ink-muted">
+              {source}
+              {place.mapsUrl ? <span className="block break-all">{place.mapsUrl.replace(/^https:\/\//, '')}</span> : null}
+            </span>
+          ) : null}
           {place.photo?.attribution ? (
             <span className="text-[13px] text-ink-muted">{t('photoBy', { author: place.photo.attribution })}</span>
           ) : null}

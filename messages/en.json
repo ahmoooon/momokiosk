@@ -233,10 +233,6 @@
         "bigBuns": {
           "title": "Big Buns",
           "body": "Order burgers and Malaysian plates from our kitchen, brought up to your room."
-        },
-        "ai": {
-          "title": "Ask MoMo",
-          "body": "Ask about the hotel and the city in your own language, any time of day."
         }
       },
       "askSamples": [
@@ -347,6 +343,31 @@
         "googlePlay": "Google Play",
         "getApp": "Get the Grab app"
       }
+    },
+    "ask": {
+      "title": "Ask MoMo",
+      "label": "Your question",
+      "placeholder": "Ask about food, places, getting around or the hotel…",
+      "ask": "Ask",
+      "notice": "Questions are processed by Google Gemini. Don't enter personal information.",
+      "samplesLabel": "Try asking",
+      "samples": [
+        "Where is the nearest mamak open now?",
+        "How do I get to KLIA at 5 am?",
+        "Can I get two towels?",
+        "What time is breakfast?"
+      ],
+      "thinking": "MoMo is thinking…",
+      "youAsked": "You asked",
+      "newQuestion": "New question",
+      "searchMap": "Search the map instead",
+      "source": "Google Maps · checked {time}",
+      "requestTitle": "Ready to send to reception",
+      "review": "Review and send",
+      "requestHint": "Nothing is sent until you confirm on the next screen.",
+      "showRoute": "Show route",
+      "askReception": "Or ask reception: they're happy to help.",
+      "followUp": "Ask a follow-up, e.g. \"only the ones open after 10 pm\""
     }
   },
   "errors": {

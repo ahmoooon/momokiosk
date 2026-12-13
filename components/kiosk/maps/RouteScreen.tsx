@@ -20,7 +20,7 @@ import { useRoute } from './useRoute';
 
 type PlaceState = { status: 'loading' } | { status: 'ok'; place: PlaceCard } | { status: 'error'; error: ApiErrorCode };
 
-function Summary({ route }: { route: RouteView }) {
+export function RouteSummary({ route }: { route: RouteView }) {
   const t = useTranslations('kiosk.route');
   const distance = useDistance();
   const duration = useDuration();
@@ -143,7 +143,7 @@ export function RouteScreen({ placeId, initialMode, fake, hotel }: { placeId: st
           ) : null}
           {r ? (
             <>
-              <Summary route={r} />
+              <RouteSummary route={r} />
               <h2 className="text-kiosk-body font-bold">{t('steps')}</h2>
               <RouteSteps steps={r.steps} />
             </>

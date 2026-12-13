@@ -73,7 +73,8 @@ test('built services are links; unbuilt ones open a Coming soon sheet', async ({
   }
   await expect(page.getByRole('link', { name: new RegExp(tiles.discover) })).toHaveAttribute('href', '/kiosk/discover');
   await expect(page.getByRole('link', { name: new RegExp(tiles.transport) })).toHaveAttribute('href', '/kiosk/rides');
-  for (const key of ['bigBuns', 'ai'] as const) {
+  await expect(page.getByRole('link', { name: new RegExp(tiles.ai) })).toHaveAttribute('href', '/kiosk/discover?mode=ask');
+  for (const key of ['bigBuns'] as const) {
     await page.getByRole('button', { name: new RegExp(s.sheets[key].title) }).click();
     const sheet = page.getByRole('dialog', { name: s.sheets[key].title });
     await expect(sheet).toContainText(s.comingSoon);

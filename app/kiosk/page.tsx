@@ -82,12 +82,6 @@ const KEY = (
     <path d="M23 24h18M35 24v6M40 24v4" />
   </svg>
 );
-const CHAT = (
-  <svg viewBox="0 0 48 48" aria-hidden="true" className="absolute inset-0 m-auto size-40" {...line}>
-    <path d="M8 12h32v20H20l-8 7v-7H8z" />
-  </svg>
-);
-
 /** One cell of the service grid: the hover wrapper, the entrance delay and the column span. */
 function Cell({ span, d, children }: { span: 'span6' | 'span3' | 'span2'; d: number; children: ReactNode }) {
   return (
@@ -119,7 +113,7 @@ export default async function StartScreen() {
     : null;
   const ticker = events.slice(0, 6).map((e) => s('ticker', { title: e.title, when: when(e.startsAt) }));
   const tile = `${styles.tile} press press-tile`;
-  const soon = (key: 'bigBuns' | 'ai') => (
+  const soon = (key: 'bigBuns') => (
     <>
       <p className={styles.sub}>{s(`sheets.${key}.body`)}</p>
       <span className={styles.soon}>{s('comingSoon')}</span>
@@ -239,26 +233,12 @@ export default async function StartScreen() {
               </NavLink>
             </Cell>
             <Cell span="span3" d={510}>
-              <SheetButton
-                className={`${tile} ${styles.ai}`}
-                title={s('sheets.ai.title')}
-                header={
-                  <>
-                    <SheetHeader fill="bg-butter" />
-                    {CHAT}
-                  </>
-                }
-                content={
-                  <>
-                    <span className={styles.tileTitle} data-fit="ask">
-                      {t('home.tiles.ai')}
-                    </span>
-                    <AskBubble samples={s.raw('askSamples') as string[]} />
-                  </>
-                }
-              >
-                {soon('ai')}
-              </SheetButton>
+              <NavLink dir="forward" href="/kiosk/discover?mode=ask" className={`${tile} ${styles.ai}`}>
+                <span className={styles.tileTitle} data-fit="ask">
+                  {t('home.tiles.ai')}
+                </span>
+                <AskBubble samples={s.raw('askSamples') as string[]} />
+              </NavLink>
             </Cell>
             <Cell span="span3" d={550}>
               <NavLink dir="forward" href="/kiosk/discover" className={tile}>
