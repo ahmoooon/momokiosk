@@ -7,7 +7,7 @@
 | M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
 | M4 Ask MoMo AI | deployed 2026-12-13 (d6f7299); test list `docs/milestones/M4-test-list.md`; hotel facts to fill in |
 | M5 Big Buns | deployed 2026-12-14 (6ae31c0, Add-to-basket fix); test list `docs/milestones/M5-test-list.md` |
-| M6 Malls | built 2026-12-14 on branch `m6-malls`; test list `docs/milestones/M6-test-list.md` |
+| M6 Malls | deployed 2026-12-14 (694ee5a); test list `docs/milestones/M6-test-list.md` |
 | M7 Languages | not started |
 | M8 Hardening | not started |
 | M9 Notifications | not started |
@@ -173,3 +173,14 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Tests touch the shared database safely: test kiosks use the device range `00000000-0000-4000-8e2e-…` and teardown removes their orders; specs save the live Big Buns settings and the edited menu item and put them back exactly. After the full run: 70 items, none sold out, Classic Beef RM 25, hours 12:00–22:30, no test orders.
 - Verification: lint clean, typecheck clean, vitest 232/232, production build, bundle check clean, Playwright 191/191 (desktop, iPad, kiosk-1080 and reset projects).
 - Note: during planning `npx tsx` once downloaded `tsx` into the npm cache (outside the project). Scripts now run `.ts` with plain `node` instead.
+
+## M6 build (2026-12-14)
+
+- Facts checked (one call each): Pavilion Kuala Lumpur `ChIJm1A1iSw2zDERtJ-nsFBslu0`, The Exchange TRX `ChIJP3e35y82zDERtMlTjdDsXTg`, Suria KLCC `ChIJH5xmLdE3zDERKa4a_IywVck`. Text Search "Prada" returns `containingPlaces` (IDs only) for stores inside Pavilion, TRX and Suria KLCC.
+- Migration `20261214000009_m6_malls` (applied to Supabase as `m6_malls`): `mall_directories`, `mall_directory_stores`, `replace_mall_directory`, `record_mall_import_error`. Server-only, RLS on.
+- First directory import (`npm run import-malls`, 14 Dec 2026 KL time): **Pavilion 402 stores**, **The Exchange TRX 346 stores**.
+- Kiosk: Malls chip → malls mode in Discover KL (20 km, Show more up to 60, open now, brand search), mall page (photos, week hours, straight-line and road distance, directory with QR, store search), store page. Staff: **Malls** tab with Re-import (asks first; one per mall per 2 minutes).
+- Tests never call Google or the mall websites: fake Google fixtures plus two test-only directory sources reading fixture HTML (`MAPS_FAKE=1`).
+- Verification: lint clean, typecheck clean, vitest 255/255, production build, bundle check clean (68 files). Playwright full run on the merged tree: 227/229, the 2 failures in untouched M5/playground specs under load (staff-orders live update 5 s timeout; playground "Full" matched a parallel test's event), both 12/12 when re-run; an earlier full run was 226/227 with a different load-timing failure (design-system settle time). Every M6 test passed in both runs. After the runs: no `e2e-` directories left, Pavilion 402 / TRX 346 intact.
+- Deployed 2026-12-14: production `dpl_EYK6XYhwiVrwGwgm2t3r31USpEfE` (694ee5a) READY. `/kiosk/discover?mode=malls` and the Pavilion mall page answer 200; `/staff/malls` redirects to the staff login.
+- Live smoke (one Text Search): `/api/malls/brand?q=prada&mall=<Pavilion>` → Google ok; "Prada Malaysia Kuala Lumpur Pavilion" inside Pavilion + directory "Prada", Lot 2.22.00 & 3.24.00, Level 2 & 3, Couture Pavilion; "Prada Beauty Pavilion Kuala Lumpur" inside + directory "Prada Beauty", Lot 3.01.01, Level 3, Fashion Avenue. Pavilion 2.2 km straight line from MoMo's.
