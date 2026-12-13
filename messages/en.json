@@ -376,7 +376,8 @@
     "event_ended": "This event has ended.",
     "conflict": "This was updated elsewhere. The list has been refreshed.",
     "maps_unavailable": "Maps are unavailable right now. Scan the code to search on your phone instead.",
-    "rate_limited": "Lots of searches just now. Please wait a minute and try again."
+    "rate_limited": "Lots of searches just now. Please wait a minute and try again.",
+    "ai_busy": "MoMo AI is busy, please try again in a minute. You can still search the map."
   },
   "staff": {
     "title": "Reservations",

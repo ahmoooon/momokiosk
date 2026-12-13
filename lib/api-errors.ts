@@ -27,6 +27,7 @@ export const API_ERROR_CODES = [
   'conflict',
   'maps_unavailable',
   'rate_limited',
+  'ai_busy',
 ] as const;
 
 export type ApiErrorCode = (typeof API_ERROR_CODES)[number];

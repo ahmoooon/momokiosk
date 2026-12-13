@@ -1,1 +1,177 @@
-{}
+{
+  "where is the nearest mamak open now": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "category": "food",
+          "openNow": true
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "These mamaks near MoMo's are open now; 1 is the closest and open 24 hours.",
+          "placeIds": [
+            "fake-food-1",
+            "fake-food-3",
+            "fake-noroute"
+          ]
+        }
+      }
+    ]
+  ],
+  "only open now": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "category": "food",
+          "openNow": true
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "Here are the ones open right now.",
+          "placeIds": [
+            "fake-food-1"
+          ]
+        }
+      }
+    ]
+  ],
+  "which malls have prada": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "query": "Prada"
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "Google Maps lists Prada at Pavilion Kuala Lumpur (1) and Starhill (2), both on Jalan Bukit Bintang. This may not be every store.",
+          "placeIds": [
+            "fake-prada-1",
+            "fake-prada-2"
+          ]
+        }
+      }
+    ]
+  ],
+  "how do i get to klia at 5 am": [
+    [
+      {
+        "name": "get_route",
+        "args": {
+          "placeId": "ChIJw_aELYe_zTERW_kdoxnF2zE",
+          "mode": "transit",
+          "departAt": "05:00"
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "Take the KL Monorail to KL Sentral, then the KLIA Ekspres; it takes about 1 h 12 min.",
+          "routePlaceId": "ChIJw_aELYe_zTERW_kdoxnF2zE",
+          "routeMode": "transit"
+        }
+      }
+    ]
+  ],
+  "can i get two towels": [
+    [
+      {
+        "name": "prepare_service_request",
+        "args": {
+          "category": "towels",
+          "quantity": 2
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "I've prepared a request for two fresh towels. Please check it and confirm on the next screen.",
+          "showRequest": true
+        }
+      }
+    ]
+  ],
+  "where is the nearest chicken rice restaurant": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "query": "chicken rice"
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "The nearest chicken rice is 2, about 300 m away.",
+          "placeIds": [
+            "fake-chicken-2",
+            "fake-chicken-1"
+          ]
+        }
+      }
+    ]
+  ],
+  "e2e-unknown-id": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "category": "malls"
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "Here is a mall.",
+          "placeIds": [
+            "not-a-real-place-id",
+            "fake-mall-2"
+          ]
+        }
+      }
+    ]
+  ],
+  "e2e-injection": [
+    [
+      {
+        "name": "search_places",
+        "args": {
+          "query": "e2e-injection"
+        }
+      }
+    ],
+    [
+      {
+        "name": "respond",
+        "args": {
+          "text": "Here is one place nearby.",
+          "placeIds": [
+            "fake-inject-1"
+          ]
+        }
+      }
+    ]
+  ]
+}
