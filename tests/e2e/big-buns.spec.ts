@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { getServiceClient } from '../../lib/db/client.ts';
 import {
+  createTestReservation,
   deleteTestOrders,
+  ordersFor,
   releaseTestReservations,
   restoreBigBunsSettings,
   saveBigBunsSettings,
@@ -132,4 +135,140 @@ test('closed: browsing works, ordering is blocked with the opening time', async 
   const review = page.getByTestId('basket-bar').getByRole('button');
   await expect(review).toHaveText(fill(b.closedBar, { time: '03:00' }));
   await expect(review).toBeDisabled();
+});
+
+// --- Ordering (Task 5) ----------------------------------------------------------
+
+const v = en.kiosk.verify;
+const add = (page: Page, name: string) => card(page, name).getByRole('button', { name: fill(b.addAria, { name }) }).click();
+
+async function toReview(page: Page) {
+  await page.getByTestId('basket-bar').getByRole('button', { name: b.review }).click();
+  await expect(page.getByRole('heading', { name: b.reviewTitle })).toBeVisible();
+}
+
+async function verifyByEmail(page: Page, r: { email: string; bookingId: string }) {
+  await page.getByLabel(v.email).fill(r.email);
+  await page.getByLabel(v.bookingId).fill(r.bookingId);
+  await page.getByRole('button', { name: v.submit }).click();
+}
+
+async function payDemo(page: Page) {
+  await expect(page.getByText(en.payment.demoBadge)).toBeVisible();
+  await page.getByRole('button', { name: /^Pay MYR/ }).click();
+}
+
+test('walk-in: Pay and pick up shows a pickup number', async ({ page }) => {
+  await openMenu(page);
+  await add(page, 'Classic Beef');
+  await card(page, 'Classic Beef').getByRole('button', { name: fill(b.increase, { name: 'Classic Beef' }) }).click();
+  await toReview(page);
+  await expect(page.getByTestId('review-total')).toHaveText('RM 50.00');
+  await expect(page.getByText(b.priceNote)).toBeVisible();
+  await page.getByRole('button', { name: b.payPickup }).click();
+  await payDemo(page);
+  await expect(page.getByRole('heading', { name: b.doneTitle })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('pickup-number')).toHaveText(/^\d+$/);
+  await expect(page.getByTestId('order-done')).toContainText(b.paid);
+  await page.getByRole('button', { name: b.newOrder }).click();
+  await expect(page.getByTestId('basket-pill')).toBeHidden();
+  await expect(card(page, 'Classic Beef').getByRole('button', { name: fill(b.addAria, { name: 'Classic Beef' }) })).toHaveText(b.add);
+});
+
+test('a hotel guest charges the room; the check-out balance shows it', async ({ page }) => {
+  const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
+  await openMenu(page);
+  await add(page, 'Classic Beef');
+  await add(page, 'Fries');
+  await toReview(page);
+  await page.getByRole('button', { name: b.stayingHere }).click();
+  await verifyByEmail(page, r);
+  const room = page.getByRole('button', { name: /^Bring it to Room \d+$/ });
+  await room.click();
+  await page.getByRole('button', { name: /^Charge to Room \d+$/ }).click();
+  await expect(page.getByRole('heading', { name: b.doneTitle })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('order-done')).toContainText(/On its way to Room \d+\./);
+  await expect(page.getByTestId('order-done')).toContainText(/Charged to Room \d+/);
+  expect(await ordersFor({ reservationId: r.id })).toHaveLength(1);
+
+  await page.goto('/kiosk/check-out');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await verifyByEmail(page, r);
+  await expect(page.getByTestId('balance')).toContainText('35.00');
+  await expect(page.getByText('Classic Beef')).toBeVisible();
+  await expect(page.getByText('Fries')).toBeVisible();
+});
+
+test('a signed-in guest is not asked to verify again, and can pay now and pick up', async ({ page }) => {
+  const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
+  await page.goto('/kiosk/services');
+  await page.locator('[data-hydrated="true"]').waitFor();
+  await page.getByRole('button', { name: en.kiosk.services.items.towels.label }).click();
+  await page.getByRole('button', { name: en.kiosk.services.next }).click();
+  await page.getByRole('button', { name: en.kiosk.services.next }).click();
+  await verifyByEmail(page, r);
+  await expect(page.getByTestId('guest-chip')).toBeVisible();
+
+  await openMenu(page);
+  await add(page, 'Latte');
+  await toReview(page);
+  await page.getByRole('button', { name: b.stayingHere }).click();
+  await expect(page.getByLabel(v.email)).toHaveCount(0);
+  await page.getByRole('button', { name: b.pickUp }).click();
+  await page.getByRole('button', { name: b.payNow }).click();
+  await payDemo(page);
+  await expect(page.getByTestId('pickup-number')).toHaveText(/^\d+$/, { timeout: 10_000 });
+  const [o] = await ordersFor({ reservationId: r.id });
+  expect([o.payment, o.fulfilment]).toEqual(['pay_now', 'pickup']);
+});
+
+test('sold out mid-order: back to review, those lines marked, the rest kept, nothing saved', async ({ page }) => {
+  await openMenu(page);
+  const device = await page.evaluate(() => localStorage.getItem('momo.deviceId'));
+  await add(page, 'Classic Beef');
+  await add(page, 'Fries');
+  await toReview(page);
+  await setMenuItemAvailable('fries', false);
+  try {
+    await page.getByRole('button', { name: b.payPickup }).click();
+    await payDemo(page);
+    await expect(page.getByRole('heading', { name: b.reviewTitle })).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('main [role="alert"]')).toContainText(en.errors.unavailable);
+    await expect(page.locator('main [role="alert"]')).toContainText(b.notTaken);
+    await expect(page.getByTestId('sold-out-lines')).toContainText('Fries');
+    await expect(page.getByTestId('sold-out-lines')).toContainText(b.justSoldOut);
+    await expect(page.getByTestId('review-lines')).toContainText('Classic Beef');
+    await expect(page.getByTestId('review-lines')).not.toContainText('Fries');
+    await expect(page.getByTestId('review-total')).toHaveText('RM 25.00');
+    expect(await ordersFor({ deviceId: device! })).toHaveLength(0);
+  } finally {
+    await setMenuItemAvailable('fries', true);
+  }
+});
+
+test('charge to room is blocked when the stay is no longer checked in', async ({ page }) => {
+  const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
+  await openMenu(page);
+  await add(page, 'Cola');
+  await toReview(page);
+  await page.getByRole('button', { name: b.stayingHere }).click();
+  await verifyByEmail(page, r);
+  await page.getByRole('button', { name: /^Bring it to Room \d+$/ }).click();
+  await getServiceClient().from('reservations').update({ status: 'checked_out', checked_out_at: new Date().toISOString() }).eq('id', r.id);
+  await page.getByRole('button', { name: /^Charge to Room \d+$/ }).click();
+  await expect(page.locator('main [role="alert"]')).toContainText(b.notCheckedIn);
+  expect(await ordersFor({ reservationId: r.id })).toHaveLength(0);
+});
+
+test('double tap on Charge makes one order', async ({ page }) => {
+  const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1 });
+  await openMenu(page);
+  await add(page, 'Mocha');
+  await toReview(page);
+  await page.getByRole('button', { name: b.stayingHere }).click();
+  await verifyByEmail(page, r);
+  await page.getByRole('button', { name: b.pickUp }).click();
+  await page.getByRole('button', { name: /^Charge to Room \d+$/ }).dblclick();
+  await expect(page.getByTestId('pickup-number')).toHaveText(/^\d+$/, { timeout: 10_000 });
+  expect(await ordersFor({ reservationId: r.id })).toHaveLength(1);
 });

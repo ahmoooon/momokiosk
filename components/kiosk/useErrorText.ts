@@ -10,10 +10,10 @@ export function useErrorText() {
   const t = useTranslations('errors');
   const format = useFormatter();
   return useCallback(
-    (e: { error: ApiErrorCode; retryAfterSec?: number; arrival?: string }) => {
+    (e: { error: ApiErrorCode; retryAfterSec?: number; arrival?: string; opensAt?: string }) => {
       const minutes = Math.max(1, Math.ceil((e.retryAfterSec ?? 300) / 60));
       const date = e.arrival ? format.dateTime(dayToDate(e.arrival), DAY_FORMAT) : '';
-      return t(e.error, { minutes, date });
+      return t(e.error, { minutes, date, time: e.opensAt ?? '' });
     },
     [t, format],
   );

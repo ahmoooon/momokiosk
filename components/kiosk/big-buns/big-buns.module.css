@@ -1,8 +1,9 @@
 /* Big Buns (M5 spec §5.3). Values from the approved v4 mockup. */
 
-/* Basket pill: butter, ink border, beside the language pill. Enters from scale .6. */
+/* Basket pill: butter, ink border, beside the language pill. Out of the layout
+   while empty; enters from scale .6 (and leaves the same way) via allow-discrete. */
 .pill {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 8px;
   min-height: 56px;
@@ -16,20 +17,21 @@
   touch-action: manipulation;
   opacity: 0;
   transform: scale(0.6);
-  visibility: hidden;
   transition:
     opacity 0.2s ease,
     transform 0.3s var(--ease-back),
-    visibility 0s linear 0.2s;
+    display 0.3s allow-discrete;
 }
 .pill[data-on='true'] {
+  display: inline-flex;
   opacity: 1;
   transform: none;
-  visibility: visible;
-  transition:
-    opacity 0.2s ease,
-    transform 0.3s var(--ease-back),
-    visibility 0s;
+}
+@starting-style {
+  .pill[data-on='true'] {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 .pill:active {
   transform: scale(0.94);
@@ -134,7 +136,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pill,
-  .pill[data-on='true'],
   .bar,
   .bar[data-on='true'] {
     transition: none;

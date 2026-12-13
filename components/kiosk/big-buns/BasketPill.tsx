@@ -14,10 +14,11 @@ const BAG = (
 );
 
 /**
- * The basket in the top bar, beside the language pill. Hidden (scale .6) while
- * empty; `count` is the number shown, which changes when the flying dot lands.
+ * The basket in the top bar, beside the language pill. It appears as soon as
+ * the basket has something (v4), and `shown` is the number on it, which
+ * catches up when the flying dot lands. `count` is the real count, for the label.
  */
-export function BasketPill({ count, onOpen, pillRef }: { count: number; onOpen: () => void; pillRef: Ref<HTMLButtonElement> }) {
+export function BasketPill({ count, shown, onOpen, pillRef }: { count: number; shown: number; onOpen: () => void; pillRef: Ref<HTMLButtonElement> }) {
   const t = useTranslations('kiosk.bigBuns');
   const slot = useTopBarSlot();
   if (!slot) return null;
@@ -27,15 +28,13 @@ export function BasketPill({ count, onOpen, pillRef }: { count: number; onOpen: 
       type="button"
       data-testid="basket-pill"
       data-on={count > 0}
-      aria-hidden={count === 0}
-      tabIndex={count === 0 ? -1 : undefined}
       aria-label={t('basket', { count })}
       onClick={onOpen}
       className={styles.pill}
     >
       {BAG}
-      <span key={count} data-testid="basket-count" className={`${styles.swap} min-w-[0.7em] text-center tabular-nums`}>
-        {count}
+      <span key={shown} data-testid="basket-count" className={`${styles.swap} min-w-[0.7em] text-center tabular-nums`}>
+        {shown}
       </span>
     </button>,
     slot,
