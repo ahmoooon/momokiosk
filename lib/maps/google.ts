@@ -27,6 +27,7 @@ const PLACE_FIELDS = [
   'userRatingCount',
   'photos.name',
   'photos.authorAttributions',
+  'googleMapsUri',
 ];
 const ROUTE_FIELDS = [
   'routes.distanceMeters',

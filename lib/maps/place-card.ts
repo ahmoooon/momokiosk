@@ -17,6 +17,8 @@ export type PlaceCard = {
   ratingCount: number | null;
   distanceM: number;
   photo: { name: string; attribution: string | null } | null;
+  /** The place on Google Maps (the source link shown with AI answers). */
+  mapsUrl: string | null;
 };
 
 export function haversineM(a: LatLng, b: LatLng): number {
@@ -53,5 +55,6 @@ export function toPlaceCard(raw: RawPlace, h: Hotel, now: Date): PlaceCard {
     ratingCount: raw.userRatingCount ?? null,
     distanceM: haversineM(h, location),
     photo: photo ? { name: photo.name, attribution: photo.authorAttributions?.[0]?.displayName ?? null } : null,
+    mapsUrl: raw.googleMapsUri ?? null,
   };
 }

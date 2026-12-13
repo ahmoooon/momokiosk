@@ -1,10 +1,9 @@
 import { z } from 'zod';
 import { apiError } from '@/lib/api-errors';
 import { googleLanguage, mapsHandler } from '@/lib/maps/api';
-import { CATEGORIES, searchRequest } from '@/lib/maps/categories';
-import { searchNearby, searchText } from '@/lib/maps/google';
+import { CATEGORIES } from '@/lib/maps/categories';
 import { hotel } from '@/lib/maps/hotel';
-import { toPlaceCard } from '@/lib/maps/place-card';
+import { searchPlaces } from '@/lib/maps/search';
 
 const query = z.object({
   cat: z.enum(CATEGORIES).optional(),
@@ -22,16 +21,9 @@ export async function GET(request: Request) {
       openNow: params.get('openNow') ?? undefined,
     });
     if (!parsed.success) return apiError('invalid_input', 400);
-    const h = hotel();
     const openNow = parsed.data.openNow === '1';
-    const req = searchRequest({ cat: parsed.data.cat, q: parsed.data.q, openNow, lang: googleLanguage(params.get('lang')) }, h);
-    const raw = req.kind === 'text' ? await searchText(req.body) : await searchNearby(req.body);
-    const now = new Date();
-    const places = (raw.places ?? [])
-      .map((p) => toPlaceCard(p, h, now))
-      .filter((p) => !openNow || p.openNow === true)
-      .sort((a, b) => a.distanceM - b.distanceM)
-      .slice(0, 10);
+    const input = { cat: parsed.data.cat, q: parsed.data.q, openNow, lang: googleLanguage(params.get('lang')) };
+    const places = await searchPlaces(input, hotel(), new Date());
     return Response.json({ places });
   });
 }

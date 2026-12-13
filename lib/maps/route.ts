@@ -1,4 +1,5 @@
 import type { RawRoute, RawStep } from './types.ts';
+import { computeRoute } from './google.ts';
 
 /** Cycling is left out: Google returned no bicycle route in KL (checked 2026-12-13). */
 export const ROUTE_MODES = ['walk', 'drive', 'transit'] as const;
@@ -102,4 +103,28 @@ export function toRoute(raw: { routes?: RawRoute[] }, mode: RouteMode): RouteVie
     arrival: transit.at(-1)?.arrival ?? null,
     steps,
   };
+}
+
+/**
+ * Routes API from MoMo's to a place. Basic (non-traffic-aware) routing keeps
+ * to the larger free tier; only transit takes a future departure time (driving
+ * needs traffic-aware routing for that).
+ */
+export async function routeFromHotel(
+  hotelPlaceId: string,
+  placeId: string,
+  mode: RouteMode,
+  lang: string,
+  departure?: Date,
+): Promise<RouteView | null> {
+  const raw = await computeRoute({
+    origin: { placeId: hotelPlaceId },
+    destination: { placeId },
+    travelMode: TRAVEL_MODE[mode],
+    ...(mode === 'transit' && departure ? { departureTime: departure.toISOString() } : {}),
+    languageCode: lang,
+    regionCode: 'MY',
+    units: 'METRIC',
+  });
+  return toRoute(raw, mode);
 }

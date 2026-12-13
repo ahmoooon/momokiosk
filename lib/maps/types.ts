@@ -10,6 +10,7 @@ export type RawPlace = {
   rating?: number;
   userRatingCount?: number;
   photos?: { name: string; authorAttributions?: { displayName?: string }[] }[];
+  googleMapsUri?: string;
 };
 
 export type RawStep = {

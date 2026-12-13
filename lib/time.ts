@@ -36,6 +36,15 @@ export function klLocalToIso(local: string): string {
   return new Date(Date.UTC(y, m - 1, d, h, mi) - KL_OFFSET_MS).toISOString();
 }
 
+/** The next moment it is `hhmm` (`'HH:MM'`) in Kuala Lumpur after `now`: today if still ahead, else tomorrow. */
+export function nextKlTime(now: Date, hhmm: string): Date {
+  const [h, m] = hhmm.split(':').map(Number);
+  const kl = new Date(now.getTime() + KL_OFFSET_MS);
+  let t = Date.UTC(kl.getUTCFullYear(), kl.getUTCMonth(), kl.getUTCDate(), h, m) - KL_OFFSET_MS;
+  if (t <= now.getTime()) t += 86_400_000;
+  return new Date(t);
+}
+
 /** UTC ISO string → `'YYYY-MM-DDTHH:MM'` in KL time (for a datetime-local input). */
 export function isoToKlLocal(iso: string): string {
   return new Date(new Date(iso).getTime() + KL_OFFSET_MS).toISOString().slice(0, 16);
