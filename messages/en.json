@@ -107,7 +107,8 @@
       "confirm": "Confirm check-out",
       "paying": "Checking you out…",
       "doneTitle": "Thanks for staying, {firstName}",
-      "doneIntro": "You’re checked out. Please leave your keycard in the box by the door."
+      "doneIntro": "You’re checked out. Please leave your keycard in the box by the door.",
+      "amount": "MYR {amount}"
     },
     "guestChip": {
       "label": "Room {room}",
