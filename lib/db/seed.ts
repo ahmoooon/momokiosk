@@ -3,6 +3,7 @@ import { seedBookingId } from '../ids/booking-id.ts';
 import { seedToken } from '../ids/tokens.ts';
 import type { RequestCategory } from '../rules/requests.ts';
 import { addDays, klLocalToIso, nightsBetween } from '../time.ts';
+import { BIG_BUNS_SETTINGS_SEED, MENU_SEED, type SeedMenuItem } from './menu-seed.ts';
 import type { ReservationStatus, WorkStatus } from './status.ts';
 
 /**
@@ -84,6 +85,8 @@ export type Seed = {
   orders: SeedOrder[];
   events: SeedEvent[];
   service_requests: SeedRequest[];
+  menu_items: SeedMenuItem[];
+  big_buns_settings: typeof BIG_BUNS_SETTINGS_SEED;
 };
 
 const ROOM_TYPES: SeedRoomType[] = [
@@ -245,5 +248,7 @@ export function buildSeed(o: { today: string; secret: string; demoGuests: DemoGu
     orders,
     events,
     service_requests,
+    menu_items: MENU_SEED.map((i) => ({ ...i, dietary: [...i.dietary] })),
+    big_buns_settings: { ...BIG_BUNS_SETTINGS_SEED },
   };
 }

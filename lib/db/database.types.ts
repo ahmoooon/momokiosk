@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      big_buns_settings: {
+        Row: {
+          closes_at: string
+          created_at: string
+          id: number
+          opens_at: string
+          pickup_day: string | null
+          pickup_seq: number
+          promo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at: string
+          created_at?: string
+          id: number
+          opens_at: string
+          pickup_day?: string | null
+          pickup_seq?: number
+          promo?: string
+          updated_at?: string
+        }
+        Update: {
+          closes_at?: string
+          created_at?: string
+          id?: number
+          opens_at?: string
+          pickup_day?: string | null
+          pickup_seq?: number
+          promo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           availability: string
@@ -121,11 +155,14 @@ export type Database = {
         Row: {
           available: boolean
           category: string
+          code: string | null
+          counter_only: boolean
           created_at: string
           description: string
           dietary: string[]
           id: string
           name: string
+          photo_credit: string | null
           photo_url: string | null
           price_myr: number
           sort_order: number
@@ -135,11 +172,14 @@ export type Database = {
         Insert: {
           available?: boolean
           category: string
+          code?: string | null
+          counter_only?: boolean
           created_at?: string
           description?: string
           dietary?: string[]
           id?: string
           name: string
+          photo_credit?: string | null
           photo_url?: string | null
           price_myr: number
           sort_order?: number
@@ -148,11 +188,14 @@ export type Database = {
         Update: {
           available?: boolean
           category?: string
+          code?: string | null
+          counter_only?: boolean
           created_at?: string
           description?: string
           dietary?: string[]
           id?: string
           name?: string
+          photo_credit?: string | null
           photo_url?: string | null
           price_myr?: number
           sort_order?: number
@@ -254,11 +297,14 @@ export type Database = {
       orders: {
         Row: {
           created_at: string
+          device_id: string | null
           fulfilment: string
           id: string
+          idempotency_key: string | null
           order_number: string
           paid_at: string | null
           payment: string
+          pickup_number: number | null
           reservation_id: string | null
           status: string
           total_myr: number
@@ -267,11 +313,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          device_id?: string | null
           fulfilment: string
           id?: string
+          idempotency_key?: string | null
           order_number: string
           paid_at?: string | null
           payment: string
+          pickup_number?: number | null
           reservation_id?: string | null
           status?: string
           total_myr: number
@@ -279,11 +328,14 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          device_id?: string | null
           fulfilment?: string
           id?: string
+          idempotency_key?: string | null
           order_number?: string
           paid_at?: string | null
           payment?: string
+          pickup_number?: number | null
           reservation_id?: string | null
           status?: string
           total_myr?: number
@@ -640,6 +692,18 @@ export type Database = {
           p_qr_token: string
           p_room_total: number
           p_room_type_id: string
+        }
+        Returns: Json
+      }
+      place_order: {
+        Args: {
+          p_device_id: string
+          p_fulfilment: string
+          p_idempotency_key: string
+          p_items: Json
+          p_now: string
+          p_payment: string
+          p_reservation_id: string
         }
         Returns: Json
       }

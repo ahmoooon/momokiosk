@@ -14,6 +14,10 @@ test('Reset demo asks first, then restores exactly the seed set', async ({ page 
     .select('id')
     .single();
   expect(staffEvent.error).toBeNull();
+  // M5: staff edits to the menu and hours go back to the published menu.
+  expect((await db.from('menu_items').update({ price_myr: 99, available: false }).eq('code', 'classic-beef')).error).toBeNull();
+  expect((await db.from('menu_items').insert({ category: 'sides', name: '[e2e] staff item', price_myr: 1 })).error).toBeNull();
+  expect((await db.from('big_buns_settings').update({ opens_at: '03:00', closes_at: '03:01' }).eq('id', 1)).error).toBeNull();
   await loginAsStaff(page);
   const rows = page.getByRole('table').locator('tbody tr');
   const before = await rows.count();
@@ -37,4 +41,12 @@ test('Reset demo asks first, then restores exactly the seed set', async ({ page 
   expect(await count(db.from('events').select('id', { count: 'exact', head: true }).eq('is_sample', true))).toBe(4);
   expect(await count(db.from('service_requests').select('id', { count: 'exact', head: true }))).toBe(2);
   expect(await count(db.from('events').select('id', { count: 'exact', head: true }).eq('id', staffEvent.data!.id))).toBe(1);
+
+  expect(await count(db.from('menu_items').select('id', { count: 'exact', head: true }))).toBe(70);
+  expect(await count(db.from('menu_items').select('id', { count: 'exact', head: true }).eq('counter_only', true))).toBe(27);
+  const beef = await db.from('menu_items').select('price_myr, available').eq('code', 'classic-beef').single();
+  expect(beef.data).toEqual({ price_myr: 25, available: true });
+  const settings = await db.from('big_buns_settings').select('opens_at, closes_at, pickup_seq').eq('id', 1).single();
+  expect(settings.data).toEqual({ opens_at: '12:00:00', closes_at: '22:30:00', pickup_seq: 0 });
+  expect(await count(db.from('orders').select('id', { count: 'exact', head: true }).is('reservation_id', null))).toBe(0);
 });
