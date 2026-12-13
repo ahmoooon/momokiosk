@@ -11,8 +11,9 @@ export const HOTEL_FACTS: Record<string, string | null> = {
   breakfast: null,
   wifiNetwork: null,
   receptionHours: null,
-  bigBuns: "Big Buns is MoMo's restaurant (burgers and Malaysian plates). Ordering from the kiosk is coming soon.",
-  bigBunsHours: null,
+  bigBuns:
+    "Big Buns is MoMo's restaurant: burgers, toasties, hotdogs, pasta, sides, milkshakes, coffee and drinks. Anyone can order on this kiosk (the Big Buns screen) and collect at the counter with a pickup number; hotel guests can also have it brought to their room or charge it to the room. Drinks with alcohol are ordered at the Big Buns counter.",
+  bigBunsHours: 'Open daily from 12 noon to 10:30 pm.',
   playground: 'The Playground is where MoMo’s events happen; the kiosk lists what’s on.',
   playgroundLocation: null,
   luggageStorage: null,

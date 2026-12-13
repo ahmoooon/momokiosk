@@ -11,11 +11,13 @@ export function TopBar({
   guest,
   onEndGuest,
   onHome,
+  slotRef,
 }: {
   onBack?: () => void;
   guest?: { roomNumber: string } | null;
   onEndGuest?: () => void;
   onHome?: () => void;
+  slotRef?: (el: HTMLElement | null) => void;
 }) {
   const t = useTranslations('common');
   const tChip = useTranslations('kiosk.guestChip');
@@ -56,6 +58,7 @@ export function TopBar({
             </button>
           </span>
         ) : null}
+        <div ref={slotRef} className="contents" />
         <LanguageMenu tone="onCream" />
       </div>
     </header>

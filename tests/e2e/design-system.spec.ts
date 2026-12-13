@@ -94,7 +94,7 @@ test('screens settle within 300 ms of arriving, forward and back to the start', 
 test('a start-screen sheet opens in one 300 ms move', async ({ page }) => {
   await page.goto('/kiosk');
   await page.locator('[data-hydrated="true"]').waitFor();
-  await page.getByRole('button', { name: new RegExp(en.kiosk.home.tiles.bigBuns) }).click();
+  await page.getByRole('button', { name: en.kiosk.start.photoCredits }).click();
   await expect(page.locator('dialog[open]')).toBeVisible();
   expect(await settleTime(page, 'dialog[open]')).toBeLessThanOrEqual(300);
 });

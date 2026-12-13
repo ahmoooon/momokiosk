@@ -12,6 +12,12 @@ import { TopBar } from './TopBar';
 
 type BackHandler = (() => void) | null;
 const BackContext = createContext<(handler: BackHandler) => void>(() => {});
+/** A spot in the top bar, beside the language pill, that a page can portal into (the Big Buns basket). */
+const TopBarSlotContext = createContext<HTMLElement | null>(null);
+
+export function useTopBarSlot(): HTMLElement | null {
+  return useContext(TopBarSlotContext);
+}
 
 /** The verified in-stay guest on this kiosk (M2 spec §6.1), shown as the top-bar chip. */
 export type KioskGuest = { roomNumber: string; firstName: string; roomUrl: string };
@@ -74,6 +80,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const [onBack, setOnBack] = useState<BackHandler>(null);
   const register = useCallback((h: BackHandler) => setOnBack(() => h), []);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
 
   const router = useRouter();
   const [guest, setGuest] = useState<KioskGuest | null>(null);
@@ -114,6 +121,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
   return (
     <GuestContext.Provider value={guestState}>
       <BackContext.Provider value={register}>
+        <TopBarSlotContext.Provider value={slot}>
         <div className="kiosk flex min-h-dvh flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]">
           {isStart ? null : (
             <TopBar
@@ -124,6 +132,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
                 router.push('/kiosk');
               }}
               onHome={end}
+              slotRef={setSlot}
             />
           )}
           {isStart ? (
@@ -135,6 +144,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
           )}
           <IdleWarning open={idle.warning} secondsLeft={idle.secondsLeft} onStillHere={idle.stillHere} />
         </div>
+        </TopBarSlotContext.Provider>
       </BackContext.Provider>
     </GuestContext.Provider>
   );

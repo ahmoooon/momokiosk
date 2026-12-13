@@ -113,12 +113,6 @@ export default async function StartScreen() {
     : null;
   const ticker = events.slice(0, 6).map((e) => s('ticker', { title: e.title, when: when(e.startsAt) }));
   const tile = `${styles.tile} press press-tile`;
-  const soon = (key: 'bigBuns') => (
-    <>
-      <p className={styles.sub}>{s(`sheets.${key}.body`)}</p>
-      <span className={styles.soon}>{s('comingSoon')}</span>
-    </>
-  );
 
   return (
     <KioskPage>
@@ -197,24 +191,15 @@ export default async function StartScreen() {
           </div>
           <div className={styles.grid} data-testid="tile-grid">
             <Cell span="span6" d={430}>
-              <SheetButton
-                className={tile}
-                title={s('sheets.bigBuns.title')}
-                header={<SheetHeader photo={PHOTOS.burger} />}
-                content={
-                  <>
-                    <span className={styles.photo}>
-                      <Photo photo={PHOTOS.burger} sizes="50vw" />
-                    </span>
-                    <span className={styles.tag}>{s('toYourRoom')}</span>
-                    <span className={styles.lab} data-fit="big-buns">
-                      {t('home.tiles.bigBuns')}
-                    </span>
-                  </>
-                }
-              >
-                {soon('bigBuns')}
-              </SheetButton>
+              <NavLink dir="forward" href="/kiosk/big-buns" className={tile}>
+                <span className={styles.photo}>
+                  <Photo photo={PHOTOS.burger} sizes="50vw" />
+                </span>
+                <span className={styles.tag}>{s('toYourRoom')}</span>
+                <span className={styles.lab} data-fit="big-buns">
+                  {t('home.tiles.bigBuns')}
+                </span>
+              </NavLink>
             </Cell>
             <Cell span="span6" d={470}>
               <NavLink dir="forward" href="/kiosk/playground" className={tile}>

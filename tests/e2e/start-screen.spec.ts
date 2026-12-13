@@ -66,7 +66,7 @@ test('the language pill opens 16 languages; choosing one switches and closes the
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 });
 
-test('built services are links; unbuilt ones open a Coming soon sheet', async ({ page }) => {
+test('every service tile is a link to its screen', async ({ page }) => {
   await open(page);
   for (const key of ['services', 'playground', 'room']) {
     await expect(page.getByRole('link', { name: new RegExp(tiles[key]) })).toBeVisible();
@@ -74,14 +74,7 @@ test('built services are links; unbuilt ones open a Coming soon sheet', async ({
   await expect(page.getByRole('link', { name: new RegExp(tiles.discover) })).toHaveAttribute('href', '/kiosk/discover');
   await expect(page.getByRole('link', { name: new RegExp(tiles.transport) })).toHaveAttribute('href', '/kiosk/rides');
   await expect(page.getByRole('link', { name: new RegExp(tiles.ai) })).toHaveAttribute('href', '/kiosk/discover?mode=ask');
-  for (const key of ['bigBuns'] as const) {
-    await page.getByRole('button', { name: new RegExp(s.sheets[key].title) }).click();
-    const sheet = page.getByRole('dialog', { name: s.sheets[key].title });
-    await expect(sheet).toContainText(s.comingSoon);
-    await expect(sheet).toContainText(s.sheets[key].body);
-    await sheet.getByRole('button', { name: en.common.close }).click();
-    await expect(sheet).toBeHidden();
-  }
+  await expect(page.getByRole('link', { name: new RegExp(tiles.bigBuns) })).toHaveAttribute('href', '/kiosk/big-buns');
 });
 
 test.describe('with a real upcoming event', () => {

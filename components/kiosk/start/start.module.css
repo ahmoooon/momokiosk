@@ -565,18 +565,6 @@
   font-size: clamp(1.25rem, 2.8vw, 1.875rem);
   line-height: 1.3;
 }
-.soon {
-  align-self: flex-start;
-  margin-top: 8px;
-  padding: 10px 20px;
-  border: 3px solid var(--color-ink);
-  border-radius: 999px;
-  background: var(--color-butter);
-  font-weight: 800;
-  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
-  box-shadow: var(--shadow-small);
-  transform: rotate(-2deg);
-}
 .credit {
   display: grid;
   grid-template-columns: 120px 1fr;

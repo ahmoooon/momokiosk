@@ -228,13 +228,6 @@
       "footerHelp": "Need a person? Our team is at the front desk.",
       "footerLanguages": "16 languages",
       "photoCredits": "Photo credits",
-      "comingSoon": "Coming soon",
-      "sheets": {
-        "bigBuns": {
-          "title": "Big Buns",
-          "body": "Order burgers and Malaysian plates from our kitchen, brought up to your room."
-        }
-      },
       "askSamples": [
         "What time is breakfast?",
         "Where can I eat nasi lemak nearby?",
@@ -368,6 +361,47 @@
       "showRoute": "Show route",
       "askReception": "Or ask reception: they're happy to help.",
       "followUp": "Ask a follow-up, e.g. \"only the ones open after 10 pm\""
+    },
+    "bigBuns": {
+      "title": "Big Buns",
+      "openNow": "Open now · {opens}–{closes}",
+      "closedStatus": "Closed · opens {time}",
+      "promoSuffix": "Ask at the counter.",
+      "source": "Menu and prices from MoMo's published menu (March 2026).",
+      "priceNote": "All prices are in Malaysian ringgit (RM) and are subject to service charge and the prevailing government taxes.",
+      "sections": "Menu sections",
+      "categories": {
+        "burgers": "Burgers",
+        "toasties": "Toasties",
+        "hotdogs": "Hotdogs",
+        "pasta": "Pasta",
+        "sides": "Sides",
+        "milkshakes": "Milkshakes",
+        "coffee": "Coffee, tea and chocolate",
+        "soft_drinks": "Soft drinks",
+        "juices": "Juices",
+        "mocktails": "Mocktails",
+        "beer": "Bottled beer",
+        "cocktails": "Cocktails",
+        "xl_cocktails": "XL cocktails (1 litre)",
+        "wine": "Wine",
+        "liquor": "Liquor"
+      },
+      "price": "RM {amount}",
+      "vegetarian": "Vegetarian",
+      "soldOut": "Sold out",
+      "counterOnly": "Order at the Big Buns counter (ID may be required)",
+      "add": "Add",
+      "added": "Added ✓",
+      "addAria": "Add {name}",
+      "increase": "One more {name}",
+      "decrease": "One less {name}",
+      "limit": "That's the most one order can take: up to 10 of one item and 20 items in all.",
+      "basket": "Your order, {count, plural, one {# item} other {# items}}",
+      "basketLive": "{name} added. {count, plural, one {# item} other {# items}} in your order.",
+      "bar": "{count, plural, one {# item} other {# items}} · RM {total}",
+      "review": "Review order",
+      "closedBar": "Big Buns is closed. Ordering opens at {time}."
     }
   },
   "errors": {
