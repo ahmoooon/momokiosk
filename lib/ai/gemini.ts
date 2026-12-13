@@ -31,21 +31,45 @@ export function isBusyError(e: unknown): boolean {
 
 const sleepMs = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-/** Primary → (1.5 s) primary again → fallback → AiBusy. Other errors are thrown as they are. */
+/** Out of quota (429 / RESOURCE_EXHAUSTED): retrying the same model soon won't help. */
+export function isQuotaError(e: unknown): boolean {
+  const status = (e as { status?: unknown })?.status;
+  if (status === 429) return true;
+  return e instanceof Error && /RESOURCE_EXHAUSTED|quota/i.test(e.message);
+}
+
+/** After a quota error the primary rests this long; questions go straight to the fallback meanwhile. */
+export const PRIMARY_REST_MS = 5 * 60_000;
+/** Per server instance; exported so tests can reset it. */
+export const primaryRest = { until: 0 };
+
+/**
+ * Primary → (1.5 s) primary again → fallback → AiBusy, for overload (503).
+ * Out of quota: no retry, straight to the fallback, and the primary rests for
+ * PRIMARY_REST_MS. Other errors are thrown as they are.
+ */
 export async function generateWithFallback(
   client: ModelClient,
   contents: Content[],
   config: GenerateContentConfig,
   sleep: (ms: number) => Promise<void> = sleepMs,
+  clock: () => number = Date.now,
 ): Promise<ModelReply> {
-  const attempts = [PRIMARY_MODEL, PRIMARY_MODEL, FALLBACK_MODEL];
+  const resting = clock() < primaryRest.until;
+  const attempts = resting ? [FALLBACK_MODEL] : [PRIMARY_MODEL, PRIMARY_MODEL, FALLBACK_MODEL];
   for (let i = 0; i < attempts.length; i++) {
+    const model = attempts[i];
     try {
-      return await client(attempts[i], contents, config);
+      return await client(model, contents, config);
     } catch (e) {
       if (!isBusyError(e)) throw e;
-      console.error(`gemini busy (${attempts[i]}):`, (e as Error).message.slice(0, 120));
-      if (i === 0) await sleep(1500);
+      console.error(`gemini busy (${model}):`, (e as Error).message.slice(0, 120));
+      if (model === PRIMARY_MODEL && isQuotaError(e)) {
+        primaryRest.until = clock() + PRIMARY_REST_MS;
+        i = attempts.lastIndexOf(FALLBACK_MODEL) - 1;
+      } else if (i === 0 && !resting) {
+        await sleep(1500);
+      }
     }
   }
   throw new AiBusy('all models busy');
