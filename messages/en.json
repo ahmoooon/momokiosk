@@ -16,7 +16,8 @@
       "pending": "Pending",
       "in_progress": "In progress",
       "completed": "Completed",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "ready_for_pickup": "Ready"
     },
     "startAgain": "Start again",
     "done": "Done",
@@ -506,7 +507,9 @@
       "label": "Staff sections",
       "reservations": "Reservations",
       "requests": "Requests ({count})",
-      "events": "Events"
+      "orders": "Orders ({count})",
+      "events": "Events",
+      "menu": "Menu"
     },
     "requests": {
       "title": "Requests",
@@ -587,6 +590,94 @@
         }
       },
       "sampleTag": "Sample"
+    },
+    "orders": {
+      "title": "Big Buns orders",
+      "intro": "Newest first. Orders from the kiosk appear here by themselves.",
+      "openLabel": "Open orders",
+      "empty": "No open orders right now.",
+      "pickup": "Pickup {number}",
+      "room": "Room {number}",
+      "placedAt": "Placed {time}",
+      "paid": "Paid",
+      "roomCharge": "Room charge",
+      "line": "{quantity} × {name}",
+      "total": "Total",
+      "price": "RM {amount}",
+      "actions": {
+        "start": "Start",
+        "ready": "Ready",
+        "delivered": "Delivered",
+        "collected": "Collected",
+        "cancel": "Cancel"
+      },
+      "cancelTitle": "Cancel this order?",
+      "cancelBody": "{order} will be cancelled. A room charge comes off the guest’s bill.",
+      "keep": "Keep order",
+      "cancelConfirm": "Cancel order",
+      "doneTitle": "Finished today ({count})",
+      "doneEmpty": "Nothing finished yet today.",
+      "failed": "That didn’t work. Try again."
+    },
+    "menu": {
+      "title": "Big Buns menu",
+      "intro": "Changes show on the kiosk straight away.",
+      "sections": "Menu sections",
+      "price": "RM {amount}",
+      "available": "Available",
+      "soldOut": "Sold out",
+      "counterOnly": "Counter only",
+      "edit": "Edit",
+      "remove": "Remove",
+      "addTo": "Add to {category}",
+      "addTitle": "Add a menu item",
+      "editTitle": "Edit menu item",
+      "removeTitle": "Remove {name}?",
+      "removeBody": "It comes off the kiosk menu. Past orders keep its name and price.",
+      "removeConfirm": "Remove item",
+      "keep": "Keep it",
+      "empty": "Nothing in this section yet.",
+      "failed": "That didn’t save. Try again.",
+      "noLongerThere": "This item was removed elsewhere. The menu has been refreshed.",
+      "form": {
+        "name": "Name",
+        "description": "Description (optional)",
+        "price": "Price (RM)",
+        "priceHint": "For example 25 or 12.50",
+        "category": "Section",
+        "vegetarian": "Vegetarian",
+        "counterOnly": "Counter only",
+        "counterOnlyHint": "Shown on the menu but ordered at the Big Buns counter (alcohol).",
+        "photo": "Photo",
+        "noPhoto": "No photo",
+        "save": "Save item",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "errors": {
+          "input": "Check the form and try again.",
+          "name": "Give it a name of up to 80 characters.",
+          "description": "Keep the description to 300 characters.",
+          "price": "Enter a price in ringgit with up to 2 decimals, like 25 or 12.50.",
+          "category": "Choose a section.",
+          "photo": "Choose one of the menu photos, or no photo."
+        }
+      },
+      "settings": {
+        "title": "Hours and promotion",
+        "opensAt": "Opens (KL time)",
+        "closesAt": "Closes (KL time)",
+        "promo": "Promotion",
+        "promoHint": "Shown at the top of the kiosk menu. Up to 200 characters; leave blank for none.",
+        "save": "Save hours and promotion",
+        "saved": "Saved. The kiosk shows the new hours.",
+        "failed": "That didn’t save. Try again.",
+        "errors": {
+          "input": "Check the form and try again.",
+          "time": "Use a time like 12:00.",
+          "hours": "Closing time must be after opening time.",
+          "promo": "Keep the promotion to 200 characters."
+        }
+      }
     }
   },
   "book": {

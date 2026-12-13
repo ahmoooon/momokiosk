@@ -4,19 +4,21 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-/** Staff sections under the header; the Requests tab carries the open-request count. */
-export function StaffTabs({ openRequests }: { openRequests: number }) {
+/** Staff sections under the header; Requests and Orders carry their open counts. */
+export function StaffTabs({ openRequests, openOrders }: { openRequests: number; openOrders: number }) {
   const t = useTranslations('staff.tabs');
   const pathname = usePathname();
   const tabs = [
     { href: '/staff', label: t('reservations'), active: pathname === '/staff' },
     { href: '/staff/requests', label: t('requests', { count: openRequests }), active: pathname.startsWith('/staff/requests') },
+    { href: '/staff/orders', label: t('orders', { count: openOrders }), active: pathname.startsWith('/staff/orders') },
     { href: '/staff/events', label: t('events'), active: pathname.startsWith('/staff/events') },
+    { href: '/staff/menu', label: t('menu'), active: pathname.startsWith('/staff/menu') },
   ] as const;
 
   return (
     <nav aria-label={t('label')} className="border-b-3 border-ink bg-cream">
-      <ul className="mx-auto flex w-full max-w-6xl gap-2 px-6 py-3">
+      <ul className="mx-auto flex w-full max-w-6xl flex-wrap gap-2 px-6 py-3">
         {tabs.map((tab) => (
           <li key={tab.href}>
             <Link

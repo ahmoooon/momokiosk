@@ -31,7 +31,8 @@ describe('validateMenuItem', () => {
     expect(validateMenuItem({ ...good, ...patch })).toEqual({ ok: false, reason });
   });
   it('refuses a missing field', () => {
-    const { priceMyr: _drop, ...rest } = good;
+    const rest: Partial<typeof good> = { ...good };
+    delete rest.priceMyr;
     expect(validateMenuItem(rest).ok).toBe(false);
   });
 });

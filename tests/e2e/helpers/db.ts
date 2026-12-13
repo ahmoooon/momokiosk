@@ -181,3 +181,18 @@ export async function deleteTestOrders(): Promise<void> {
   const rl = await db.from('rate_limits').delete().like('key', 'order:00000000-0000-4000-8e2e-%');
   if (rl.error) throw new Error(`test order limits delete failed: ${rl.error.code}`);
 }
+
+export type MenuItemSnapshot = { code: string; name: string; description: string; price_myr: number; available: boolean };
+
+/** Specs that edit a real menu item save it first and put it back exactly. */
+export async function saveMenuItem(code: string): Promise<MenuItemSnapshot> {
+  const { data, error } = await getServiceClient().from('menu_items').select('code, name, description, price_myr, available').eq('code', code).single();
+  if (error || !data.code) throw new Error(`menu item ${code} read failed`);
+  return { ...data, code: data.code };
+}
+
+export async function restoreMenuItem(s: MenuItemSnapshot): Promise<void> {
+  const { code, ...row } = s;
+  const { error } = await getServiceClient().from('menu_items').update(row).eq('code', code);
+  if (error) throw new Error(`menu item ${code} restore failed: ${error.code}`);
+}

@@ -75,6 +75,13 @@ export async function listOrders(klDay: string): Promise<StaffOrder[]> {
   }));
 }
 
+/** Open orders for the staff Orders tab count. */
+export async function countOpenOrders(): Promise<number> {
+  const { count, error } = await getServiceClient().from('orders').select('id', { count: 'exact', head: true }).in('status', OPEN);
+  if (error) throw new Error(`open order count failed: ${error.code}`);
+  return count ?? 0;
+}
+
 /** Compare-and-set, like service requests: only moves the order if it is still `from`. */
 export async function transitionOrder(id: string, from: OrderStatus, to: OrderStatus): Promise<'ok' | 'invalid' | 'not_found' | 'conflict'> {
   if (!canTransition(ORDER_TRANSITIONS, from, to)) return 'invalid';
