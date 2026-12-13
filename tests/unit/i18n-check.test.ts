@@ -48,4 +48,16 @@ describe('checkLocale', () => {
     expect(PLURAL_CATEGORIES.ar.sort()).toEqual(['few', 'many', 'one', 'other', 'two', 'zero']);
     expect(PLURAL_CATEGORIES.ja).toEqual(['other']);
   });
+
+  it('checks list items one by one', () => {
+    const enL = { tips: ['One {x}', 'Two'] };
+    expect(checkLocale(enL, { tips: ['Un {x}', 'Deux'] }, 'fr')).toEqual({ missing: [], extra: [], errors: [] });
+    expect(checkLocale(enL, { tips: ['Un'] }, 'fr')).toEqual({ missing: ['tips.1'], extra: [], errors: [{ key: 'tips.0', reason: 'placeholders' }] });
+  });
+
+  it('staff wording stays English: not missing when left out, extra when translated', () => {
+    const enS = { a: 'A', staff: { title: 'Reservations' } };
+    expect(checkLocale(enS, { a: 'Á' }, 'fr')).toEqual({ missing: [], extra: [], errors: [] });
+    expect(checkLocale(enS, { a: 'Á', staff: { title: 'Réservations' } }, 'fr').extra).toEqual(['staff.title']);
+  });
 });

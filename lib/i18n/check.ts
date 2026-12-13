@@ -117,15 +117,20 @@ export function parseMessage(src: string): Parsed {
 type Tree = { [k: string]: unknown };
 const isTree = (v: unknown): v is Tree => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/** Dotted keys to strings; list items get their index (`kiosk.ask.samples.0`). */
 function flatten(obj: unknown, prefix = '', out = new Map<string, string>()): Map<string, string> {
-  if (!isTree(obj)) return out;
-  for (const [k, v] of Object.entries(obj)) {
+  const entries = Array.isArray(obj) ? obj.map((v, i) => [String(i), v] as const) : isTree(obj) ? Object.entries(obj) : [];
+  for (const [k, v] of entries) {
     const key = prefix ? `${prefix}.${k}` : k;
-    if (isTree(v)) flatten(v, key, out);
-    else if (typeof v === 'string') out.set(key, v);
+    if (typeof v === 'string') out.set(key, v);
+    else flatten(v, key, out);
   }
   return out;
 }
+
+/** Staff pages stay in English (M7 spec §2): their keys are left out of every translation. */
+export const ENGLISH_ONLY = ['staff.'] as const;
+export const isEnglishOnly = (key: string) => ENGLISH_ONLY.some((p) => key.startsWith(p));
 
 export type CheckResult = { missing: string[]; extra: string[]; errors: { key: string; reason: string }[] };
 
@@ -151,8 +156,8 @@ export function checkMessage(en: string, tr: string, locale: Locale): string | n
 export function checkLocale(en: object, tr: object, locale: Locale): CheckResult {
   const e = flatten(en);
   const t = flatten(tr);
-  const missing = [...e.keys()].filter((k) => !t.has(k));
-  const extra = [...t.keys()].filter((k) => !e.has(k));
+  const missing = [...e.keys()].filter((k) => !t.has(k) && !isEnglishOnly(k));
+  const extra = [...t.keys()].filter((k) => !e.has(k) || isEnglishOnly(k));
   const errors: CheckResult['errors'] = [];
   for (const [key, text] of t) {
     const source = e.get(key);

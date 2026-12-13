@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { checkMessage, flattenMessages } from './check.ts';
+import { checkMessage, flattenMessages, isEnglishOnly } from './check.ts';
 import type { Locale } from './locales.ts';
 
 /**
@@ -19,7 +19,7 @@ export const textHash = (text: string) => createHash('sha256').update(text).dige
 
 export function planChunks(en: object, tr: object, state: Record<string, string>, size = CHUNK_SIZE): Item[][] {
   const have = flattenMessages(tr);
-  const todo = [...flattenMessages(en)].filter(([k, v]) => !have.has(k) || state[k] !== textHash(v)).map(([key, text]) => ({ key, text }));
+  const todo = [...flattenMessages(en)].filter(([k, v]) => !isEnglishOnly(k) && (!have.has(k) || state[k] !== textHash(v))).map(([key, text]) => ({ key, text }));
   const chunks: Item[][] = [];
   for (let i = 0; i < todo.length; i += size) chunks.push(todo.slice(i, i + size));
   return chunks;
@@ -35,10 +35,11 @@ type Tree = { [k: string]: unknown };
 function setPath(obj: Tree, key: string, value: string): void {
   const parts = key.split('.');
   let node = obj;
-  for (const p of parts.slice(0, -1)) {
-    if (typeof node[p] !== 'object' || node[p] === null) node[p] = {};
+  parts.slice(0, -1).forEach((p, i) => {
+    // A numeric next part means a list (`kiosk.ask.samples.0`).
+    if (typeof node[p] !== 'object' || node[p] === null) node[p] = /^\d+$/.test(parts[i + 1]) ? [] : {};
     node = node[p] as Tree;
-  }
+  });
   node[parts.at(-1)!] = value;
 }
 
