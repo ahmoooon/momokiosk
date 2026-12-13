@@ -1,7 +1,7 @@
 import { getServiceClient } from '../../../lib/db/client.ts';
 import { deleteTestOrders, TEST_EMAIL_DOMAIN } from './db.ts';
 
-/** Playwright globalTeardown: remove only test-created rows (scoped WHERE clauses; test events are titled `[e2e] …`). */
+/** Playwright globalTeardown: remove only test-created rows (scoped WHERE clauses; test events are titled `[e2e] …`, test malls have `e2e-` place IDs). */
 export default async function teardown(): Promise<void> {
   const db = getServiceClient();
   const res = await db.from('reservations').delete().like('guest_email', `%${TEST_EMAIL_DOMAIN}`);
@@ -12,6 +12,8 @@ export default async function teardown(): Promise<void> {
   if (ev.error) throw new Error(`teardown events failed: ${ev.error.code}`);
   await deleteTestOrders();
   await deleteTestMenuItems();
+  const malls = await db.from('mall_directories').delete().like('place_id', 'e2e-%');
+  if (malls.error) throw new Error(`teardown mall directories failed: ${malls.error.code}`);
 }
 
 /** Menu items staff tests add are named `[e2e] …`. */

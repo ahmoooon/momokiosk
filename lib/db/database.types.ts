@@ -151,6 +151,91 @@ export type Database = {
           },
         ]
       }
+      mall_directories: {
+        Row: {
+          created_at: string
+          id: string
+          imported_at: string | null
+          last_error: string | null
+          last_error_at: string | null
+          name: string
+          place_id: string
+          source_url: string
+          store_count: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          imported_at?: string | null
+          last_error?: string | null
+          last_error_at?: string | null
+          name: string
+          place_id: string
+          source_url: string
+          store_count?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          imported_at?: string | null
+          last_error?: string | null
+          last_error_at?: string | null
+          name?: string
+          place_id?: string
+          source_url?: string
+          store_count?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mall_directory_stores: {
+        Row: {
+          category: string | null
+          created_at: string
+          detail_url: string | null
+          directory_id: string
+          id: string
+          lot: string | null
+          name: string
+          name_key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          detail_url?: string | null
+          directory_id: string
+          id?: string
+          lot?: string | null
+          name: string
+          name_key: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          detail_url?: string | null
+          directory_id?: string
+          id?: string
+          lot?: string | null
+          name?: string
+          name_key?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mall_directory_stores_directory_id_fkey"
+            columns: ["directory_id"]
+            isOneToOne: false
+            referencedRelation: "mall_directories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       menu_items: {
         Row: {
           available: boolean
@@ -707,12 +792,30 @@ export type Database = {
         }
         Returns: Json
       }
+      record_mall_import_error: {
+        Args: {
+          p_error: string
+          p_name: string
+          p_place_id: string
+          p_source_url: string
+        }
+        Returns: undefined
+      }
       register_lookup_attempt: {
         Args: { p_keys: string[]; p_lock_seconds: number; p_max: number }
         Returns: number
       }
       register_rate_hit: {
         Args: { p_key: string; p_max: number; p_window_seconds: number }
+        Returns: number
+      }
+      replace_mall_directory: {
+        Args: {
+          p_name: string
+          p_place_id: string
+          p_source_url: string
+          p_stores: Json
+        }
         Returns: number
       }
       reset_demo: { Args: { p_seed: Json }; Returns: number }

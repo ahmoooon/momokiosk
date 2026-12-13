@@ -15,7 +15,8 @@
     "seed": "node --env-file-if-exists=.env.local scripts/seed.ts",
     "qr-sheet": "node --env-file-if-exists=.env.local scripts/qr-sheet.ts",
     "check-bundle": "node --env-file-if-exists=.env.local scripts/check-bundle.ts",
-    "check-realtime": "node --env-file-if-exists=.env.local scripts/check-realtime.ts"
+    "check-realtime": "node --env-file-if-exists=.env.local scripts/check-realtime.ts",
+    "import-malls": "node --env-file-if-exists=.env.local scripts/import-malls.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
