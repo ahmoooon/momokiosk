@@ -117,3 +117,67 @@ export async function revokeAllSessionsFor(reservationId: string): Promise<void>
     .is('revoked_at', null);
   if (error) throw new Error(`session revoke failed: ${error.code}`);
 }
+
+// --- M5 Big Buns -------------------------------------------------------------
+
+/** Test kiosk devices live in one UUID range so teardown can remove their walk-in orders. */
+export const TEST_DEVICE_MIN = '00000000-0000-4000-8e2e-000000000000';
+export const TEST_DEVICE_MAX = '00000000-0000-4000-8e2e-ffffffffffff';
+
+export function testDevice(): string {
+  return `00000000-0000-4000-8e2e-${randomUUID().replace(/-/g, '').slice(0, 12)}`;
+}
+
+export async function setBigBunsHours(opensAt: string, closesAt: string): Promise<void> {
+  const { error } = await getServiceClient().from('big_buns_settings').update({ opens_at: opensAt, closes_at: closesAt }).eq('id', 1);
+  if (error) throw new Error(`hours update failed: ${error.code}`);
+}
+
+export type BigBunsSnapshot = { opens_at: string; closes_at: string; promo: string };
+
+/** Tests save the live settings first and put them back exactly (staff may have changed them). */
+export async function saveBigBunsSettings(): Promise<BigBunsSnapshot> {
+  const { data, error } = await getServiceClient().from('big_buns_settings').select('opens_at, closes_at, promo').eq('id', 1).single();
+  if (error) throw new Error(`settings read failed: ${error.code}`);
+  return data;
+}
+
+export async function restoreBigBunsSettings(s: BigBunsSnapshot): Promise<void> {
+  const { error } = await getServiceClient()
+    .from('big_buns_settings')
+    .update({ opens_at: s.opens_at, closes_at: s.closes_at, promo: s.promo })
+    .eq('id', 1);
+  if (error) throw new Error(`settings restore failed: ${error.code}`);
+}
+
+export async function setMenuItemAvailable(code: string, available: boolean): Promise<void> {
+  const { error } = await getServiceClient().from('menu_items').update({ available }).eq('code', code);
+  if (error) throw new Error(`availability update failed: ${error.code}`);
+}
+
+export async function menuItemId(code: string): Promise<string> {
+  const { data, error } = await getServiceClient().from('menu_items').select('id').eq('code', code).single();
+  if (error) throw new Error(`menu item ${code} not found: ${error.code}`);
+  return data.id;
+}
+
+export async function ordersFor(filter: { reservationId?: string; deviceId?: string }) {
+  let q = getServiceClient()
+    .from('orders')
+    .select('id, order_number, pickup_number, payment, fulfilment, status, total_myr, paid_at, order_items(name_snapshot, unit_price_myr, quantity)')
+    .order('created_at');
+  if (filter.reservationId) q = q.eq('reservation_id', filter.reservationId);
+  if (filter.deviceId) q = q.eq('device_id', filter.deviceId);
+  const { data, error } = await q;
+  if (error) throw new Error(`orders read failed: ${error.code}`);
+  return data;
+}
+
+/** Walk-in orders from test devices (orders of test stays go with the stays). */
+export async function deleteTestOrders(): Promise<void> {
+  const db = getServiceClient();
+  const o = await db.from('orders').delete().gte('device_id', TEST_DEVICE_MIN).lte('device_id', TEST_DEVICE_MAX);
+  if (o.error) throw new Error(`test orders delete failed: ${o.error.code}`);
+  const rl = await db.from('rate_limits').delete().like('key', 'order:00000000-0000-4000-8e2e-%');
+  if (rl.error) throw new Error(`test order limits delete failed: ${rl.error.code}`);
+}

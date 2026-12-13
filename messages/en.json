@@ -398,7 +398,10 @@
     "conflict": "This was updated elsewhere. The list has been refreshed.",
     "maps_unavailable": "Maps are unavailable right now. Scan the code to search on your phone instead.",
     "rate_limited": "Lots of searches just now. Please wait a minute and try again.",
-    "ai_busy": "MoMo AI is busy, please try again in a minute. You can still search the map."
+    "ai_busy": "MoMo AI is busy, please try again in a minute. You can still search the map.",
+    "closed": "Big Buns is closed. Ordering opens at {time}.",
+    "unavailable": "Some items have just sold out. Please check your order.",
+    "counter_only": "Drinks with alcohol can only be ordered at the Big Buns counter (ID may be required)."
   },
   "staff": {
     "title": "Reservations",

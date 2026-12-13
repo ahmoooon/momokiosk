@@ -1,5 +1,5 @@
 import { getServiceClient } from '../../../lib/db/client.ts';
-import { TEST_EMAIL_DOMAIN } from './db.ts';
+import { deleteTestOrders, TEST_EMAIL_DOMAIN } from './db.ts';
 
 /** Playwright globalTeardown: remove only test-created rows (scoped WHERE clauses; test events are titled `[e2e] …`). */
 export default async function teardown(): Promise<void> {
@@ -10,4 +10,12 @@ export default async function teardown(): Promise<void> {
   if (rl.error) throw new Error(`teardown rate_limits failed: ${rl.error.code}`);
   const ev = await db.from('events').delete().like('title', '[e2e]%');
   if (ev.error) throw new Error(`teardown events failed: ${ev.error.code}`);
+  await deleteTestOrders();
+  await deleteTestMenuItems();
+}
+
+/** Menu items staff tests add are named `[e2e] …`. */
+async function deleteTestMenuItems(): Promise<void> {
+  const { error } = await getServiceClient().from('menu_items').delete().like('name', '[e2e]%');
+  if (error) throw new Error(`teardown menu items failed: ${error.code}`);
 }
