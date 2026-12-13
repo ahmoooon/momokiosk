@@ -85,3 +85,17 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 - **What still reaches farther:** typed searches (e.g. "nasi lemak") prefer 5 km with no cut-off; Malls, Cafés, Sights and Public transport stay within 5 km; Airports within 60 km.
 - **Trade-off:** fewer results on a quiet night or with **Open now** ticked (it may show fewer than 10, or "Nothing found nearby"). A larger radius gives more choice but a wider, less useful map.
 - **How to change it:** one number, `FOOD_RADIUS_M` in `lib/maps/categories.ts` (in metres; 3000 today). The unit test in `tests/unit/maps.test.ts` pins it, so change both. Options worth considering: 2 km (walkable only), 3 km (current), 5 km (matches the other categories).
+
+## M5 Big Buns (2026-12-13)
+
+- **Real menu.** The 70 items, descriptions and prices come from MoMo's published Big Buns menu (PDF, March 2026); the kiosk says so. 43 can be ordered; the 27 alcoholic drinks are listed but **counter-only** ("Order at the Big Buns counter (ID may be required)"). Staff can change any of it on the Menu tab; **Reset demo** restores the published menu, hours and promotion.
+- **Photos.** The 14 dish photos are taken from the same menu PDF and credited "Photo: MoMo's menu" under each dish. Staff can only pick from these bundled photos (or none). No AI-generated photos.
+- **Hours.** Daily 12:00–22:30 KL time, from MoMo's website; the lunch promotion is shown as published. Staff set hours and promotion on the Menu tab. Outside the hours the menu still browses but ordering is blocked with the opening time.
+- **Prices as published, no service charge or tax added.** The menu's own note ("subject to service charge and the prevailing government taxes") is shown word for word, but no rates are published, so the demo charges the listed prices.
+- **Who orders.** Anyone can browse and order **Pay and pick up** (demo payment). A verified, checked-in guest can also choose **room delivery** and **charge to room**. Room charges join the check-out balance; a cancelled order leaves it.
+- **One transaction in Postgres** (`place_order`): prices come from the database (the kiosk sends only item IDs and quantities), hours, availability, counter-only and stay status are checked there, and an idempotency key makes a double tap one order. Basket limits: 10 of an item, 20 items.
+- **Pickup numbers** count from 1 each Kuala Lumpur day, unique under concurrent orders (settings-row lock).
+- **Sold out mid-order.** The order fails as a whole; the sold-out lines leave the basket and show under "Just sold out" on Review, and "Your demo payment was not taken" if the guest had paid.
+- **Statuses.** Pending → In progress → Ready (pickup only) → Completed, or Cancelled before completion. Staff labels: Start, Ready, Delivered (room) / Collected (pickup), Cancel (asks first). Compare-and-set like requests.
+- **Live.** New orders and menu changes ping the `staff` and `menu` Realtime topics (no data on the wire); the kiosk menu and the staff tabs re-render, with the 20 s safety refresh.
+- **Add-to-basket animation.** The Add button confirms in place ("Added ✓"); a dot flies on an arc to the basket pill (scale and shadow peak mid-flight, 420 ms), and the pill pops when it lands. With reduced motion the count changes with no flight.

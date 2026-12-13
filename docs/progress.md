@@ -163,3 +163,13 @@ Manual test list: `docs/milestones/v4-test-list.md`.
   429 "exceeded your current quota" on the primary twice, then `gemini-3.1-flash-lite` answered.
 - So the free primary quota is very small; in practice the fallback model answers most questions. Each question also spends
   two refused primary calls and a 1.5 s wait before falling back.
+
+## M5 build (2026-12-13)
+
+- Migration `20261213000008_m5_big_buns` (applied to Supabase as `m5_big_buns`, checked against the file): menu columns, `big_buns_settings`, `place_order`, the `menu` ping, and Reset demo restoring the menu, hours, promotion and pickup counter.
+- Kiosk: `/kiosk/big-buns` (the start-screen tile is a link now): browse without sign-in, basket pill in the top bar with the fly-to-basket animation, Review → Pay and pick up or "I'm staying at MoMo's" → room delivery or pickup → pay now or charge to room → Done with a pickup number or "On its way to Room N".
+- Staff: **Orders** tab (live queue, next-step buttons, cancel with confirmation, today's finished orders folded away) and **Menu** tab (hours and promotion, Sold out / Available switch, add, edit, remove, photo picker).
+- Kiosk ordering is rate-limited to 10 orders per device per 10 minutes.
+- Tests touch the shared database safely: test kiosks use the device range `00000000-0000-4000-8e2e-…` and teardown removes their orders; specs save the live Big Buns settings and the edited menu item and put them back exactly. After the full run: 70 items, none sold out, Classic Beef RM 25, hours 12:00–22:30, no test orders.
+- Verification: lint clean, typecheck clean, vitest 232/232, production build, bundle check clean, Playwright 191/191 (desktop, iPad, kiosk-1080 and reset projects).
+- Note: during planning `npx tsx` once downloaded `tsx` into the npm cache (outside the project). Scripts now run `.ts` with plain `node` instead.
