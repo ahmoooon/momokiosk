@@ -138,3 +138,13 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - No retry or fallback calls were made (402 is not treated as "busy"), so the run made 5 Gemini calls in total.
 - Guests currently see the generic server error for this case (with the "Search the map instead" link). Possible follow-up:
   answer 402 as `ai_busy` too.
+
+## M4 live runs with the new key (2026-12-13)
+
+- Run 1, all 5 questions once: towels and chicken rice passed; mamak, Prada and KLIA gave the fallback reply. 27–93 s each.
+- Added per-call diagnostics (finish reason, token counts, tool names; no guest text) and asked only the 3 failures once more:
+  - Mamak: passed (3 places, walking route).
+  - KLIA at 5 am: drive route, 54 min. Primary got 503 then 429 "exceeded your current quota"; fallback `gemini-3.1-flash-lite` answered.
+  - Prada: `finish=MAX_TOKENS` after 572 thinking tokens with `maxOutputTokens` 600, so no function call: the cause of the fallback reply.
+- Fix: `thinkingLevel: LOW` for `gemini-3.8-flash` only (`modelConfig`), and `maxOutputTokens` 2048. Not yet re-run live.
+- Concerns: replies take about a minute; the primary model's free quota ran out after about 10 calls in a few minutes.

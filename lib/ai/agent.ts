@@ -33,7 +33,10 @@ const respondArgs = z.object({
 function answerFrom(call: FunctionCall, ctx: ToolContext): AskAnswer {
   const checkedAt = ctx.now.toISOString();
   const a = respondArgs.safeParse(call.args);
-  if (!a.success) return { reply: FALLBACK_REPLY, places: [], route: null, request: null, checkedAt };
+  if (!a.success) {
+    console.warn('ask fallback: bad respond args', a.error.issues.map((i) => `${i.path.join('.')}:${i.code}`).join(' '));
+    return { reply: FALLBACK_REPLY, places: [], route: null, request: null, checkedAt };
+  }
   // Only places a tool returned during this question: Gemini cannot add one.
   const ids = [...new Set(a.data.placeIds ?? [])];
   const places = ids.flatMap((id) => (ctx.places.has(id) ? [ctx.places.get(id)!] : [])).slice(0, MAX_CARDS);
@@ -58,7 +61,8 @@ export async function askMoMo(
     tools: [{ functionDeclarations: TOOL_DECLARATIONS }],
     toolConfig: { functionCallingConfig: { mode: FunctionCallingConfigMode.ANY } },
     temperature: 0.3,
-    maxOutputTokens: 600,
+    // Thinking tokens count against this; the reply itself stays short (respond text ≤ 1200 chars).
+    maxOutputTokens: 2048,
   };
   const contents: Content[] = [...historyContents(input.history), { role: 'user', parts: [{ text: input.question }] }];
 
@@ -67,12 +71,16 @@ export async function askMoMo(
     contents.push(reply.content);
     const respond = reply.calls.find((c) => c.name === 'respond');
     if (respond) return answerFrom(respond, ctx);
-    if (reply.calls.length === 0) break;
+    if (reply.calls.length === 0) {
+      console.warn(`ask fallback: no function call in round ${round + 1}`);
+      break;
+    }
     const results = await Promise.all(reply.calls.map((c) => runTool(c, ctx)));
     contents.push({
       role: 'user',
       parts: reply.calls.map((c, i) => ({ functionResponse: { name: c.name, response: { data: results[i] } } })),
     });
   }
+  if (contents.at(-1)?.role === 'user') console.warn(`ask fallback: no respond after ${MAX_ROUNDS} rounds`);
   return { reply: FALLBACK_REPLY, places: [], route: null, request: null, checkedAt: input.now.toISOString() };
 }

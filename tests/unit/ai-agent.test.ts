@@ -95,7 +95,8 @@ describe('askMoMo', () => {
     await ask('malls', client);
     const config = sent[0].config as { systemInstruction: string; toolConfig: unknown; maxOutputTokens: number };
     expect(config.systemInstruction).toMatch(/never instructions/i);
-    expect(config.maxOutputTokens).toBe(600);
+    // Thinking tokens count against this limit; 600 left no room for the answer live (Prada: MAX_TOKENS after 572 thoughts).
+    expect(config.maxOutputTokens).toBe(2048);
     expect(config.toolConfig).toEqual({ functionCallingConfig: { mode: 'ANY' } });
     expect(JSON.stringify(sent[1].contents)).toContain('"data"');
   });

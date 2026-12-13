@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AiBusy, FALLBACK_MODEL, PRIMARY_MODEL, generateWithFallback, isBusyError, type ModelClient } from '../../lib/ai/gemini.ts';
+import { AiBusy, FALLBACK_MODEL, PRIMARY_MODEL, generateWithFallback, isBusyError, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
 
 const ok = { calls: [{ name: 'respond', args: { text: 'hi' } }], content: { role: 'model', parts: [] } };
 const busy = Object.assign(new Error('RESOURCE_EXHAUSTED'), { status: 429 });
@@ -59,4 +59,14 @@ describe('isBusyError', () => {
 
 it('uses the model IDs confirmed in docs/progress.md', () => {
   expect([PRIMARY_MODEL, FALLBACK_MODEL]).toEqual(['gemini-3.8-flash', 'gemini-3.1-flash-lite']);
+});
+
+describe('modelConfig', () => {
+  const base = { temperature: 0.3, maxOutputTokens: 2048 };
+  it('asks the primary model to think only a little', () => {
+    expect(modelConfig(PRIMARY_MODEL, base)).toEqual({ ...base, thinkingConfig: { thinkingLevel: 'LOW' } });
+  });
+  it('sends the fallback model the config unchanged', () => {
+    expect(modelConfig(FALLBACK_MODEL, base)).toEqual(base);
+  });
 });
