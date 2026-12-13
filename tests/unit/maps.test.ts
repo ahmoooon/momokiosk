@@ -3,7 +3,8 @@ import nearby from '../fixtures/maps/nearby.json' with { type: 'json' };
 import routeTransit from '../fixtures/maps/route-transit.json' with { type: 'json' };
 import routeWalk from '../fixtures/maps/route-walk.json' with { type: 'json' };
 import text from '../fixtures/maps/text.json' with { type: 'json' };
-import { searchRequest } from '../../lib/maps/categories.ts';
+import { FOOD_RADIUS_M, searchRequest } from '../../lib/maps/categories.ts';
+import { pickResults } from '../../lib/maps/search.ts';
 import { directionsUrl, mapsSearchUrl } from '../../lib/maps/directions-url.ts';
 import { hotelFrom } from '../../lib/maps/hotel.ts';
 import { haversineM, todayHours, toPlaceCard } from '../../lib/maps/place-card.ts';
@@ -47,15 +48,31 @@ describe('searchRequest', () => {
       includedTypes: ['subway_station', 'train_station', 'light_rail_station', 'bus_station'],
     });
   });
-  it('uses Text Search "mamak" for local food, biased to the hotel, with open now', () => {
+  it('uses Text Search "mamak" for local food, within 3 km of the hotel (docs/decisions.md), with open now', () => {
+    expect(FOOD_RADIUS_M).toBe(3000);
     const r = searchRequest({ cat: 'food', openNow: true, lang: 'en' }, H);
     expect(r.kind).toBe('text');
-    expect(r.body).toMatchObject({ textQuery: 'mamak', openNow: true, pageSize: 10, locationBias: { circle: { radius: 5000 } } });
+    expect(r.body).toMatchObject({ textQuery: 'mamak', openNow: true, pageSize: 10, locationBias: { circle: { radius: 3000 } } });
+    expect(r.maxDistanceM).toBe(3000);
   });
-  it('uses Text Search for typed text, which wins over a chip', () => {
+  it('uses Text Search for typed text, which wins over a chip, with no distance cut-off', () => {
     const r = searchRequest({ cat: 'malls', q: '  nasi lemak  ', openNow: false, lang: 'en' }, H);
-    expect(r).toMatchObject({ kind: 'text', body: { textQuery: 'nasi lemak' } });
+    expect(r).toMatchObject({ kind: 'text', body: { textQuery: 'nasi lemak' }, maxDistanceM: null });
+    expect(r.body).toMatchObject({ locationBias: { circle: { radius: 5000 } } });
     expect(r.body).not.toHaveProperty('openNow');
+  });
+});
+
+describe('pickResults', () => {
+  const card = (id: string, distanceM: number, openNow: boolean | null = true) =>
+    ({ ...toPlaceCard(T.mamak[0], H, NOW), id, distanceM, openNow });
+  it('drops places beyond the cut-off and sorts nearest first', () => {
+    const out = pickResults([card('far', 3001), card('b', 2999), card('a', 100)], { openNow: false, maxDistanceM: 3000 });
+    expect(out.map((p) => p.id)).toEqual(['a', 'b']);
+  });
+  it('keeps far places when there is no cut-off, and filters open now', () => {
+    const out = pickResults([card('far', 9000), card('shut', 50, false)], { openNow: true, maxDistanceM: null });
+    expect(out.map((p) => p.id)).toEqual(['far']);
   });
 });
 

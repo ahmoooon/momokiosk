@@ -75,3 +75,13 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 - Start screen (`/kiosk`) replaces the Welcome language grid and the dashboard: photo hero, KL clock, greeting by KL time, spinning check-in sticker, Check in / Check out slabs, a ticker of real upcoming events (tap to pause), service tiles, "Coming soon" sheets for unbuilt services, photo credits. Languages open from the top pill (16 languages, 2 columns). Grain only on the start screen.
 - Photos: six licensed Wikimedia Commons stand-ins in `public/photos/`, listed with author and licence in `lib/photos.ts`, the kiosk credits sheet and `/credits`. No AI-generated venue photos; the unlicensed bedroom photo from the mockup is not used.
 - Staff: the calm version (no grain, sticker, ticker or entrances): pill tabs, white tables with a butter header, small-shadow buttons.
+
+## Local food search radius (decided 2026-12-13, open to change)
+
+**Decision:** the **Local food** results on Discover KL, and Ask MoMo's food searches, show only places **within 3 km of MoMo's**. Decided by the project lead for now; to be confirmed or changed after review.
+
+- **Why:** without a limit, Google sometimes returned mamak places across all of KL, so the map zoomed far out and the nearest good options were hard to see. 3 km is about a 35–40 minute walk or a short Grab ride.
+- **Before:** Google was asked to *prefer* places within 5 km but could return farther ones.
+- **What still reaches farther:** typed searches (e.g. "nasi lemak") prefer 5 km with no cut-off; Malls, Cafés, Sights and Public transport stay within 5 km; Airports within 60 km.
+- **Trade-off:** fewer results on a quiet night or with **Open now** ticked (it may show fewer than 10, or "Nothing found nearby"). A larger radius gives more choice but a wider, less useful map.
+- **How to change it:** one number, `FOOD_RADIUS_M` in `lib/maps/categories.ts` (in metres; 3000 today). The unit test in `tests/unit/maps.test.ts` pins it, so change both. Options worth considering: 2 km (walkable only), 3 km (current), 5 km (matches the other categories).

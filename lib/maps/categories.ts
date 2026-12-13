@@ -11,6 +11,8 @@ export function isCategory(x: unknown): x is Category {
 
 const MAX_RESULTS = 10;
 const RADIUS_M = 5000;
+/** Local food stays within 3 km of MoMo's (docs/decisions.md, "Local food search radius"). */
+export const FOOD_RADIUS_M = 3000;
 
 /** Nearby Search types per chip; local food uses Text Search instead (the brief's "mamak"). */
 const NEARBY: Record<Exclude<Category, 'food'>, { types: string[]; radius: number }> = {
@@ -23,7 +25,8 @@ const NEARBY: Record<Exclude<Category, 'food'>, { types: string[]; radius: numbe
 const FOOD_QUERY = 'mamak';
 
 export type SearchInput = { cat?: Category; q?: string; openNow: boolean; lang: string };
-export type SearchRequest = { kind: 'nearby' | 'text'; body: Record<string, unknown> };
+/** maxDistanceM: drop results farther than this (Text Search can only prefer an area, not limit to it). */
+export type SearchRequest = { kind: 'nearby' | 'text'; body: Record<string, unknown>; maxDistanceM: number | null };
 
 /** Typed text wins over the chip. Nearby can't filter open-now, so the caller filters the results. */
 export function searchRequest(input: SearchInput, h: Hotel): SearchRequest {
@@ -31,14 +34,16 @@ export function searchRequest(input: SearchInput, h: Hotel): SearchRequest {
   const q = input.q?.trim();
   const cat = input.cat ?? DEFAULT_CATEGORY;
   if (q || cat === 'food') {
+    const radius = q ? RADIUS_M : FOOD_RADIUS_M;
     return {
       kind: 'text',
+      maxDistanceM: q ? null : FOOD_RADIUS_M,
       body: {
         textQuery: q || FOOD_QUERY,
         pageSize: MAX_RESULTS,
         languageCode: input.lang,
         regionCode: 'MY',
-        locationBias: { circle: { center, radius: RADIUS_M } },
+        locationBias: { circle: { center, radius } },
         ...(input.openNow ? { openNow: true } : {}),
       },
     };
@@ -46,6 +51,7 @@ export function searchRequest(input: SearchInput, h: Hotel): SearchRequest {
   const n = NEARBY[cat];
   return {
     kind: 'nearby',
+    maxDistanceM: null,
     body: {
       includedTypes: n.types,
       maxResultCount: MAX_RESULTS,
