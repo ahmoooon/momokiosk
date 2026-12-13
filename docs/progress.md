@@ -148,3 +148,18 @@ Manual test list: `docs/milestones/v4-test-list.md`.
   - Prada: `finish=MAX_TOKENS` after 572 thinking tokens with `maxOutputTokens` 600, so no function call: the cause of the fallback reply.
 - Fix: `thinkingLevel: LOW` for `gemini-3.8-flash` only (`modelConfig`), and `maxOutputTokens` 2048. Not yet re-run live.
 - Concerns: replies take about a minute; the primary model's free quota ran out after about 10 calls in a few minutes.
+
+## M4 final live run (2026-12-13): 5 of 5 pass
+
+| Question | Time | Answer |
+|---|---|---|
+| Nearest mamak open now | 33 s | 5 open places, nearest Restoran Kudu Abdul 55 m |
+| Malls with Prada | 7 s | Suria KLCC, Pavilion, The Exchange TRX (3 cards) |
+| KLIA at 5 am | 12 s | Drive route 54 min; mentions public transport and the Rides screen |
+| Two towels | 8 s | Draft: towels × 2, confirm on screen |
+| Nearest chicken rice | 7 s | The Chicken Rice Shop, Quill City Mall, 403 m (5 cards) |
+
+- Only the first call reached `gemini-3.8-flash` (LOW thinking: 38 thought tokens, against 138 before). Every later call got
+  429 "exceeded your current quota" on the primary twice, then `gemini-3.1-flash-lite` answered.
+- So the free primary quota is very small; in practice the fallback model answers most questions. Each question also spends
+  two refused primary calls and a 1.5 s wait before falling back.
