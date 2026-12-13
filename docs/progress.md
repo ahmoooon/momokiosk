@@ -5,7 +5,7 @@
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
 | M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
-| M4 Ask MoMo AI | started 2026-12-13: model IDs confirmed; design in progress |
+| M4 Ask MoMo AI | built on branch `m4-ask` (2026-12-13), all checks green; live test blocked: Gemini key's project has no free-tier access (402 prepay credits depleted) |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
 | M7 Languages | not started |
@@ -128,3 +128,13 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Primary, Gemini 3.8 Flash: `gemini-3.8-flash` (stable). Fallback, Gemini 3.1 Flash-Lite: `gemini-3.1-flash-lite` (stable). Not to be confused with `gemini-3.1-flash-lite-preview`, which is shut down.
 - Checked with our key (model metadata only, no generation): both return 200, support `generateContent`, 1,048,576 input / 65,536 output tokens.
 - Free-tier rate limits for these two models are not on the public rate-limits page; they are shown per project in AI Studio.
+
+## M4 live run (2026-12-13): blocked
+
+- Branch `m4-ask`: lint, typecheck, 166 unit tests, 149 Playwright tests (Gemini and Maps faked), build and check-bundle all pass.
+- Live run of the 5 test questions on `gemini-3.8-flash`, once each: all 5 failed before any answer. Google returned
+  `402 RESOURCE_EXHAUSTED: Your prepayment credits are depleted` for the first call each time. The key belongs to an AI Studio
+  project on prepaid billing, not the free tier. Stop condition 4; not merged or deployed.
+- No retry or fallback calls were made (402 is not treated as "busy"), so the run made 5 Gemini calls in total.
+- Guests currently see the generic server error for this case (with the "Search the map instead" link). Possible follow-up:
+  answer 402 as `ai_busy` too.
