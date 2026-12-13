@@ -18,6 +18,7 @@
     "check-realtime": "node --env-file-if-exists=.env.local scripts/check-realtime.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "@supabase/supabase-js": "^2.120.0",
     "@vis.gl/react-google-maps": "^1.10.2",
     "@zxing/browser": "^0.2.1",
