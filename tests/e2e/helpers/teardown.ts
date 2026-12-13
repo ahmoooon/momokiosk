@@ -12,6 +12,8 @@ export default async function teardown(): Promise<void> {
   if (ev.error) throw new Error(`teardown events failed: ${ev.error.code}`);
   await deleteTestOrders();
   await deleteTestMenuItems();
+  const tc = await db.from('translations_cache').delete().like('locale', 'fake:%');
+  if (tc.error) throw new Error(`teardown translations failed: ${tc.error.code}`);
   const malls = await db.from('mall_directories').delete().like('place_id', 'e2e-%');
   if (malls.error) throw new Error(`teardown mall directories failed: ${malls.error.code}`);
 }

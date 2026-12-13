@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
 import { PlaygroundBack, ReminderAction } from '@/components/kiosk/playground/ReminderAction';
@@ -7,7 +7,9 @@ import Image from 'next/image';
 import { PHOTOS } from '@/lib/photos';
 import { QrCode } from '@/components/ui/QrCode';
 import { getEvent } from '@/lib/db/events';
+import { localiseEvents } from '@/lib/i18n/content-server';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
+import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
 import { isEventEnded } from '@/lib/rules/events';
 import { KioskPage } from '@/components/kiosk/KioskPage';
@@ -16,7 +18,8 @@ import { NavLink } from '@/components/kiosk/NavLink';
 /** One Playground event: details, "Remind me", and registration by QR (M2 spec §6.3). */
 export default async function PlaygroundEventPage({ params }: PageProps<'/kiosk/playground/[id]'>) {
   const { id } = await params;
-  const [t, format, event] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), getEvent(id)]);
+  const [t, format, found, l] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), getEvent(id), getLocale()]);
+  const event = found ? (await localiseEvents([found], isLocale(l) ? l : DEFAULT_LOCALE))[0] : null;
 
   if (!event) {
     return (

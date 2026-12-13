@@ -4,14 +4,18 @@ import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
 import Image from 'next/image';
 import { PHOTOS } from '@/lib/photos';
+import { getLocale } from 'next-intl/server';
 import { listUpcomingEvents } from '@/lib/db/events';
+import { localiseEvents } from '@/lib/i18n/content-server';
+import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
 import { KioskPage } from '@/components/kiosk/KioskPage';
 
 /** The Playground: upcoming hotel events, soonest first (M2 spec §6.3). */
 export default async function PlaygroundPage() {
-  const [t, format, events] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), listUpcomingEvents(new Date())]);
+  const [t, format, raw, l] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), listUpcomingEvents(new Date()), getLocale()]);
+  const events = await localiseEvents(raw, isLocale(l) ? l : DEFAULT_LOCALE);
 
   return (
     <KioskPage>

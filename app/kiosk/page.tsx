@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations } from 'next-intl/server';
+import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 import type { CSSProperties, ReactNode } from 'react';
 import { KioskPage } from '@/components/kiosk/KioskPage';
@@ -10,7 +10,9 @@ import { Ticker } from '@/components/kiosk/start/Ticker';
 import styles from '@/components/kiosk/start/start.module.css';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { listUpcomingEvents } from '@/lib/db/events';
+import { localiseEvents } from '@/lib/i18n/content-server';
 import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
+import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales';
 import { eventChip } from '@/lib/kiosk/event-chip';
 import { greetingFor } from '@/lib/kiosk/greeting';
 import { PHOTOS, PHOTO_LIST, type Photo } from '@/lib/photos';
@@ -101,7 +103,8 @@ export default async function StartScreen() {
   const s = await getTranslations('kiosk.start');
   const format = await getFormatter();
   const now = new Date();
-  const events = await listUpcomingEvents(now);
+  const l = await getLocale();
+  const events = await localiseEvents(await listUpcomingEvents(now), isLocale(l) ? l : DEFAULT_LOCALE);
   const chip = eventChip(events, now);
   const when = (iso: string) => format.dateTime(new Date(iso), EVENT_TIME_FORMAT);
   const chipText = chip

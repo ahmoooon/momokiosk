@@ -78,7 +78,7 @@ export function MenuItemCard({
   onAdd,
   onSet,
 }: {
-  item: MenuItem;
+  item: MenuItem & { nameEn?: string };
   quantity: number;
   canAdd: boolean;
   onAdd: (button: HTMLElement) => void;
@@ -148,7 +148,15 @@ export function MenuItemCard({
       <Picture item={item} />
       <div className="flex min-w-0 flex-1 flex-col gap-1.5 py-1">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-display text-kiosk-body font-extrabold">{item.name}</h3>
+          <h3 className="font-display text-kiosk-body font-extrabold">
+            {item.name}
+            {/* The counter and receipts use the English name (M7 spec §5.2). */}
+            {item.nameEn && item.nameEn !== item.name ? (
+              <span lang="en" data-testid="name-en" className="block text-kiosk-small font-semibold text-ink-muted">
+                {item.nameEn}
+              </span>
+            ) : null}
+          </h3>
           {item.vegetarian ? (
             <span className="rounded-full border-2 border-ink bg-sage px-2.5 py-0.5 text-sm font-bold">{t('vegetarian')}</span>
           ) : null}
