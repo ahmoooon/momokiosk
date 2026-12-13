@@ -21,8 +21,8 @@ describe('isOpenAt (Kuala Lumpur time)', () => {
 });
 
 it('nextOpening gives the opening time as HH:MM', () => {
-  expect(nextOpening(hours, kl('2026-12-13T23:00'))).toBe('12:00');
-  expect(nextOpening({ opensAt: '03:00:00', closesAt: '03:01:00' }, kl('2026-12-13T10:00'))).toBe('03:00');
+  expect(nextOpening(hours)).toBe('12:00');
+  expect(nextOpening({ opensAt: '03:00:00', closesAt: '03:01:00' })).toBe('03:00');
 });
 
 describe('validateBasket', () => {

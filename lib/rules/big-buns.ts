@@ -21,7 +21,7 @@ export function isOpenAt(hours: BigBunsHours, now: Date): boolean {
 }
 
 /** Opening time to show while closed (Big Buns opens at the same time every day). */
-export function nextOpening(hours: BigBunsHours, _now: Date): string {
+export function nextOpening(hours: BigBunsHours): string {
   return hhmm(hours.opensAt);
 }
 
