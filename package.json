@@ -17,7 +17,8 @@
     "check-bundle": "node --env-file-if-exists=.env.local scripts/check-bundle.ts",
     "check-realtime": "node --env-file-if-exists=.env.local scripts/check-realtime.ts",
     "import-malls": "node --env-file-if-exists=.env.local scripts/import-malls.ts",
-    "check-messages": "node scripts/check-messages.ts"
+    "check-messages": "node scripts/check-messages.ts",
+    "translate": "node --env-file-if-exists=.env.local scripts/translate.ts"
   },
   "dependencies": {
     "@google/genai": "^3.9.0",
