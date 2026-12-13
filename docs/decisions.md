@@ -110,3 +110,12 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 - **Re-import limits.** At most one Re-import per mall every 2 minutes; 15 s fetch timeout; the request names itself "MoMoAccessDemo".
 - **Google cost per action.** Malls list: one Text Search per page. Brand search: one Text Search (Pro, for `containingPlaces`) plus at most 5 tiny place lookups for mall names. Mall page: one Place Details, one drive route, up to 5 photos. All through the existing per-device limit (60/min) and maps-unavailable handling.
 - **Google down.** Brand search still shows directory listings with "Google Maps is unavailable right now, so these are directory listings only"; the mall list shows a Google Maps QR code.
+
+## M7 Languages (2026-12-14)
+
+- **16 languages, one cookie.** English plus ms, zh-Hans, zh-Hant, ja, ko, th, id, ar, fr, de, es, ta, hi, vi, ru. The choice lives in the `NEXT_LOCALE` cookie (no language in the URL). An unknown value means English. Missing keys fall back to English key by key.
+- **Who wrote the translations (user's choice: free and fast).** Claude wrote all 15 files directly. `npm run check-messages` checks every file against English: same keys, same `{placeholders}`, valid plural and select forms for the language. Later changes to English go through `npm run translate` (Gemini free tier, changed strings only, validated, at most one request every 5 s).
+- **Staff pages stay English.** `staff.*` keys are English-only and the validator rejects them in other files.
+- **Menu and events (staff-entered text).** Shown in the guest's language by: (1) the translation cache, if the English text is unchanged (sha256 match); (2) the bundled translation in `messages/content/<locale>.json` for the seed menu, promo, photo credit and sample events; (3) one batched call to the backup Gemini model, 4 s limit, at most 10 calls per 10 minutes for the whole demo. If none answers in time, English is shown and a late answer still fills the cache. Dish names show the English name underneath; brand names stay English.
+- **Right to left.** Arabic sets `<html dir="rtl">`; layouts use start/end spacing. Bare prices, fares and booking IDs sit in `dir="ltr"`; a currency inside an Arabic sentence is left to the browser's bidi rules.
+- **Long text.** Start-screen tiles and check-in/out boxes must fit in every language on the iPad (tested). Where one word could not fit, the tile uses a shorter word in that language only: Tamil "உதவி" (Help) and "பயணம்" (Trips), Russian "Поездки" (Trips), and a shorter Tamil check-in/out hint.

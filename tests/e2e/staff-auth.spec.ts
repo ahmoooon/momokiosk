@@ -56,3 +56,15 @@ test('logging out ends the session', async ({ page }) => {
   await page.goto('/staff');
   await expect(page).toHaveURL(/\/staff\/login$/);
 });
+
+test('staff pages stay English and left to right whatever language the kiosk chose', async ({ page }) => {
+  await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ar', url: 'http://localhost:3000' }]);
+  await page.goto('/staff/login');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await loginAsStaff(page);
+  await page.goto('/staff');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  await expect(page.getByText(en.common.status.pending).or(page.getByRole('heading')).first()).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(/[؀-ۿ]/);
+});

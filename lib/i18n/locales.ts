@@ -43,3 +43,6 @@ export function mergeMessages(base: object, override: object): object {
   }
   return out;
 }
+
+/** Set by proxy.ts on /staff requests: staff pages are English-only. */
+export const STAFF_SURFACE_HEADER = 'x-momo-staff';
