@@ -248,5 +248,127 @@
     }
    ]
   }
+ ],
+ "e2e many malls": [
+  {
+   "id": "e2e-store-many-1",
+   "displayName": {
+    "text": "E2E Many Malls Shop 1"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.1519999999999997,
+    "longitude": 101.702
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-1"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-many-2",
+   "displayName": {
+    "text": "E2E Many Malls Shop 2"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.154,
+    "longitude": 101.70400000000001
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-2"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-many-3",
+   "displayName": {
+    "text": "E2E Many Malls Shop 3"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.1559999999999997,
+    "longitude": 101.706
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-3"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-many-4",
+   "displayName": {
+    "text": "E2E Many Malls Shop 4"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.158,
+    "longitude": 101.708
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-4"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-many-5",
+   "displayName": {
+    "text": "E2E Many Malls Shop 5"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.1599999999999997,
+    "longitude": 101.71000000000001
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-5"
+    }
+   ]
+  },
+  {
+   "id": "e2e-store-many-6",
+   "displayName": {
+    "text": "E2E Many Malls Shop 6"
+   },
+   "formattedAddress": "Kuala Lumpur",
+   "location": {
+    "latitude": 3.162,
+    "longitude": 101.712
+   },
+   "primaryType": "store",
+   "primaryTypeDisplayName": {
+    "text": "Store"
+   },
+   "containingPlaces": [
+    {
+     "id": "e2e-mall-many-6"
+    }
+   ]
+  }
  ]
 }

@@ -6,8 +6,8 @@
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
 | M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
 | M4 Ask MoMo AI | deployed 2026-12-13 (d6f7299); test list `docs/milestones/M4-test-list.md`; hotel facts to fill in |
-| M5 Big Buns | not started |
-| M6 Malls | not started |
+| M5 Big Buns | deployed 2026-12-14 (6ae31c0, Add-to-basket fix); test list `docs/milestones/M5-test-list.md` |
+| M6 Malls | built 2026-12-14 on branch `m6-malls`; test list `docs/milestones/M6-test-list.md` |
 | M7 Languages | not started |
 | M8 Hardening | not started |
 | M9 Notifications | not started |

@@ -17,7 +17,7 @@ function StoreRow({ hit, group, q }: { hit: StoreHit; group: MallGroup | null; q
       <span className="text-kiosk-body leading-tight font-bold">{hit.name}</span>
       {hit.address ? <span className="text-kiosk-small">{hit.address}</span> : null}
       {!group && hit.distanceM !== null ? <span className="text-kiosk-small text-ink-muted">{t('straight', { distance: distance(hit.distanceM) })}</span> : null}
-      <SourceLabels hit={hit} mallName={group?.mall.name ?? null} hasDirectory={group?.mall.hasDirectory ?? true} />
+      <SourceLabels hit={hit} mallName={group?.mall.name || null} hasDirectory={group?.mall.hasDirectory ?? true} />
     </>
   );
   const row = 'flex flex-col gap-1.5 rounded-control bg-white p-4';
@@ -85,7 +85,7 @@ export function BrandResults({
                   <NavLink dir="forward" href={`/kiosk/malls/${enc(g.mall.id)}?q=${enc(q)}`} className="flex min-h-14 items-center gap-3">
                     <span className="grid size-9 flex-none place-items-center rounded-full bg-ink text-[16px] font-extrabold text-cream tabular-nums">{i + 1}</span>
                     <span className="flex min-w-0 flex-col">
-                      <span className="text-kiosk-body leading-tight font-extrabold underline-offset-4">{g.mall.name}</span>
+                      <span className="text-kiosk-body leading-tight font-extrabold underline-offset-4">{g.mall.name || t('unnamedMall')}</span>
                       {g.mall.distanceM !== null ? (
                         <span className="text-kiosk-small text-ink-muted">{t('straight', { distance: distance(g.mall.distanceM) })}</span>
                       ) : null}

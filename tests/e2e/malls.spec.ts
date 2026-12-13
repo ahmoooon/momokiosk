@@ -56,6 +56,17 @@ test('a brand across malls: grouped by mall, both sources labelled, stores in no
   await expect(page.getByText('Pradaxx')).toHaveCount(0);
 });
 
+test('a brand in more malls than we look up still names every group', async ({ page }) => {
+  await open(page, '/kiosk/discover?mode=malls');
+  await search(page, 'E2E Many Malls');
+  const groups = page.locator('[data-testid^="mall-group-e2e-mall-many-"]');
+  await expect(groups).toHaveCount(6);
+  for (const g of await groups.all()) {
+    await expect(g.getByRole('link').first()).toHaveText(/\S/);
+  }
+  await expect(page.getByText(m.unnamedMall)).toHaveCount(1);
+});
+
 test('Pavilion → Prada → store details → Take Me There', async ({ page }) => {
   await open(page, '/kiosk/discover?mode=malls');
   await cards(page).filter({ hasText: 'Pavilion Kuala Lumpur' }).click();

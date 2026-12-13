@@ -478,7 +478,8 @@
       "photoBy": "Photo: {author}",
       "mallUnavailable": "This mall's details are unavailable right now.",
       "storeUnavailable": "This store's details are unavailable right now.",
-      "mallPin": "Mall {n}: {name}"
+      "mallPin": "Mall {n}: {name}",
+      "unnamedMall": "Another mall (tap for its name)"
     }
   },
   "errors": {
