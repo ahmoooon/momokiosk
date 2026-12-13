@@ -25,6 +25,13 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
   cancelled: [],
 };
 
+/** Next statuses for an order: room orders skip "ready for pickup"; pickup orders must pass through it. */
+export function orderNextStatuses(status: OrderStatus, fulfilment: 'room' | 'pickup'): OrderStatus[] {
+  return ORDER_TRANSITIONS[status].filter((to) =>
+    fulfilment === 'room' ? to !== 'ready_for_pickup' : !(status === 'in_progress' && to === 'completed'),
+  );
+}
+
 export function canTransition<S extends string>(map: Record<S, readonly S[]>, from: S, to: S): boolean {
   return map[from]?.includes(to) ?? false;
 }
