@@ -79,7 +79,7 @@ Start screen: the Big Buns tile opens `/kiosk/big-buns` (no more "Coming soon" s
 ```
 ┌───────────────────────────────────────────────┐
 │ ⌂                                  English ▾  │
-│ Big Buns            ● Open now · 12:00–22:30  │
+│ Big Buns    ● Open now · 12:00–22:30  (🛍 3)  │
 │ ┌ Lunch: complimentary fries and a drink … ┐  │
 │ [Burgers][Toasties][Hotdogs][Pasta][Sides]…   │
 │ ┌─────┐ Classic Beef                   RM 25  │
@@ -92,6 +92,12 @@ Start screen: the Big Buns tile opens `/kiosk/big-buns` (no more "Coming soon" s
 │  3 items · RM 62                [ Review ▸ ]  │
 └───────────────────────────────────────────────┘
 ```
+- **Add to basket animation (user request 2026-12-13): the one from the approved v4 mockup** (`.superpowers/brainstorm/1877-1797059052/content/momo-v4.html`, `addItem`/`flyToBag`):
+  - The Add button confirms in place: it turns sage and its label swaps to "Added ✓", then after about a second it becomes the item's quantity stepper.
+  - A 30 px peach dot with an ink border flies from the button to the basket pill in 420 ms along an arc: X uses `cubic-bezier(.55,0,.8,.45)` and Y `cubic-bezier(.2,.75,.35,1)`, run as two nested WAAPI animations so the path bends. The dot scales 1 → 1.3 (at 45%) → 0.55 with its shadow growing from `0 2px 4px` to `0 24px 32px` and back, on `cubic-bezier(.32,.72,0,1)`.
+  - When the dot lands, the basket pill (butter, ink border, bag icon and count, top right beside the language pill) appears from scale .6 if it was hidden, the count swaps, and the pill pops (scale 1.1 at 40%, 300 ms, the `back` curve).
+  - Reduced motion: no flight and no pop; the count updates at once. Steppers (+/−) don't fly; only Add does.
+  - Tapping the basket pill opens Review, as does the bottom bar.
 - Category chips scroll to their section. Sold-out items show "Sold out" and no Add button. Counter-only items show "Order at the Big Buns counter (ID may be required)".
 - Closed: the status reads "Closed · opens 12:00", Add buttons stay but Review says "Big Buns is closed. Ordering opens at 12:00." Browsing always works.
 - Review: lines with steppers and remove, total, the price note, then two choices:
