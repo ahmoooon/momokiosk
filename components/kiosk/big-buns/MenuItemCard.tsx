@@ -166,7 +166,9 @@ export function MenuItemCard({
         {item.photoCredit ? <p className="mt-auto text-xs text-ink-muted">{item.photoCredit}</p> : null}
       </div>
       <div className="flex shrink-0 flex-col items-end justify-between gap-3 py-1">
-        <p className="font-display text-kiosk-body font-extrabold tabular-nums">{t('price', { amount: format.number(item.priceMyr, MONEY_FORMAT) })}</p>
+        <p className="font-display text-kiosk-body font-extrabold tabular-nums">
+          <span dir="ltr">{t('price', { amount: format.number(item.priceMyr, MONEY_FORMAT) })}</span>
+        </p>
         {action}
       </div>
     </li>

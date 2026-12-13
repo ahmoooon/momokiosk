@@ -33,7 +33,12 @@ function RideCard({ mode, title, place, hotel }: { mode: Extract<RouteMode, 'dri
             <p className="text-kiosk-title font-bold tabular-nums">{duration(r.durationS)}</p>
             <p className="text-kiosk-small tabular-nums">
               {distance(r.distanceM)}
-              {mode === 'transit' ? ` · ${tr('fare')}: ${r.fare ?? tr('fareUnavailable')}` : null}
+              {mode === 'transit' ? (
+                <>
+                  {` · ${tr('fare')}: `}
+                  {r.fare ? <span dir="ltr">{r.fare}</span> : tr('fareUnavailable')}
+                </>
+              ) : null}
             </p>
             {mode === 'transit' && r.departure ? <p className="text-kiosk-small">{t('nextDeparture', { time: r.departure })}</p> : null}
             <NavLink

@@ -40,7 +40,9 @@ export function StayDetails({ stay, onConfirm, onNotMe }: { stay: StaySummary; o
         </div>
         <div>
           <dt className={small}>{t('bookingId')}</dt>
-          <dd className="font-mono text-kiosk-body font-bold">{stay.bookingId}</dd>
+          <dd className="font-mono text-kiosk-body font-bold">
+            <span dir="ltr">{stay.bookingId}</span>
+          </dd>
         </div>
       </dl>
       <div className="grid grid-cols-[1fr_1.6fr] gap-3">

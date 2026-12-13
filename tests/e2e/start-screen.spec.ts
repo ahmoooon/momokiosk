@@ -12,7 +12,8 @@ async function open(page: Page) {
 }
 
 async function chooseLanguage(page: Page, name: string) {
-  await page.getByRole('button', { name: en.common.language }).click();
+  // Found by role, not label: the label is in whichever language is showing.
+  await page.locator('button[aria-haspopup="menu"]').first().click();
   await page.getByRole('menuitemradio', { name }).click();
 }
 

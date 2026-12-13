@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LoadingState } from '@/components/ui/LoadingState';
 import type { ApiErrorCode } from '@/lib/api-errors';
@@ -24,7 +24,7 @@ export function RouteSummary({ route }: { route: RouteView }) {
   const t = useTranslations('kiosk.route');
   const distance = useDistance();
   const duration = useDuration();
-  const item = (label: string, value: string) => (
+  const item = (label: string, value: ReactNode) => (
     <div className="flex flex-col">
       <dt className="text-kiosk-small text-ink-muted">{label}</dt>
       <dd className="text-kiosk-body font-bold tabular-nums">{value}</dd>
@@ -38,7 +38,7 @@ export function RouteSummary({ route }: { route: RouteView }) {
         <>
           {route.departure ? item(t('leave'), route.departure) : null}
           {route.arrival ? item(t('arrive'), route.arrival) : null}
-          {item(t('fare'), route.fare ?? t('fareUnavailable'))}
+          {item(t('fare'), route.fare ? <span dir="ltr">{route.fare}</span> : t('fareUnavailable'))}
         </>
       ) : null}
     </dl>

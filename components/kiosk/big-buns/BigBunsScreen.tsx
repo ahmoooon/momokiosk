@@ -253,7 +253,7 @@ export function BigBunsScreen({ menu, settings, openAtRender }: { menu: MenuItem
         <section className="flex flex-col gap-6">
           <p className="flex items-baseline justify-between gap-4 text-kiosk-title font-semibold">
             <span>{t('total')}</span>
-            <span className="tabular-nums">{t('price', { amount: format.number(total, MONEY_FORMAT) })}</span>
+            <span dir="ltr" className="tabular-nums">{t('price', { amount: format.number(total, MONEY_FORMAT) })}</span>
           </p>
           {placing ? (
             <p role="status" className="text-kiosk-body font-semibold">

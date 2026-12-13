@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 const en = JSON.parse(readFileSync('messages/en.json', 'utf8'));
+const ar = JSON.parse(readFileSync('messages/ar.json', 'utf8'));
 
 /** Server HTML is visible before React hydrates; fake time only once the shell's timers exist. */
 async function waitForShell(page: import('@playwright/test').Page) {
@@ -17,7 +18,8 @@ test('choosing Arabic from the language menu switches to right-to-left, and back
   await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
   await waitForShell(page);
 
-  await page.getByRole('button', { name: en.common.language }).click();
+  // The pill's label is now in Arabic.
+  await page.getByRole('button', { name: ar.common.language }).click();
   await page.getByRole('menuitemradio', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

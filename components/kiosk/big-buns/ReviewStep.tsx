@@ -36,7 +36,7 @@ export function ReviewStep({
 }) {
   const t = useTranslations('kiosk.bigBuns');
   const format = useFormatter();
-  const money = (n: number) => t('price', { amount: format.number(n, MONEY_FORMAT) });
+  const money = (n: number) => <span dir="ltr">{t('price', { amount: format.number(n, MONEY_FORMAT) })}</span>;
   const lines = basket.lines.filter((l) => items.has(l.itemId));
 
   return (

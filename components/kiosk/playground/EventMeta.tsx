@@ -12,7 +12,7 @@ const AVAILABILITY_TONES: Record<EventAvailability, BadgeTone> = {
 /** "Free" or "MYR 45.00": a zero or missing fee is free. */
 export function FeeText({ fee }: { fee: number | null }) {
   const t = useTranslations('kiosk.playground');
-  return <span className="font-semibold tabular-nums">{fee ? t('fee', { amount: fee.toFixed(2) }) : t('free')}</span>;
+  return <span dir={fee ? 'ltr' : undefined} className="font-semibold tabular-nums">{fee ? t('fee', { amount: fee.toFixed(2) }) : t('free')}</span>;
 }
 
 export function AvailabilityBadge({ availability }: { availability: EventAvailability }) {

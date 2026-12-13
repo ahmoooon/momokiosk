@@ -140,7 +140,7 @@ export default function CheckOutPage() {
                 </ul>
                 <p className="flex justify-between gap-4 py-3 text-kiosk-body font-semibold">
                   <span>{t('kiosk.checkout.balance')}</span>
-                  <span data-testid="balance" className="tabular-nums">
+                  <span data-testid="balance" dir="ltr" className="tabular-nums">
                     {t('kiosk.checkout.amount', { amount: money(state.summary.balanceMyr) })}
                   </span>
                 </p>

@@ -182,7 +182,7 @@
   flex-direction: column;
   justify-content: flex-end;
   height: clamp(186px, 22.7vw, 250px);
-  padding: 24px 26px;
+  padding: 20px 26px;
   overflow: hidden;
   border-radius: var(--radius-slab);
   color: var(--color-ink);
@@ -195,7 +195,7 @@
 .slab p {
   margin: 8px 0 0;
   max-width: 15em;
-  font-size: clamp(1.0625rem, 2.2vw, 1.5rem);
+  font-size: clamp(1rem, 2vw, 1.5rem);
   line-height: 1.25;
 }
 .checkIn {
@@ -408,6 +408,12 @@
 }
 .icon {
   justify-content: space-between;
+}
+/* Small icon tiles: a slightly smaller title so one long word (Транспорт, Transportasi)
+   still fits; hyphenate where the browser can. */
+.icon .tileTitle {
+  font-size: clamp(0.9375rem, 2vw, 1.75rem);
+  hyphens: auto;
 }
 .icon svg {
   width: clamp(40px, 5.8vw, 60px);
