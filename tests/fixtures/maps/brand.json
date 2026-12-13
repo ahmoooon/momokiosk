@@ -30,7 +30,7 @@
    "userRatingCount": 210,
    "photos": [
     {
-     "name": "places/e2e-store-prada-pav/photos/p1",
+     "name": "places/e2e-store-prada-pav/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -75,7 +75,7 @@
    "userRatingCount": 210,
    "photos": [
     {
-     "name": "places/e2e-store-pradabeauty-pav/photos/p1",
+     "name": "places/e2e-store-pradabeauty-pav/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -120,7 +120,7 @@
    "userRatingCount": 210,
    "photos": [
     {
-     "name": "places/e2e-store-prada-trx/photos/p1",
+     "name": "places/e2e-store-prada-trx/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -165,7 +165,7 @@
    "userRatingCount": 210,
    "photos": [
     {
-     "name": "places/e2e-store-prada-klcc/photos/p1",
+     "name": "places/e2e-store-prada-klcc/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -239,7 +239,7 @@
    "userRatingCount": 210,
    "photos": [
     {
-     "name": "places/e2e-store-pradaxx/photos/p1",
+     "name": "places/e2e-store-pradaxx/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"

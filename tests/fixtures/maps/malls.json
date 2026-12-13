@@ -113,7 +113,7 @@
    "userRatingCount": 5000,
    "photos": [
     {
-     "name": "places/e2e-mall-pavilion/photos/p1",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -121,7 +121,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p2",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-2",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -129,7 +129,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p3",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-3",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -137,7 +137,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p4",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-4",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -145,7 +145,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p5",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-5",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -153,7 +153,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p6",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-6",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -629,7 +629,7 @@
    "userRatingCount": 5000,
    "photos": [
     {
-     "name": "places/e2e-mall-pavilion/photos/p1",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-1",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -637,7 +637,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p2",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-2",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -645,7 +645,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p3",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-3",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -653,7 +653,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p4",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-4",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -661,7 +661,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p5",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-5",
      "authorAttributions": [
       {
        "displayName": "A Google user"
@@ -669,7 +669,7 @@
      ]
     },
     {
-     "name": "places/e2e-mall-pavilion/photos/p6",
+     "name": "places/e2e-mall-pavilion/photos/fake-photo-6",
      "authorAttributions": [
       {
        "displayName": "A Google user"

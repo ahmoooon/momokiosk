@@ -75,6 +75,9 @@ test('mall page and store page', async ({ request }) => {
   const mall = await (await get(request, `/api/malls/place?id=${TEST_MALL_ID}&lang=en`)).json();
   expect(mall.mall).toMatchObject({ id: TEST_MALL_ID, name: 'Pavilion Kuala Lumpur', website: 'https://www.pavilion-kl.com/' });
   expect(mall.mall.photos).toHaveLength(5);
+  // Each photo name is one the photo route serves (302 to the image).
+  const photo = await request.get(`/api/maps/photo?name=${encodeURIComponent(mall.mall.photos[0].name)}&w=720`, { maxRedirects: 0 });
+  expect(photo.status()).toBe(302);
   expect(mall.mall.weekHours).toHaveLength(7);
   expect(mall.road.distanceM).toBeGreaterThan(0);
   expect(mall.directory).toMatchObject({ sourceUrl: 'https://www.pavilion-kl.com/shop/', storeCount: 4 });

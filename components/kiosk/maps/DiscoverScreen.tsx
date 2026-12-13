@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { fieldClass } from '@/components/ui/Field';
 import { Button } from '@/components/ui/Button';
@@ -43,6 +44,7 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
   const t = useTranslations('kiosk.discover');
   const locale = useLocale();
   const errorText = useErrorText();
+  const router = useRouter();
   const [query, setQuery] = useState(initial);
   const [draft, setDraft] = useState(initial.q);
   const [fetched, setFetched] = useState<{ key: string; results: Results } | null>(null);
@@ -102,6 +104,8 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
       <CategoryChips
         value={query.q ? null : query.cat}
         onChange={(cat) => {
+          // Malls has its own mode (M6): malls within 20 km and brand search.
+          if (cat === 'malls') return router.push('/kiosk/discover?mode=malls');
           setDraft('');
           setQuery((s) => ({ ...s, cat, q: '' }));
         }}

@@ -36,12 +36,10 @@ test('the Discover KL tile opens the map on local food: numbered cards match num
 test('chips, open now and search: the URL follows and the list changes', async ({ page }) => {
   await open(page);
   await expect(cards(page).first()).toBeVisible();
-  await page.getByRole('radio', { name: d.chips.malls }).click();
-  await expect(page).toHaveURL(/cat=malls/);
-  await expect(cards(page)).toHaveCount(3);
-  // Nearest first: Quill City (420 m), then Sogo, then Suria KLCC.
-  await expect(cards(page).first()).toContainText('Quill City Mall');
-  await expect(cards(page).last()).toContainText('Suria KLCC');
+  await page.getByRole('radio', { name: d.chips.cafes }).click();
+  await expect(page).toHaveURL(/cat=cafes/);
+  await expect(cards(page)).toHaveCount(1);
+  await expect(cards(page).first()).toContainText('VCR');
 
   await page.getByRole('radio', { name: d.chips.food }).click();
   await expect(cards(page)).toHaveCount(4);
@@ -125,11 +123,18 @@ function countRequests(page: Page, path: string) {
   return urls;
 }
 
+test('the Malls chip opens malls mode (M6)', async ({ page }) => {
+  await open(page);
+  await page.getByRole('radio', { name: d.chips.malls }).click();
+  await expect(page).toHaveURL(/mode=malls/);
+  await expect(page.getByRole('heading', { name: en.kiosk.malls.title })).toBeVisible();
+});
+
 test('switching chips back and forth asks once per chip; the answer is kept', async ({ page }) => {
   const searches = countRequests(page, '/api/maps/search');
   await open(page);
   await expect(cards(page)).toHaveCount(4);
-  for (const chip of [d.chips.malls, d.chips.food, d.chips.malls, d.chips.food]) {
+  for (const chip of [d.chips.cafes, d.chips.food, d.chips.cafes, d.chips.food]) {
     await page.getByRole('radio', { name: chip }).click();
     await expect(cards(page).first()).toBeVisible();
   }

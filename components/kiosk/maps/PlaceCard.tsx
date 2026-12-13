@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import type { PlaceCard } from '@/lib/maps/place-card';
 import { NavLink } from '../NavLink';
 import { useDistance } from './format';
@@ -21,15 +22,35 @@ export function NoPhoto({ className = '' }: { className?: string }) {
   );
 }
 
-/** One numbered result (spec §5.2). Tapping opens Take Me There. */
-export function PlaceCardItem({ n, place, active, source }: { n: number; place: PlaceCard; active: boolean; source?: string }) {
+/**
+ * One numbered result (spec §5.2). Tapping opens Take Me There, or `href`
+ * (malls open their mall page). `distanceText` replaces "{distance} from
+ * MoMo's" and `extra` adds a line (malls: the directory badge).
+ */
+export function PlaceCardItem({
+  n,
+  place,
+  active,
+  source,
+  href,
+  distanceText,
+  extra,
+}: {
+  n: number;
+  place: PlaceCard;
+  active: boolean;
+  source?: string;
+  href?: string;
+  distanceText?: string;
+  extra?: ReactNode;
+}) {
   const t = useTranslations('kiosk.discover');
   const distance = useDistance();
   return (
     <li id={`place-${place.id}`} data-testid="place-card" data-active={active} className="scroll-mt-4">
       <NavLink
         dir="forward"
-        href={`/kiosk/discover/${encodeURIComponent(place.id)}?mode=walk`}
+        href={href ?? `/kiosk/discover/${encodeURIComponent(place.id)}?mode=walk`}
         className={`press press-tile flex min-h-28 gap-4 rounded-tile p-3 pe-5 text-start ${active ? 'bg-butter' : 'bg-white'}`}
       >
         <span className="relative size-24 flex-none overflow-hidden rounded-control border-3 border-ink">
@@ -47,7 +68,7 @@ export function PlaceCardItem({ n, place, active, source }: { n: number; place: 
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="text-kiosk-body leading-tight font-bold">{place.name}</span>
           <span className="text-kiosk-small text-ink-muted">
-            {[place.category, t('away', { distance: distance(place.distanceM) })].filter(Boolean).join(' · ')}
+            {[place.category, distanceText ?? t('away', { distance: distance(place.distanceM) })].filter(Boolean).join(' · ')}
           </span>
           <span className="truncate text-kiosk-small">{place.address}</span>
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-kiosk-small">
@@ -66,6 +87,7 @@ export function PlaceCardItem({ n, place, active, source }: { n: number; place: 
               </span>
             ) : null}
           </span>
+          {extra}
           {source ? (
             <span data-testid="place-source" className="text-[13px] text-ink-muted">
               {source}
