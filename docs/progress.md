@@ -5,7 +5,7 @@
 | M1 Core stay | done (2026-12-11), awaiting iPad test |
 | M2 In-stay | done (2026-12-12), awaiting iPad test |
 | M3 City | built 2026-12-13 on branch `m3-city`, all tests green; awaiting deploy and iPad test (`docs/milestones/M3-test-list.md`) |
-| M4 Ask MoMo AI | built on branch `m4-ask` (2026-12-13), all checks green; live test blocked: Gemini key's project has no free-tier access (402 prepay credits depleted) |
+| M4 Ask MoMo AI | deployed 2026-12-13 (d6f7299); test list `docs/milestones/M4-test-list.md`; hotel facts to fill in |
 | M5 Big Buns | not started |
 | M6 Malls | not started |
 | M7 Languages | not started |
