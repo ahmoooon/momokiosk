@@ -6,7 +6,7 @@ The brief (`docs/implementation-prompt.md`) is the source of truth. Where it dif
 |---|---|---|---|
 | 1 | Check-in fallback: booking reference + surname (spec §03) | Fallback is **email + booking ID**; the main path is the booking QR code | Brief. Email + a random booking ID is much harder to guess than a surname; a room number never grants access. |
 | 2 | Big Buns food ordering "not required unless agreed" (spec §06) | Big Buns ordering is **in scope** (M5) | Brief M5. |
-| 3 | Offline demo mode (spec §07) | **No offline mode** | Brief / M8. The demo always runs online. |
+| 3 | Offline demo mode (spec §07) | **No offline mode** | Brief / M8. The demo always runs online. M8 adds only a "No connection" banner and Try again on every live call; nothing is cached for offline use. Hotspot backup: operating guide §3. |
 | 4 | WhatsApp and SMS notifications | **Telegram** replaces WhatsApp; **no SMS** | Brief (cost rule: everything runs at USD 0). |
 | 5 | — | In M1 the kiosk dashboard shows the later services as tiles marked **"Available soon"** | Accepted default during M1 design, so the final layout is visible from the first milestone. |
 | 6 | Venue photos: "labelled placeholder – awaiting approved photo" until real photos arrive | **Licensed stock photos** (Wikimedia Commons, CC0 / CC BY / CC BY-SA) stand in, with credits on the kiosk and at `/credits` | User-approved 2026-12-12: the placeholders made the app look empty. AI-generated venue photos stay banned. |

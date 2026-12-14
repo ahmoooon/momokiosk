@@ -194,3 +194,14 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Lint rule: no hard-coded text in kiosk components.
 - Arabic: right to left throughout; bare prices, fares and booking IDs isolated left to right. Start screen fits in all 16 languages on the iPad (shorter Tamil and Russian tile words). Staff pages now always English, even when the browser chose another language for the kiosk.
 - Verification: lint clean, typecheck clean, vitest 312/312, production build, bundle check clean (68 files). Playwright full run: 251/256 first time; the 5 failures were 4 older tests written before the Arabic file existed (they set Arabic then looked for English labels; fixed, 13/13 and 5/5) and the known playground "Full" flake from M6 (passes on its own).
+
+## M8 build (2026-12-15)
+
+- Error pages: kiosk (translated, Try again + Back to start), room page (translated) and staff (English). A test-only fault cookie, honoured only on the `MAPS_FAKE=1` test server, exercises them.
+- Outages: Try again added to Ask MoMo, Discover search, the malls list and mall brand search; mall and store pages now say "We couldn't connect" on a network failure. Offline banner in the kiosk shell. `outage.spec.ts` cuts the network on 12 live calls and checks the retry path succeeds.
+- Privacy: `privacy.spec.ts` (room A vs room B across session, requests, reminders, orders, room page, checkout bill; exact-token room pages; checked out elsewhere; no session). Behaviour was already correct; the tests pin it.
+- Idle: new test for idle in the middle of a signed-in Arabic visit (session ended, language back to English).
+- `/staff/device` (new Device tab): QR input camera/scanner/both for this iPad, sound test, full screen or the Guided Access hint.
+- Docs: `docs/operating-guide.md`, `docs/milestones/M8-test-list.md` (mapped to the 12 lines of spec §08), deviation 3 note, M8 decisions.
+- Verification: lint clean, typecheck clean, vitest 319/319, check-messages clean, production build, bundle check clean (72 files). Playwright full run 285/285 (11.2 min).
+
