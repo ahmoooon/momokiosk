@@ -44,7 +44,9 @@ async function requestTowelsAtKiosk(browser: Browser, stay: { email: string; boo
   await context.close();
 }
 
-const rowFor = (page: Page, roomNumber: string) => page.getByRole('row').filter({ hasText: roomNumber });
+// Match the room cell exactly: "202" also appears inside dates like 2026.
+const rowFor = (page: Page, roomNumber: string) =>
+  page.getByRole('row').filter({ has: page.getByRole('cell', { name: roomNumber, exact: true }) });
 
 async function openRequests(page: Page, filter?: string) {
   await page.goto(filter ? `/staff/requests?filter=${filter}` : '/staff/requests');

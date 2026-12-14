@@ -184,3 +184,13 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Verification: lint clean, typecheck clean, vitest 255/255, production build, bundle check clean (68 files). Playwright full run on the merged tree: 227/229, the 2 failures in untouched M5/playground specs under load (staff-orders live update 5 s timeout; playground "Full" matched a parallel test's event), both 12/12 when re-run; an earlier full run was 226/227 with a different load-timing failure (design-system settle time). Every M6 test passed in both runs. After the runs: no `e2e-` directories left, Pavilion 402 / TRX 346 intact.
 - Deployed 2026-12-14: production `dpl_EYK6XYhwiVrwGwgm2t3r31USpEfE` (694ee5a) READY. `/kiosk/discover?mode=malls` and the Pavilion mall page answer 200; `/staff/malls` redirects to the staff login.
 - Live smoke (one Text Search): `/api/malls/brand?q=prada&mall=<Pavilion>` → Google ok; "Prada Malaysia Kuala Lumpur Pavilion" inside Pavilion + directory "Prada", Lot 2.22.00 & 3.24.00, Level 2 & 3, Couture Pavilion; "Prada Beauty Pavilion Kuala Lumpur" inside + directory "Prada Beauty", Lot 3.01.01, Level 3, Fashion Avenue. Pavilion 2.2 km straight line from MoMo's.
+
+## M7 build (2026-12-14)
+
+- 15 translation files (`messages/<locale>.json`) for ms, zh-Hans, zh-Hant, ja, ko, th, id, ar, fr, de, es, ta, hi, vi, ru, written by Claude (deviation #14). `npm run check-messages`: every file 0 missing, 0 extra, 0 errors. Staff (`staff.*`) stays English.
+- Bundled translations of the published menu, promotion, photo credit and sample events in `messages/content/<locale>.json` (103 texts each; drink brand names kept in English).
+- Staff-entered menu and event text not covered by the bundle: one batched Gemini call (backup model), cached in `translations_cache` by text hash, 4 s limit, 10 calls per 10 minutes for the whole demo. Test runs store fake translations as `fake:<locale>` and teardown removes them.
+- `npm run translate` (Gemini, changed strings only) for later changes to English; `messages/.translate-state.json` marks today's files as current.
+- Lint rule: no hard-coded text in kiosk components.
+- Arabic: right to left throughout; bare prices, fares and booking IDs isolated left to right. Start screen fits in all 16 languages on the iPad (shorter Tamil and Russian tile words). Staff pages now always English, even when the browser chose another language for the kiosk.
+- Verification: lint clean, typecheck clean, vitest 312/312, production build, bundle check clean (68 files). Playwright full run: 251/256 first time; the 5 failures were 4 older tests written before the Arabic file existed (they set Arabic then looked for English labels; fixed, 13/13 and 5/5) and the known playground "Full" flake from M6 (passes on its own).

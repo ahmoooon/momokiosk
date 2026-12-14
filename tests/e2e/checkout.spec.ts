@@ -6,31 +6,33 @@ import { createTestReservation, getReservationStatus, releaseTestReservations } 
 test.afterEach(releaseTestReservations);
 
 const en = JSON.parse(readFileSync('messages/en.json', 'utf8'));
+const ar = JSON.parse(readFileSync('messages/ar.json', 'utf8'));
 const v = en.kiosk.verify;
 const co = en.kiosk.checkout;
 
-async function verifyForCheckout(page: Page, r: { email: string; bookingId: string }) {
+/** `m` is the message file for the language on screen (English unless a test sets the cookie). */
+async function verifyForCheckout(page: Page, r: { email: string; bookingId: string }, m = en) {
   await page.goto('/kiosk/check-out');
   await page.locator('[data-hydrated="true"]').waitFor();
-  await page.getByLabel(v.email).fill(r.email);
-  await page.getByLabel(v.bookingId).fill(r.bookingId);
-  await page.getByRole('button', { name: v.submit }).click();
+  await page.getByLabel(m.kiosk.verify.email).fill(r.email);
+  await page.getByLabel(m.kiosk.verify.bookingId).fill(r.bookingId);
+  await page.getByRole('button', { name: m.kiosk.verify.submit }).click();
 }
 
 test('check-out with a room charge: summary, demo payment, done, auto-return', async ({ page }) => {
   const r = await createTestReservation({ status: 'checked_in', arrivalOffset: -1, departureOffset: 1, roomCharge: 28 });
   await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ar', url: 'http://localhost:3000' }]);
   await page.clock.install();
-  await verifyForCheckout(page, r);
+  await verifyForCheckout(page, r, ar);
   await expect(page.getByTestId('room-number')).toHaveText(/^\d{3}$/);
   await expect(page.getByTestId('balance')).toContainText('28.00');
-  await expect(page.getByText(en.payment.demoBadge)).toBeVisible();
-  for (const name of Object.values(en.payment.methods) as string[]) {
+  await expect(page.getByText(ar.payment.demoBadge)).toBeVisible();
+  for (const name of Object.values(ar.payment.methods) as string[]) {
     const box = await page.locator('label').filter({ has: page.getByRole('radio', { name, exact: true }) }).boundingBox();
     expect(box?.height ?? 0, name).toBeGreaterThanOrEqual(56);
   }
-  await page.getByRole('button', { name: /^Pay/ }).click();
-  await expect(page.getByRole('heading', { name: co.doneTitle.replace('{firstName}', 'E2E') })).toBeVisible({ timeout: 10_000 });
+  await page.getByRole('button', { name: new RegExp(`^${ar.payment.pay.split(' ')[0]}`) }).click();
+  await expect(page.getByRole('heading', { name: ar.kiosk.checkout.doneTitle.replace('{firstName}', 'E2E') })).toBeVisible({ timeout: 10_000 });
   expect(await getReservationStatus(r.id)).toBe('checked_out');
 
   const res = await page.request.get('/api/kiosk/checkout');

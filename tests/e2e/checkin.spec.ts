@@ -5,6 +5,7 @@ import { createTestReservation, getReservationStatus, revokeAllSessionsFor, rele
 test.afterEach(releaseTestReservations);
 
 const en = JSON.parse(readFileSync('messages/en.json', 'utf8'));
+const ar = JSON.parse(readFileSync('messages/ar.json', 'utf8'));
 const v = en.kiosk.verify;
 const k = en.kiosk.keycard;
 const c = en.kiosk.checkin;
@@ -14,17 +15,18 @@ async function openCheckIn(page: Page) {
   await page.locator('[data-hydrated="true"]').waitFor();
 }
 
-async function manualLookup(page: Page, email: string, bookingId: string) {
-  await page.getByLabel(v.email).fill(email);
-  await page.getByLabel(v.bookingId).fill(bookingId);
-  await page.getByRole('button', { name: v.submit }).click();
+/** `m` is the message file for the language on screen (English unless a test sets the cookie). */
+async function manualLookup(page: Page, email: string, bookingId: string, m = en) {
+  await page.getByLabel(m.kiosk.verify.email).fill(email);
+  await page.getByLabel(m.kiosk.verify.bookingId).fill(bookingId);
+  await page.getByRole('button', { name: m.kiosk.verify.submit }).click();
 }
 
-async function toKeycard(page: Page, r: { email: string; bookingId: string }) {
+async function toKeycard(page: Page, r: { email: string; bookingId: string }, m = en) {
   await openCheckIn(page);
-  await manualLookup(page, r.email, r.bookingId);
-  await page.getByRole('button', { name: c.confirm }).click();
-  await expect(page.getByText(k.instruction)).toBeVisible();
+  await manualLookup(page, r.email, r.bookingId, m);
+  await page.getByRole('button', { name: m.kiosk.checkin.confirm }).click();
+  await expect(page.getByText(m.kiosk.keycard.instruction)).toBeVisible();
 }
 
 test('without a camera the manual form still works', async ({ page }) => {
@@ -136,9 +138,9 @@ test('the done screen returns to welcome by itself, in English', async ({ page }
   const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
   await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ar', url: 'http://localhost:3000' }]);
   await page.clock.install();
-  await toKeycard(page, r);
+  await toKeycard(page, r, ar);
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-  await page.getByRole('button', { name: k.simulate }).click();
+  await page.getByRole('button', { name: ar.kiosk.keycard.simulate }).click();
   await expect(page.getByTestId('room-number')).toBeVisible({ timeout: 10_000 });
   await page.clock.fastForward('00:11');
   await expect(page).toHaveURL(/\/kiosk$/);
