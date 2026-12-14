@@ -118,12 +118,30 @@
       "title": "호텔 서비스",
       "chooseItem": "무엇을 가져다 드릴까요?",
       "items": {
-        "towels": { "label": "새 수건", "hint": "목욕 수건과 손 수건" },
-        "water": { "label": "생수", "hint": "병에 든 물" },
-        "toiletries": { "label": "세면용품", "hint": "칫솔, 샴푸 등" },
-        "housekeeping": { "label": "객실 청소", "hint": "방 청소" },
-        "maintenance": { "label": "수리", "hint": "고장 난 것이 있어요" },
-        "other": { "label": "기타", "hint": "그 밖의 요청" }
+        "towels": {
+          "label": "새 수건",
+          "hint": "목욕 수건과 손 수건"
+        },
+        "water": {
+          "label": "생수",
+          "hint": "병에 든 물"
+        },
+        "toiletries": {
+          "label": "세면용품",
+          "hint": "칫솔, 샴푸 등"
+        },
+        "housekeeping": {
+          "label": "객실 청소",
+          "hint": "방 청소"
+        },
+        "maintenance": {
+          "label": "수리",
+          "hint": "고장 난 것이 있어요"
+        },
+        "other": {
+          "label": "기타",
+          "hint": "그 밖의 요청"
+        }
       },
       "quantityTitle": "몇 개가 필요하세요?",
       "quantityLabel": "수량",
@@ -463,7 +481,14 @@
       "storeUnavailable": "지금은 이 매장의 정보를 볼 수 없습니다.",
       "mallPin": "쇼핑몰 {n}: {name}",
       "unnamedMall": "다른 쇼핑몰 (탭하면 이름 표시)"
-    }
+    },
+    "errorPage": {
+      "title": "이 화면을 불러오지 못했습니다",
+      "body": "저희 쪽에 문제가 생겼습니다. 다시 시도하시거나 처음 화면으로 돌아가 주세요.",
+      "home": "처음으로",
+      "roomBody": "저희 쪽에 문제가 생겼습니다. 잠시 후 다시 시도해 주세요."
+    },
+    "offline": "연결이 없습니다. 연결이 복구될 때까지 일부 화면이 열리지 않습니다."
   },
   "errors": {
     "invalid_input": "입력한 내용에 문제가 있습니다. 확인 후 다시 시도하세요.",

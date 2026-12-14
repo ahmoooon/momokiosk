@@ -118,12 +118,30 @@
       "title": "Servicios del hotel",
       "chooseItem": "¿Qué te llevamos?",
       "items": {
-        "towels": { "label": "Toallas limpias", "hint": "Toallas de baño y de manos" },
-        "water": { "label": "Agua potable", "hint": "Agua embotellada" },
-        "toiletries": { "label": "Artículos de aseo", "hint": "Cepillo de dientes, champú y más" },
-        "housekeeping": { "label": "Limpieza", "hint": "Limpiar tu habitación" },
-        "maintenance": { "label": "Mantenimiento", "hint": "Algo está roto" },
-        "other": { "label": "Otro", "hint": "Cualquier otra petición" }
+        "towels": {
+          "label": "Toallas limpias",
+          "hint": "Toallas de baño y de manos"
+        },
+        "water": {
+          "label": "Agua potable",
+          "hint": "Agua embotellada"
+        },
+        "toiletries": {
+          "label": "Artículos de aseo",
+          "hint": "Cepillo de dientes, champú y más"
+        },
+        "housekeeping": {
+          "label": "Limpieza",
+          "hint": "Limpiar tu habitación"
+        },
+        "maintenance": {
+          "label": "Mantenimiento",
+          "hint": "Algo está roto"
+        },
+        "other": {
+          "label": "Otro",
+          "hint": "Cualquier otra petición"
+        }
       },
       "quantityTitle": "¿Cuántos quieres?",
       "quantityLabel": "Cantidad",
@@ -463,7 +481,14 @@
       "storeUnavailable": "No podemos mostrar esta tienda ahora.",
       "mallPin": "Centro {n}: {name}",
       "unnamedMall": "Otro centro (toca para ver el nombre)"
-    }
+    },
+    "errorPage": {
+      "title": "Esta pantalla no se ha cargado",
+      "body": "Algo ha fallado por nuestra parte. Inténtelo de nuevo o vuelva al inicio.",
+      "home": "Volver al inicio",
+      "roomBody": "Algo ha fallado por nuestra parte. Inténtelo de nuevo en un momento."
+    },
+    "offline": "Sin conexión. Algunas pantallas no cargarán hasta que vuelva."
   },
   "errors": {
     "invalid_input": "Hay un problema con lo que escribiste. Revísalo e inténtalo de nuevo.",

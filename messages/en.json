@@ -481,7 +481,14 @@
       "storeUnavailable": "This store's details are unavailable right now.",
       "mallPin": "Mall {n}: {name}",
       "unnamedMall": "Another mall (tap for its name)"
-    }
+    },
+    "errorPage": {
+      "title": "This screen didn't load",
+      "body": "Something went wrong on our side. Please try again, or go back to the start.",
+      "home": "Back to start",
+      "roomBody": "Something went wrong on our side. Please try again in a moment."
+    },
+    "offline": "No connection. Some screens won't load until it's back."
   },
   "errors": {
     "invalid_input": "Something in the form isn't right. Please check and try again.",

@@ -118,12 +118,30 @@
       "title": "Layanan hotel",
       "chooseItem": "Apa yang bisa kami antarkan?",
       "items": {
-        "towels": { "label": "Handuk bersih", "hint": "Handuk mandi dan handuk tangan" },
-        "water": { "label": "Air minum", "hint": "Air kemasan botol" },
-        "toiletries": { "label": "Perlengkapan mandi", "hint": "Sikat gigi, sampo dan lainnya" },
-        "housekeeping": { "label": "Tata graha", "hint": "Bersihkan kamar Anda" },
-        "maintenance": { "label": "Perbaikan", "hint": "Ada yang rusak" },
-        "other": { "label": "Lainnya", "hint": "Permintaan lain" }
+        "towels": {
+          "label": "Handuk bersih",
+          "hint": "Handuk mandi dan handuk tangan"
+        },
+        "water": {
+          "label": "Air minum",
+          "hint": "Air kemasan botol"
+        },
+        "toiletries": {
+          "label": "Perlengkapan mandi",
+          "hint": "Sikat gigi, sampo dan lainnya"
+        },
+        "housekeeping": {
+          "label": "Tata graha",
+          "hint": "Bersihkan kamar Anda"
+        },
+        "maintenance": {
+          "label": "Perbaikan",
+          "hint": "Ada yang rusak"
+        },
+        "other": {
+          "label": "Lainnya",
+          "hint": "Permintaan lain"
+        }
       },
       "quantityTitle": "Berapa banyak?",
       "quantityLabel": "Jumlah",
@@ -463,7 +481,14 @@
       "storeUnavailable": "Toko ini tidak dapat ditampilkan saat ini.",
       "mallPin": "Mal {n}: {name}",
       "unnamedMall": "Mal lain (ketuk untuk nama)"
-    }
+    },
+    "errorPage": {
+      "title": "Layar ini gagal dimuat",
+      "body": "Terjadi masalah di pihak kami. Silakan coba lagi, atau kembali ke awal.",
+      "home": "Kembali ke awal",
+      "roomBody": "Terjadi masalah di pihak kami. Silakan coba lagi sebentar lagi."
+    },
+    "offline": "Tidak ada koneksi. Beberapa layar tidak akan dimuat sampai koneksi kembali."
   },
   "errors": {
     "invalid_input": "Ada masalah dengan data yang dimasukkan. Periksa lalu coba lagi.",

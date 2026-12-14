@@ -118,12 +118,30 @@
       "title": "Services de l’hôtel",
       "chooseItem": "Que pouvons-nous vous apporter ?",
       "items": {
-        "towels": { "label": "Serviettes propres", "hint": "Draps de bain et serviettes de toilette" },
-        "water": { "label": "Eau potable", "hint": "Eau en bouteille" },
-        "toiletries": { "label": "Produits de toilette", "hint": "Brosse à dents, shampooing, etc." },
-        "housekeeping": { "label": "Ménage", "hint": "Nettoyer votre chambre" },
-        "maintenance": { "label": "Maintenance", "hint": "Quelque chose est en panne" },
-        "other": { "label": "Autre", "hint": "Toute autre demande" }
+        "towels": {
+          "label": "Serviettes propres",
+          "hint": "Draps de bain et serviettes de toilette"
+        },
+        "water": {
+          "label": "Eau potable",
+          "hint": "Eau en bouteille"
+        },
+        "toiletries": {
+          "label": "Produits de toilette",
+          "hint": "Brosse à dents, shampooing, etc."
+        },
+        "housekeeping": {
+          "label": "Ménage",
+          "hint": "Nettoyer votre chambre"
+        },
+        "maintenance": {
+          "label": "Maintenance",
+          "hint": "Quelque chose est en panne"
+        },
+        "other": {
+          "label": "Autre",
+          "hint": "Toute autre demande"
+        }
       },
       "quantityTitle": "Combien en voulez-vous ?",
       "quantityLabel": "Quantité",
@@ -463,7 +481,14 @@
       "storeUnavailable": "Cette boutique ne peut pas être affichée pour le moment.",
       "mallPin": "Centre {n} : {name}",
       "unnamedMall": "Autre centre (touchez pour le nom)"
-    }
+    },
+    "errorPage": {
+      "title": "Cet écran n'a pas pu se charger",
+      "body": "Un problème est survenu de notre côté. Veuillez réessayer ou revenir au début.",
+      "home": "Retour au début",
+      "roomBody": "Un problème est survenu de notre côté. Veuillez réessayer dans un instant."
+    },
+    "offline": "Pas de connexion. Certains écrans ne se chargeront pas avant son retour."
   },
   "errors": {
     "invalid_input": "Un problème avec votre saisie. Vérifiez et réessayez.",

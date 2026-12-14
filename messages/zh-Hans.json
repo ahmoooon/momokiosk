@@ -118,12 +118,30 @@
       "title": "酒店服务",
       "chooseItem": "需要我们送些什么？",
       "items": {
-        "towels": { "label": "干净毛巾", "hint": "浴巾和手巾" },
-        "water": { "label": "饮用水", "hint": "瓶装水" },
-        "toiletries": { "label": "洗漱用品", "hint": "牙刷、洗发水等" },
-        "housekeeping": { "label": "客房清洁", "hint": "打扫房间" },
-        "maintenance": { "label": "维修", "hint": "有东西坏了" },
-        "other": { "label": "其他", "hint": "其他需要" }
+        "towels": {
+          "label": "干净毛巾",
+          "hint": "浴巾和手巾"
+        },
+        "water": {
+          "label": "饮用水",
+          "hint": "瓶装水"
+        },
+        "toiletries": {
+          "label": "洗漱用品",
+          "hint": "牙刷、洗发水等"
+        },
+        "housekeeping": {
+          "label": "客房清洁",
+          "hint": "打扫房间"
+        },
+        "maintenance": {
+          "label": "维修",
+          "hint": "有东西坏了"
+        },
+        "other": {
+          "label": "其他",
+          "hint": "其他需要"
+        }
       },
       "quantityTitle": "需要多少？",
       "quantityLabel": "数量",
@@ -463,7 +481,14 @@
       "storeUnavailable": "暂时无法获取此店铺的详情。",
       "mallPin": "购物中心 {n}：{name}",
       "unnamedMall": "另一家购物中心（点按查看名称）"
-    }
+    },
+    "errorPage": {
+      "title": "此页面无法加载",
+      "body": "我们这边出了点问题。请重试，或返回开始页面。",
+      "home": "返回开始",
+      "roomBody": "我们这边出了点问题。请稍后重试。"
+    },
+    "offline": "无网络连接。连接恢复前，部分页面无法加载。"
   },
   "errors": {
     "invalid_input": "表单中有内容不正确。请检查后重试。",

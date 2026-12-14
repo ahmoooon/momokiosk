@@ -118,12 +118,30 @@
       "title": "飯店服務",
       "chooseItem": "需要我們送些什麼？",
       "items": {
-        "towels": { "label": "乾淨毛巾", "hint": "浴巾和擦手巾" },
-        "water": { "label": "飲用水", "hint": "瓶裝水" },
-        "toiletries": { "label": "盥洗用品", "hint": "牙刷、洗髮精等" },
-        "housekeeping": { "label": "客房清潔", "hint": "打掃房間" },
-        "maintenance": { "label": "維修", "hint": "有東西故障了" },
-        "other": { "label": "其他", "hint": "其他需求" }
+        "towels": {
+          "label": "乾淨毛巾",
+          "hint": "浴巾和擦手巾"
+        },
+        "water": {
+          "label": "飲用水",
+          "hint": "瓶裝水"
+        },
+        "toiletries": {
+          "label": "盥洗用品",
+          "hint": "牙刷、洗髮精等"
+        },
+        "housekeeping": {
+          "label": "客房清潔",
+          "hint": "打掃房間"
+        },
+        "maintenance": {
+          "label": "維修",
+          "hint": "有東西故障了"
+        },
+        "other": {
+          "label": "其他",
+          "hint": "其他需求"
+        }
       },
       "quantityTitle": "需要多少？",
       "quantityLabel": "數量",
@@ -463,7 +481,14 @@
       "storeUnavailable": "暫時無法取得此店舖的詳細資料。",
       "mallPin": "購物中心 {n}：{name}",
       "unnamedMall": "另一家購物中心（輕觸查看名稱）"
-    }
+    },
+    "errorPage": {
+      "title": "此頁面無法載入",
+      "body": "我們這邊出了點問題。請重試，或返回開始頁面。",
+      "home": "返回開始",
+      "roomBody": "我們這邊出了點問題。請稍後重試。"
+    },
+    "offline": "沒有網路連線。連線恢復前，部分頁面無法載入。"
   },
   "errors": {
     "invalid_input": "表單中有內容不正確。請檢查後重試。",

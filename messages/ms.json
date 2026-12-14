@@ -118,12 +118,30 @@
       "title": "Bantuan hotel",
       "chooseItem": "Apa yang boleh kami bawakan?",
       "items": {
-        "towels": { "label": "Tuala bersih", "hint": "Tuala mandi dan tuala tangan" },
-        "water": { "label": "Air minuman", "hint": "Air botol" },
-        "toiletries": { "label": "Kelengkapan mandian", "hint": "Berus gigi, syampu dan lain-lain" },
-        "housekeeping": { "label": "Pengemasan", "hint": "Pembersihan bilik" },
-        "maintenance": { "label": "Penyelenggaraan", "hint": "Ada sesuatu yang rosak" },
-        "other": { "label": "Lain-lain", "hint": "Apa-apa sahaja" }
+        "towels": {
+          "label": "Tuala bersih",
+          "hint": "Tuala mandi dan tuala tangan"
+        },
+        "water": {
+          "label": "Air minuman",
+          "hint": "Air botol"
+        },
+        "toiletries": {
+          "label": "Kelengkapan mandian",
+          "hint": "Berus gigi, syampu dan lain-lain"
+        },
+        "housekeeping": {
+          "label": "Pengemasan",
+          "hint": "Pembersihan bilik"
+        },
+        "maintenance": {
+          "label": "Penyelenggaraan",
+          "hint": "Ada sesuatu yang rosak"
+        },
+        "other": {
+          "label": "Lain-lain",
+          "hint": "Apa-apa sahaja"
+        }
       },
       "quantityTitle": "Berapa banyak?",
       "quantityLabel": "Kuantiti",
@@ -463,7 +481,14 @@
       "storeUnavailable": "Butiran kedai ini tidak tersedia sekarang.",
       "mallPin": "Pusat beli-belah {n}: {name}",
       "unnamedMall": "Pusat beli-belah lain (ketik untuk namanya)"
-    }
+    },
+    "errorPage": {
+      "title": "Skrin ini tidak dapat dimuatkan",
+      "body": "Ada masalah di pihak kami. Sila cuba lagi, atau kembali ke permulaan.",
+      "home": "Kembali ke permulaan",
+      "roomBody": "Ada masalah di pihak kami. Sila cuba lagi sebentar lagi."
+    },
+    "offline": "Tiada sambungan. Sesetengah skrin tidak akan dimuatkan sehingga sambungan pulih."
   },
   "errors": {
     "invalid_input": "Ada sesuatu dalam borang yang tidak betul. Sila semak dan cuba lagi.",

@@ -1,4 +1,5 @@
 import { getFormatter, getTranslations } from 'next-intl/server';
+import { throwIfTestFault } from '@/lib/test-fault';
 import { NavLink } from '@/components/kiosk/NavLink';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { AvailabilityBadge, FeeText, SampleBadge } from '@/components/kiosk/playground/EventMeta';
@@ -14,6 +15,7 @@ import { KioskPage } from '@/components/kiosk/KioskPage';
 
 /** The Playground: upcoming hotel events, soonest first (M2 spec §6.3). */
 export default async function PlaygroundPage() {
+  await throwIfTestFault('playground');
   const [t, format, raw, l] = await Promise.all([getTranslations('kiosk.playground'), getFormatter(), listUpcomingEvents(new Date()), getLocale()]);
   const events = await localiseEvents(raw, isLocale(l) ? l : DEFAULT_LOCALE);
 

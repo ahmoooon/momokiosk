@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { throwIfTestFault } from '@/lib/test-fault';
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
@@ -19,6 +20,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
  * event reminders and room charges. Read-only: actions happen at the kiosk.
  */
 export default async function RoomPage({ params }: PageProps<'/room/[token]'>) {
+  await throwIfTestFault('inbox');
   const token = normaliseToken((await params).token);
   const stay = token ? await findByRoomToken(token) : null;
   if (!stay || !token) notFound();

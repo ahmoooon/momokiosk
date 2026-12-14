@@ -118,12 +118,30 @@
       "title": "Dịch vụ khách sạn",
       "chooseItem": "Chúng tôi có thể mang gì cho bạn?",
       "items": {
-        "towels": { "label": "Khăn sạch", "hint": "Khăn tắm và khăn tay" },
-        "water": { "label": "Nước uống", "hint": "Nước đóng chai" },
-        "toiletries": { "label": "Đồ dùng vệ sinh", "hint": "Bàn chải, dầu gội và các thứ khác" },
-        "housekeeping": { "label": "Dọn phòng", "hint": "Dọn dẹp phòng của bạn" },
-        "maintenance": { "label": "Sửa chữa", "hint": "Có thứ bị hỏng" },
-        "other": { "label": "Khác", "hint": "Yêu cầu khác" }
+        "towels": {
+          "label": "Khăn sạch",
+          "hint": "Khăn tắm và khăn tay"
+        },
+        "water": {
+          "label": "Nước uống",
+          "hint": "Nước đóng chai"
+        },
+        "toiletries": {
+          "label": "Đồ dùng vệ sinh",
+          "hint": "Bàn chải, dầu gội và các thứ khác"
+        },
+        "housekeeping": {
+          "label": "Dọn phòng",
+          "hint": "Dọn dẹp phòng của bạn"
+        },
+        "maintenance": {
+          "label": "Sửa chữa",
+          "hint": "Có thứ bị hỏng"
+        },
+        "other": {
+          "label": "Khác",
+          "hint": "Yêu cầu khác"
+        }
       },
       "quantityTitle": "Bạn cần bao nhiêu?",
       "quantityLabel": "Số lượng",
@@ -463,7 +481,14 @@
       "storeUnavailable": "Hiện không thể hiển thị cửa hàng này.",
       "mallPin": "Trung tâm {n}: {name}",
       "unnamedMall": "Trung tâm khác (chạm để xem tên)"
-    }
+    },
+    "errorPage": {
+      "title": "Không tải được màn hình này",
+      "body": "Đã xảy ra sự cố từ phía chúng tôi. Vui lòng thử lại hoặc quay về màn hình đầu.",
+      "home": "Về màn hình đầu",
+      "roomBody": "Đã xảy ra sự cố từ phía chúng tôi. Vui lòng thử lại sau giây lát."
+    },
+    "offline": "Mất kết nối. Một số màn hình sẽ không tải cho đến khi có kết nối lại."
   },
   "errors": {
     "invalid_input": "Thông tin bạn nhập có vấn đề. Hãy kiểm tra và thử lại.",

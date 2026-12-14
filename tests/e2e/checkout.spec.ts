@@ -7,7 +7,6 @@ test.afterEach(releaseTestReservations);
 
 const en = JSON.parse(readFileSync('messages/en.json', 'utf8'));
 const ar = JSON.parse(readFileSync('messages/ar.json', 'utf8'));
-const v = en.kiosk.verify;
 const co = en.kiosk.checkout;
 
 /** `m` is the message file for the language on screen (English unless a test sets the cookie). */

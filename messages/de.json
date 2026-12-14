@@ -118,12 +118,30 @@
       "title": "Hotelservice",
       "chooseItem": "Was dürfen wir Ihnen bringen?",
       "items": {
-        "towels": { "label": "Frische Handtücher", "hint": "Bade- und Handtücher" },
-        "water": { "label": "Trinkwasser", "hint": "Wasser in Flaschen" },
-        "toiletries": { "label": "Pflegeartikel", "hint": "Zahnbürste, Shampoo und mehr" },
-        "housekeeping": { "label": "Zimmerreinigung", "hint": "Ihr Zimmer reinigen" },
-        "maintenance": { "label": "Reparatur", "hint": "Etwas ist kaputt" },
-        "other": { "label": "Sonstiges", "hint": "Andere Anfrage" }
+        "towels": {
+          "label": "Frische Handtücher",
+          "hint": "Bade- und Handtücher"
+        },
+        "water": {
+          "label": "Trinkwasser",
+          "hint": "Wasser in Flaschen"
+        },
+        "toiletries": {
+          "label": "Pflegeartikel",
+          "hint": "Zahnbürste, Shampoo und mehr"
+        },
+        "housekeeping": {
+          "label": "Zimmerreinigung",
+          "hint": "Ihr Zimmer reinigen"
+        },
+        "maintenance": {
+          "label": "Reparatur",
+          "hint": "Etwas ist kaputt"
+        },
+        "other": {
+          "label": "Sonstiges",
+          "hint": "Andere Anfrage"
+        }
       },
       "quantityTitle": "Wie viele?",
       "quantityLabel": "Menge",
@@ -463,7 +481,14 @@
       "storeUnavailable": "Dieses Geschäft kann gerade nicht angezeigt werden.",
       "mallPin": "Einkaufszentrum {n}: {name}",
       "unnamedMall": "Weiteres Zentrum (für Namen tippen)"
-    }
+    },
+    "errorPage": {
+      "title": "Dieser Bildschirm wurde nicht geladen",
+      "body": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es erneut oder gehen Sie zurück zum Start.",
+      "home": "Zurück zum Start",
+      "roomBody": "Bei uns ist etwas schiefgelaufen. Bitte versuchen Sie es gleich noch einmal."
+    },
+    "offline": "Keine Verbindung. Einige Bildschirme laden erst, wenn sie wieder da ist."
   },
   "errors": {
     "invalid_input": "Mit Ihrer Eingabe stimmt etwas nicht. Bitte prüfen und erneut versuchen.",
