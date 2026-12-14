@@ -58,7 +58,8 @@
       "bookingIdHint": "格式為 MOMO-XXXX-XXXX，見確認郵件",
       "submit": "查詢訂房",
       "searching": "正在查詢您的訂房…",
-      "found": "已找到訂房"
+      "found": "已找到訂房",
+      "scannerOnlyHint": "請將預訂 QR 碼放在掃描器下方。"
     },
     "checkin": {
       "title": "辦理入住",

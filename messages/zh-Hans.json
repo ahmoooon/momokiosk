@@ -58,7 +58,8 @@
       "bookingIdHint": "格式为 MOMO-XXXX-XXXX，见确认邮件",
       "submit": "查找预订",
       "searching": "正在查找您的预订…",
-      "found": "已找到预订"
+      "found": "已找到预订",
+      "scannerOnlyHint": "请将预订二维码放在扫描器下方。"
     },
     "checkin": {
       "title": "办理入住",

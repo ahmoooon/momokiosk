@@ -58,7 +58,8 @@
       "bookingIdHint": "Format MOMO-XXXX-XXXX, ada di email konfirmasi",
       "submit": "Cari pemesanan saya",
       "searching": "Mencari pemesanan Anda…",
-      "found": "Pemesanan ditemukan"
+      "found": "Pemesanan ditemukan",
+      "scannerOnlyHint": "Arahkan QR pemesanan Anda ke bawah pemindai."
     },
     "checkin": {
       "title": "Check-in",

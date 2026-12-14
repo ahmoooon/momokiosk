@@ -58,7 +58,8 @@
       "bookingIdHint": "Format MOMO-XXXX-XXXX, from your confirmation",
       "submit": "Find booking",
       "searching": "Looking up your booking…",
-      "found": "Booking found"
+      "found": "Booking found",
+      "scannerOnlyHint": "Hold your booking QR under the scanner."
     },
     "checkin": {
       "title": "Check in",
@@ -567,7 +568,8 @@
       "orders": "Orders ({count})",
       "events": "Events",
       "menu": "Menu",
-      "malls": "Malls"
+      "malls": "Malls",
+      "device": "Device"
     },
     "requests": {
       "title": "Requests",
@@ -759,6 +761,29 @@
       "failedNoList": "Import failed: {reason}. There is no saved list yet.",
       "rateLimited": "This mall was imported a moment ago. Please try again in {seconds} seconds.",
       "error": "The import could not be started. Please try again."
+    },
+    "device": {
+      "title": "This device",
+      "intro": "Settings for the iPad you are using now. They are saved in this browser only, so set them on the kiosk iPad itself.",
+      "saved": "Saved on this device.",
+      "qr": {
+        "label": "Booking QR input",
+        "both": "Camera and scanner",
+        "camera": "Camera only",
+        "scanner": "Scanner only",
+        "hint": "Scanner means a USB or Bluetooth barcode scanner that types like a keyboard."
+      },
+      "sound": {
+        "title": "Sound test",
+        "button": "Play the keycard beeps",
+        "playing": "Playing the beeps now. If you hear nothing, check the mute switch and volume.",
+        "blocked": "This browser blocked sound. Tap again, then check the mute switch and volume."
+      },
+      "fullscreen": {
+        "title": "Full screen",
+        "button": "Go full screen",
+        "unsupported": "This browser has no full-screen button. Add the kiosk to the Home Screen and use Guided Access (see the operating guide)."
+      }
     }
   },
   "book": {

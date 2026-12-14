@@ -29,12 +29,12 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
-      testMatch: /(book|credits|staff-auth|staff-requests|staff-events|staff-orders|staff-menu|staff-malls)\.spec\.ts/,
+      testMatch: /(book|credits|staff-auth|staff-requests|staff-events|staff-orders|staff-menu|staff-malls|staff-device)\.spec\.ts/,
     },
     {
       name: 'ipad',
       use: { browserName: 'webkit', viewport: { width: 820, height: 1180 }, hasTouch: true },
-      testIgnore: /(book|credits|staff-auth|staff-reset|staff-requests|staff-events|staff-orders|staff-menu|staff-malls)\.spec\.ts/,
+      testIgnore: /(book|credits|staff-auth|staff-reset|staff-requests|staff-events|staff-orders|staff-menu|staff-malls|staff-device)\.spec\.ts/,
     },
     {
       name: 'kiosk-1080',

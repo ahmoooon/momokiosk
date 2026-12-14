@@ -1,9 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import type { StaySummary } from '@/lib/db/reservations';
 import { kioskFetch } from '@/lib/kiosk/api';
+import { deviceStorage, readQrInput } from '@/lib/kiosk/device-prefs';
 import { ManualLookupForm } from './ManualLookupForm';
 import { QrScanner } from './QrScanner';
 import { ScannerInput } from './ScannerInput';
@@ -12,8 +13,12 @@ import { useErrorText } from './useErrorText';
 type LookupBody = { method: 'qr'; token: string } | { method: 'manual'; email: string; bookingId: string };
 
 /** Booking verification shared by check-in, check-out and in-stay actions: camera QR, scanner burst, or email + booking ID. */
+const noSubscribe = () => () => {};
+
 export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'checkout' | 'instay'; onVerified: (stay: StaySummary) => void }) {
   const t = useTranslations('kiosk.verify');
+  // Camera, scanner or both: chosen for this iPad on /staff/device.
+  const qrInput = useSyncExternalStore(noSubscribe, () => readQrInput(deviceStorage()), () => 'both' as const);
   const errorText = useErrorText();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,13 +64,13 @@ export function VerifyStep({ purpose, onVerified }: { purpose: 'checkin' | 'chec
 
   return (
     <div className="flex flex-col gap-8">
-      <ScannerInput onScan={onQr} />
+      {qrInput !== 'camera' ? <ScannerInput onScan={onQr} /> : null}
       <section className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h2 className="text-kiosk-title">{t('scanTitle')}</h2>
-          <p className="text-kiosk-small text-ink-muted">{t('scanHint')}</p>
+          <p className="text-kiosk-small text-ink-muted">{qrInput === 'scanner' ? t('scannerOnlyHint') : t('scanHint')}</p>
         </div>
-        <QrScanner onResult={onQr} found={found} />
+        {qrInput !== 'scanner' ? <QrScanner onResult={onQr} found={found} /> : null}
       </section>
       {error ? (
         <p role="alert" className="rounded-tile border-3 border-peach bg-white p-4 text-kiosk-body font-bold text-ink">

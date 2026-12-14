@@ -58,7 +58,8 @@
       "bookingIdHint": "รูปแบบ MOMO-XXXX-XXXX อยู่ในอีเมลยืนยัน",
       "submit": "ค้นหาการจอง",
       "searching": "กำลังค้นหาการจอง…",
-      "found": "พบการจองแล้ว"
+      "found": "พบการจองแล้ว",
+      "scannerOnlyHint": "วาง QR การจองไว้ใต้เครื่องสแกน"
     },
     "checkin": {
       "title": "เช็คอิน",

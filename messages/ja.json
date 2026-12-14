@@ -58,7 +58,8 @@
       "bookingIdHint": "形式 MOMO-XXXX-XXXX（確認メールに記載）",
       "submit": "予約を検索",
       "searching": "予約を確認しています…",
-      "found": "予約が見つかりました"
+      "found": "予約が見つかりました",
+      "scannerOnlyHint": "予約QRコードをスキャナーにかざしてください。"
     },
     "checkin": {
       "title": "チェックイン",

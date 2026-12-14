@@ -58,7 +58,8 @@
       "bookingIdHint": "Format MOMO-XXXX-XXXX, dans votre e-mail de confirmation",
       "submit": "Trouver ma réservation",
       "searching": "Recherche de votre réservation…",
-      "found": "Réservation trouvée"
+      "found": "Réservation trouvée",
+      "scannerOnlyHint": "Présentez le QR de votre réservation sous le scanner."
     },
     "checkin": {
       "title": "Arrivée",

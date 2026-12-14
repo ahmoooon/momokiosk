@@ -58,7 +58,8 @@
       "bookingIdHint": "형식 MOMO-XXXX-XXXX, 확인 이메일에 있음",
       "submit": "예약 찾기",
       "searching": "예약을 찾는 중…",
-      "found": "예약을 찾았습니다"
+      "found": "예약을 찾았습니다",
+      "scannerOnlyHint": "예약 QR 코드를 스캐너 아래에 대 주세요."
     },
     "checkin": {
       "title": "체크인",

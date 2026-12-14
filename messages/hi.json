@@ -58,7 +58,8 @@
       "bookingIdHint": "प्रारूप MOMO-XXXX-XXXX, आपके पुष्टि ईमेल में",
       "submit": "मेरी बुकिंग खोजें",
       "searching": "आपकी बुकिंग खोजी जा रही है…",
-      "found": "बुकिंग मिल गई"
+      "found": "बुकिंग मिल गई",
+      "scannerOnlyHint": "अपना बुकिंग QR स्कैनर के नीचे रखें।"
     },
     "checkin": {
       "title": "चेक-इन",

@@ -58,7 +58,8 @@
       "bookingIdHint": "Định dạng MOMO-XXXX-XXXX, trong email xác nhận",
       "submit": "Tìm đặt phòng của tôi",
       "searching": "Đang tìm đặt phòng của bạn…",
-      "found": "Đã tìm thấy đặt phòng"
+      "found": "Đã tìm thấy đặt phòng",
+      "scannerOnlyHint": "Đưa mã QR đặt phòng vào dưới máy quét."
     },
     "checkin": {
       "title": "Nhận phòng",
