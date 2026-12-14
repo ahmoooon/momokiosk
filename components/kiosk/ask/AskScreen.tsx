@@ -35,6 +35,7 @@ const MAX_TURNS = 6;
  */
 export function AskScreen({ fake, hotel }: { fake: boolean; hotel: Hotel }) {
   const t = useTranslations('kiosk.ask');
+  const tCommon = useTranslations('common');
   const tServices = useTranslations('kiosk.services');
   const tRoute = useTranslations('kiosk.route');
   const locale = useLocale();
@@ -55,9 +56,12 @@ export function AskScreen({ fake, hotel }: { fake: boolean; hotel: Hotel }) {
     return answer.places.map((p, i) => ({ n: i + 1, id: p.id, name: p.name, location: p.location }));
   }, [answer]);
 
-  const submit = async (e: FormEvent) => {
+  const submit = (e: FormEvent) => {
     e.preventDefault();
-    const question = draft.trim();
+    void ask(draft.trim());
+  };
+
+  const ask = async (question: string) => {
     if (!question || status.kind === 'asking') return;
     setStatus({ kind: 'asking', question });
     const res = await kioskFetch<AskAnswer>('/api/ai/ask', {
@@ -131,6 +135,11 @@ export function AskScreen({ fake, hotel }: { fake: boolean; hotel: Hotel }) {
       {status.kind === 'error' ? (
         <div role="alert" className="flex flex-col gap-4 rounded-tile border-3 border-peach bg-white p-6">
           <p className="text-kiosk-body">{errorText({ error: status.error, retryAfterSec: status.retryAfterSec })}</p>
+          {status.error === 'network' || status.error === 'server_error' ? (
+            <Button onClick={() => void ask(status.question)} className="min-h-14 self-start px-5 text-kiosk-small">
+              {tCommon('retry')}
+            </Button>
+          ) : null}
           <Link href="/kiosk/discover?mode=discover" replace className={buttonClass('secondary', 'default', 'min-h-14 self-start px-5 text-kiosk-small')}>
             {t('searchMap')}
           </Link>

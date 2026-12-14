@@ -29,25 +29,26 @@ type Loaded<T> = { status: 'loading' } | { status: 'ok'; data: T } | Failure;
 const toLoaded = <T,>(res: KioskResult<T>): Loaded<T> =>
   res.ok ? { status: 'ok', data: res.data } : { status: 'error', error: res.error, retryAfterSec: res.retryAfterSec };
 
-/** Fetches `path` (once per path; answers asked before show at once from the kiosk's memory). */
-function useMapsData<T>(path: string | null): Loaded<T> {
-  const [fetched, setFetched] = useState<{ path: string; value: Loaded<T> } | null>(null);
+/** Fetches `path` (once per path and attempt; answers asked before show at once from the kiosk's memory). */
+function useMapsData<T>(path: string | null, attempt: number): Loaded<T> {
+  const [fetched, setFetched] = useState<{ key: string; value: Loaded<T> } | null>(null);
+  const key = `${path}#${attempt}`;
   useEffect(() => {
     if (!path) return;
     let current = true;
     void mapsGet<T>(path).then((res) => {
-      if (current) setFetched({ path, value: toLoaded(res) });
+      if (current) setFetched({ key, value: toLoaded(res) });
     });
     return () => {
       current = false;
     };
-  }, [path]);
+  }, [path, key]);
   return useMemo(() => {
     if (!path) return { status: 'loading' };
-    if (fetched?.path === path) return fetched.value;
+    if (fetched?.key === key) return fetched.value;
     const cached = mapsPeek<T>(path);
     return cached ? toLoaded(cached) : { status: 'loading' };
-  }, [fetched, path]);
+  }, [fetched, key, path]);
 }
 
 /**
@@ -69,8 +70,9 @@ export function MallsScreen({ initial, fake, hotel }: { initial: { q: string; op
 
   const listPath = q ? null : `/api/malls/list?${new URLSearchParams({ ...(openNow ? { openNow: '1' } : {}), lang: locale })}`;
   const brandPath = q ? `/api/malls/brand?${new URLSearchParams({ q, lang: locale })}` : null;
-  const list = useMapsData<Page>(listPath);
-  const brand = useMapsData<BrandResult>(brandPath);
+  const [attempt, setAttempt] = useState(0);
+  const list = useMapsData<Page>(listPath, attempt);
+  const brand = useMapsData<BrandResult>(brandPath, attempt);
   // Later pages, kept per first-page path so a new search starts clean.
   const [more, setMore] = useState<{ path: string; pages: Page[]; brand: BrandResult | null; loading: boolean } | null>(null);
   const extra = more && more.path === (listPath ?? brandPath) ? more : null;
@@ -188,7 +190,7 @@ export function MallsScreen({ initial, fake, hotel }: { initial: { q: string; op
             </div>
           </div>
         ) : (
-          <ErrorState message={errorText(failure)} />
+          <ErrorState message={errorText(failure)} onRetry={() => setAttempt((n) => n + 1)} />
         )
       ) : null}
 

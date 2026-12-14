@@ -50,7 +50,7 @@ export function StoreScreen({ mallId, storeId, q }: { mallId: string; storeId: s
   if (state.status === 'error') {
     return (
       <ErrorState
-        message={state.error === 'maps_unavailable' || state.error === 'rate_limited' ? errorText(state) : t('storeUnavailable')}
+        message={state.error === 'maps_unavailable' || state.error === 'rate_limited' || state.error === 'network' ? errorText(state) : t('storeUnavailable')}
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );

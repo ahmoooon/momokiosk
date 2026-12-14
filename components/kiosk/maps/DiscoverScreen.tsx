@@ -42,6 +42,7 @@ function queryString({ cat, q, openNow }: DiscoverQuery): string {
  */
 export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuery; fake: boolean; hotel: LatLng }) {
   const t = useTranslations('kiosk.discover');
+  const tCommon = useTranslations('common');
   const locale = useLocale();
   const errorText = useErrorText();
   const router = useRouter();
@@ -49,26 +50,28 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
   const [draft, setDraft] = useState(initial.q);
   const [fetched, setFetched] = useState<{ key: string; results: Results } | null>(null);
   const [active, setActive] = useState<{ key: string; id: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const qs = queryString(query);
   const path = `/api/maps/search?${qs}&lang=${encodeURIComponent(locale)}`;
+  const fetchKey = `${path}#${attempt}`;
   // A query asked before in this session shows at once from memory; a new one shows loading until it lands.
   const results: Results = useMemo(() => {
-    if (fetched?.key === path) return fetched.results;
+    if (fetched?.key === fetchKey) return fetched.results;
     const cached = mapsPeek<{ places: PlaceCard[] }>(path);
     return cached ? toResults(cached) : { status: 'loading' };
-  }, [fetched, path]);
+  }, [fetched, fetchKey, path]);
   const activeId = active?.key === path ? active.id : null;
 
   useEffect(() => {
     window.history.replaceState(null, '', `?${qs}`);
     let current = true;
     void mapsGet<{ places: PlaceCard[] }>(path).then((res) => {
-      if (current) setFetched({ key: path, results: toResults(res) });
+      if (current) setFetched({ key: fetchKey, results: toResults(res) });
     });
     return () => {
       current = false;
     };
-  }, [qs, path]);
+  }, [qs, path, fetchKey]);
 
   const places = useMemo(() => (results.status === 'ok' ? results.places : []), [results]);
   const pins = useMemo(() => places.map((p, i) => ({ n: i + 1, id: p.id, name: p.name, location: p.location })), [places]);
@@ -136,7 +139,11 @@ export function DiscoverScreen({ initial, fake, hotel }: { initial: DiscoverQuer
               <QrCodeClient value={mapsSearchUrl(query.q || `${t(`chips.${query.cat}`)} near MoMo's Kuala Lumpur`)} label={t('mapsQr')} size={170} />
               {t('mapsQrHint')}
             </div>
-          ) : null}
+          ) : (
+            <Button onClick={() => setAttempt((n) => n + 1)} className="min-h-14 px-5 text-kiosk-small">
+              {tCommon('retry')}
+            </Button>
+          )}
         </div>
       ) : null}
       {results.status === 'ok' && places.length === 0 ? <p className="rounded-tile bg-white p-6 text-kiosk-body">{t('empty')}</p> : null}

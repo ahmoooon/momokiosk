@@ -64,7 +64,8 @@ export function MallScreen({ mallId, initialQ }: { mallId: string; initialQ: str
   const [q, setQ] = useState(initialQ);
   const [draft, setDraft] = useState(initialQ);
   const detail = useLoad<MallDetail>(`/api/malls/place?${new URLSearchParams({ id: mallId, lang: locale })}`, attempt);
-  const brand = useLoad<BrandResult>(q ? `/api/malls/brand?${new URLSearchParams({ q, mall: mallId, lang: locale })}` : null);
+  const [brandAttempt, setBrandAttempt] = useState(0);
+  const brand = useLoad<BrandResult>(q ? `/api/malls/brand?${new URLSearchParams({ q, mall: mallId, lang: locale })}` : null, brandAttempt);
   const today = useMemo(() => klWeekdayIndex(new Date()), []);
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export function MallScreen({ mallId, initialQ }: { mallId: string; initialQ: str
   if (detail.status === 'error') {
     return (
       <ErrorState
-        message={detail.error === 'maps_unavailable' || detail.error === 'rate_limited' ? errorText(detail) : t('mallUnavailable')}
+        message={detail.error === 'maps_unavailable' || detail.error === 'rate_limited' || detail.error === 'network' ? errorText(detail) : t('mallUnavailable')}
         onRetry={() => setAttempt((n) => n + 1)}
       />
     );
@@ -155,7 +156,7 @@ export function MallScreen({ mallId, initialQ }: { mallId: string; initialQ: str
           </div>
         </form>
         {q && brand.status === 'loading' ? <LoadingState label={t('searching')} /> : null}
-        {q && brand.status === 'error' ? <ErrorState message={errorText(brand)} /> : null}
+        {q && brand.status === 'error' ? <ErrorState message={errorText(brand)} onRetry={() => setBrandAttempt((n) => n + 1)} /> : null}
         {q && brand.status === 'ok' ? <BrandResults result={brand.data} q={q} mall={{ id: mall.id, name: mall.name }} /> : null}
       </section>
 

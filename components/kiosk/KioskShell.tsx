@@ -8,6 +8,7 @@ import { setLocale } from '@/lib/i18n/client';
 import { kioskFetch } from '@/lib/kiosk/api';
 import { useIdleTimer } from '@/lib/kiosk/use-idle-timer';
 import { IdleWarning } from './IdleWarning';
+import { OfflineBanner } from './OfflineBanner';
 import { TopBar } from './TopBar';
 
 type BackHandler = (() => void) | null;
@@ -135,6 +136,7 @@ export function KioskShell({ children }: { children: ReactNode }) {
               slotRef={setSlot}
             />
           )}
+          <OfflineBanner />
           {isStart ? (
             children
           ) : (
