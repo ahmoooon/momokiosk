@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { apiError } from '@/lib/api-errors';
 import { endKioskSession, getKioskSession } from '@/lib/auth/kiosk-session';
+import { removeChannels } from '@/lib/db/notify';
 import { completeCheckout, getCheckoutSummary, type CheckoutSummary } from '@/lib/db/reservations';
 
 export type { CheckoutSummary };
@@ -32,6 +33,8 @@ export async function POST(request: Request) {
     if (outcome === 'not_found') return apiError('not_found', 404);
     if (outcome !== 'ok') return apiError(outcome, 409);
     await endKioskSession();
+    // The guest has left: stop their updates. A failure here must not undo the check-out.
+    await removeChannels(session.reservationId).catch((e) => console.error('channel clean-up failed:', (e as Error).message));
     return Response.json({ ok: true });
   } catch (e) {
     console.error('checkout failed:', (e as Error).message);
