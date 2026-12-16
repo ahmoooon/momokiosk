@@ -21,7 +21,7 @@ export default defineConfig({
     command: 'npm run build && npm run start',
     url: 'http://localhost:3000',
     // Maps and Gemini answer from tests/fixtures: tests never call Google. Specs check /api/maps/health and /api/ai/health.
-    env: { MAPS_FAKE: '1', AI_FAKE: '1' },
+    env: { MAPS_FAKE: '1', AI_FAKE: '1', NOTIFY_FAKE: '1' },
     reuseExistingServer: true,
     timeout: 240_000,
   },

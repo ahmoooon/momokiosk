@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "即時更新已暫停——正在重新連線"
+    },
+    "notify": {
+      "telegramButton": "在 Telegram 上取得更新",
+      "telegramHint": "將開啟 Telegram。在其他裝置上，請掃描此碼。",
+      "telegramQr": "Telegram 連結",
+      "telegramExpires": "此連結僅可使用一次，有效期 15 分鐘。",
+      "pushButton": "開啟通知",
+      "pushIsOn": "通知已開啟",
+      "pushOff": "關閉",
+      "pushDenied": "通知已被封鎖。請在此 App 的設定中允許通知。",
+      "pushUnsupported": "此瀏覽器無法顯示通知。請改用 Telegram。",
+      "iosTitle": "在 iPhone 或 iPad 上，請先將此頁面加入主畫面",
+      "ios1": "點選「分享」按鈕。",
+      "ios2": "選擇「加入主畫面」。",
+      "ios3": "從主畫面開啟 MoMo's，然後點選「開啟通知」。",
+      "linkFailed": "無法產生連結。請再試一次。",
+      "sectionTitle": "手機上的更新"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "暫用照片來自 Wikimedia Commons，MoMo’s 自有照片到位前使用。",
     "by": "照片：{author}",
     "source": "來源"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "已連接 MoMo's 的 {room} 號房。您的請求、訂單和已儲存活動的更新將傳送到這裡。\n您的房間頁面：{url}",
+    "rescan": "此連結已過期或已被使用。請開啟您的房間頁面，再次點選「在 Telegram 上取得更新」。",
+    "howto": "如需取得更新，請開啟您的房間頁面（掃描自助機「您的房間」頁面上的 QR 碼），然後點選「在 Telegram 上取得更新」。",
+    "stopped": "已中斷連線。您將不再在這裡收到更新。",
+    "help": "傳送 /stop 停止接收更新。",
+    "pushOn": "{room} 號房的通知已開啟。",
+    "request": "您的{item}請求現在：{status}。",
+    "order": "您的 Big Buns 訂單 {number} 現在：{status}。",
+    "reminder": "提醒：{event} 將於 {time} 開始。"
   }
 }

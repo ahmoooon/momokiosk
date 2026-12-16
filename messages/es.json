@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "Actualizaciones en directo en pausa — reconectando"
+    },
+    "notify": {
+      "telegramButton": "Recibir novedades en Telegram",
+      "telegramHint": "Abre Telegram. En otro dispositivo, escanee este código.",
+      "telegramQr": "Enlace de Telegram",
+      "telegramExpires": "Este enlace funciona una vez, durante 15 minutos.",
+      "pushButton": "Activar notificaciones",
+      "pushIsOn": "Notificaciones activadas",
+      "pushOff": "Desactivar",
+      "pushDenied": "Las notificaciones están bloqueadas. Permítalas en Ajustes para esta app.",
+      "pushUnsupported": "Este navegador no puede mostrar notificaciones. Use Telegram.",
+      "iosTitle": "En iPhone o iPad, añada primero esta página a la pantalla de inicio",
+      "ios1": "Toque el botón Compartir.",
+      "ios2": "Elija «Añadir a pantalla de inicio».",
+      "ios3": "Abra MoMo's desde la pantalla de inicio y toque «Activar notificaciones».",
+      "linkFailed": "No se pudo crear el enlace. Inténtelo de nuevo.",
+      "sectionTitle": "Novedades en su teléfono"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Fotos provisionales de Wikimedia Commons, hasta que estén listas las fotos propias de MoMo’s.",
     "by": "Foto: {author}",
     "source": "Fuente"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Conectado a la habitación {room} de MoMo's. Aquí llegarán las novedades de sus solicitudes, pedidos y eventos guardados.\nSu página de habitación: {url}",
+    "rescan": "Este enlace ha caducado o ya se usó. Abra su página de habitación y toque de nuevo «Recibir novedades en Telegram».",
+    "howto": "Para recibir novedades, abra su página de habitación (escanee el QR de la pantalla Su habitación del quiosco) y toque «Recibir novedades en Telegram».",
+    "stopped": "Desconectado. Ya no recibirá novedades aquí.",
+    "help": "Envíe /stop para dejar de recibir novedades.",
+    "pushOn": "Las notificaciones están activadas para la habitación {room}.",
+    "request": "Su solicitud ({item}) ahora está: {status}.",
+    "order": "Su pedido de Big Buns {number} ahora está: {status}.",
+    "reminder": "Recordatorio: {event} empieza a las {time}."
   }
 }

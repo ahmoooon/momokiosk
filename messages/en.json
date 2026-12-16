@@ -893,6 +893,23 @@
     },
     "live": {
       "paused": "Live updates paused — reconnecting"
+    },
+    "notify": {
+      "telegramButton": "Get updates on Telegram",
+      "telegramHint": "Opens Telegram. On another device, scan this code.",
+      "telegramQr": "Telegram link",
+      "telegramExpires": "This link works once, for 15 minutes.",
+      "pushButton": "Turn on notifications",
+      "pushIsOn": "Notifications are on",
+      "pushOff": "Turn off",
+      "pushDenied": "Notifications are blocked. Allow them in Settings for this app.",
+      "pushUnsupported": "This browser can't show notifications. Use Telegram instead.",
+      "iosTitle": "On iPhone or iPad, add this page to your Home Screen first",
+      "ios1": "Tap the Share button.",
+      "ios2": "Choose “Add to Home Screen”.",
+      "ios3": "Open MoMo's from your Home Screen and tap “Turn on notifications”.",
+      "linkFailed": "Couldn't make the link. Please try again.",
+      "sectionTitle": "Updates on your phone"
     }
   },
   "credits": {
@@ -900,5 +917,17 @@
     "intro": "Stand-in photos from Wikimedia Commons, used until MoMo’s own photos arrive.",
     "by": "Photo: {author}",
     "source": "Source"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Connected to room {room} at MoMo's. Updates on your requests, orders and saved events will arrive here.\nYour room page: {url}",
+    "rescan": "This link has expired or was already used. Open your room page and tap “Get updates on Telegram” again.",
+    "howto": "To get updates, open your room page (scan the QR on the kiosk's Your room screen) and tap “Get updates on Telegram”.",
+    "stopped": "Disconnected. You won't get more updates here.",
+    "help": "Send /stop to stop updates.",
+    "pushOn": "Notifications are on for room {room}.",
+    "request": "Your {item} request is now: {status}.",
+    "order": "Your Big Buns order {number} is now: {status}.",
+    "reminder": "Reminder: {event} starts at {time}."
   }
 }

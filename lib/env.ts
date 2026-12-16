@@ -71,3 +71,13 @@ export function serverEnv(): M1Env {
   cached = m1Schema.parse(process.env) as M1Env;
   return cached;
 }
+
+export type NotifyEnv = Record<'TELEGRAM_BOT_TOKEN' | 'TELEGRAM_BOT_USERNAME' | 'TELEGRAM_WEBHOOK_SECRET' | 'NEXT_PUBLIC_VAPID_PUBLIC_KEY' | 'VAPID_PRIVATE_KEY' | 'VAPID_SUBJECT', string>;
+
+/** M9 Telegram and web push settings (email is not used: deviation 15). Throws naming missing variables only. */
+export function notifyEnv(): NotifyEnv {
+  const names = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_BOT_USERNAME', 'TELEGRAM_WEBHOOK_SECRET', 'NEXT_PUBLIC_VAPID_PUBLIC_KEY', 'VAPID_PRIVATE_KEY', 'VAPID_SUBJECT'] as const;
+  const missing = missingEnvNames(process.env, names);
+  if (missing.length > 0) throw new Error(`Missing environment variables: ${missing.join(', ')}`);
+  return Object.fromEntries(names.map((n) => [n, process.env[n]!.trim()])) as NotifyEnv;
+}

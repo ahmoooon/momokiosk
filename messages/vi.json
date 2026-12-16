@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "Tạm dừng cập nhật trực tiếp — đang kết nối lại"
+    },
+    "notify": {
+      "telegramButton": "Nhận cập nhật qua Telegram",
+      "telegramHint": "Mở Telegram. Trên thiết bị khác, hãy quét mã này.",
+      "telegramQr": "Liên kết Telegram",
+      "telegramExpires": "Liên kết này dùng được một lần, trong 15 phút.",
+      "pushButton": "Bật thông báo",
+      "pushIsOn": "Thông báo đang bật",
+      "pushOff": "Tắt",
+      "pushDenied": "Thông báo bị chặn. Hãy cho phép trong Cài đặt của ứng dụng này.",
+      "pushUnsupported": "Trình duyệt này không hiển thị được thông báo. Hãy dùng Telegram.",
+      "iosTitle": "Trên iPhone hoặc iPad, hãy thêm trang này vào Màn hình chính trước",
+      "ios1": "Chạm nút Chia sẻ.",
+      "ios2": "Chọn “Thêm vào MH chính”.",
+      "ios3": "Mở MoMo's từ Màn hình chính và chạm “Bật thông báo”.",
+      "linkFailed": "Không tạo được liên kết. Vui lòng thử lại.",
+      "sectionTitle": "Cập nhật trên điện thoại"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Ảnh tạm thời từ Wikimedia Commons, cho đến khi ảnh riêng của MoMo’s sẵn sàng.",
     "by": "Ảnh: {author}",
     "source": "Nguồn"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Đã kết nối với phòng {room} tại MoMo's. Cập nhật về yêu cầu, đơn hàng và sự kiện bạn đã lưu sẽ gửi đến đây.\nTrang phòng của bạn: {url}",
+    "rescan": "Liên kết này đã hết hạn hoặc đã được dùng. Mở trang phòng của bạn và chạm lại “Nhận cập nhật qua Telegram”.",
+    "howto": "Để nhận cập nhật, mở trang phòng của bạn (quét mã QR trên màn hình Phòng của bạn ở kiosk) và chạm “Nhận cập nhật qua Telegram”.",
+    "stopped": "Đã ngắt kết nối. Bạn sẽ không nhận cập nhật ở đây nữa.",
+    "help": "Gửi /stop để dừng nhận cập nhật.",
+    "pushOn": "Đã bật thông báo cho phòng {room}.",
+    "request": "Yêu cầu {item} của bạn hiện: {status}.",
+    "order": "Đơn Big Buns {number} của bạn hiện: {status}.",
+    "reminder": "Nhắc nhở: {event} bắt đầu lúc {time}."
   }
 }

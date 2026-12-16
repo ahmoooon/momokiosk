@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "Kemas kini langsung dijeda — menyambung semula"
+    },
+    "notify": {
+      "telegramButton": "Dapatkan kemas kini di Telegram",
+      "telegramHint": "Membuka Telegram. Pada peranti lain, imbas kod ini.",
+      "telegramQr": "Pautan Telegram",
+      "telegramExpires": "Pautan ini boleh digunakan sekali, selama 15 minit.",
+      "pushButton": "Hidupkan pemberitahuan",
+      "pushIsOn": "Pemberitahuan dihidupkan",
+      "pushOff": "Matikan",
+      "pushDenied": "Pemberitahuan disekat. Benarkan dalam Tetapan untuk aplikasi ini.",
+      "pushUnsupported": "Pelayar ini tidak dapat memaparkan pemberitahuan. Gunakan Telegram.",
+      "iosTitle": "Di iPhone atau iPad, tambah halaman ini ke Skrin Utama dahulu",
+      "ios1": "Ketik butang Kongsi.",
+      "ios2": "Pilih “Tambah ke Skrin Utama”.",
+      "ios3": "Buka MoMo's dari Skrin Utama dan ketik “Hidupkan pemberitahuan”.",
+      "linkFailed": "Pautan tidak dapat dibuat. Sila cuba lagi.",
+      "sectionTitle": "Kemas kini di telefon anda"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Foto sementara dari Wikimedia Commons, digunakan sehingga foto MoMo’s sendiri tiba.",
     "by": "Foto: {author}",
     "source": "Sumber"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Disambungkan ke bilik {room} di MoMo's. Kemas kini permintaan, pesanan dan acara yang anda simpan akan dihantar di sini.\nHalaman bilik anda: {url}",
+    "rescan": "Pautan ini telah tamat tempoh atau sudah digunakan. Buka halaman bilik anda dan ketik “Dapatkan kemas kini di Telegram” sekali lagi.",
+    "howto": "Untuk mendapatkan kemas kini, buka halaman bilik anda (imbas QR pada skrin Bilik anda di kiosk) dan ketik “Dapatkan kemas kini di Telegram”.",
+    "stopped": "Sambungan diputuskan. Anda tidak akan menerima kemas kini lagi di sini.",
+    "help": "Hantar /stop untuk menghentikan kemas kini.",
+    "pushOn": "Pemberitahuan dihidupkan untuk bilik {room}.",
+    "request": "Permintaan {item} anda kini: {status}.",
+    "order": "Pesanan Big Buns {number} anda kini: {status}.",
+    "reminder": "Peringatan: {event} bermula pada {time}."
   }
 }

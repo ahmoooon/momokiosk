@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "Live-Updates pausiert — Verbindung wird wiederhergestellt"
+    },
+    "notify": {
+      "telegramButton": "Neuigkeiten auf Telegram",
+      "telegramHint": "Öffnet Telegram. Auf einem anderen Gerät diesen Code scannen.",
+      "telegramQr": "Telegram-Link",
+      "telegramExpires": "Dieser Link funktioniert einmal, 15 Minuten lang.",
+      "pushButton": "Mitteilungen einschalten",
+      "pushIsOn": "Mitteilungen sind an",
+      "pushOff": "Ausschalten",
+      "pushDenied": "Mitteilungen sind blockiert. Erlauben Sie sie in den Einstellungen dieser App.",
+      "pushUnsupported": "Dieser Browser kann keine Mitteilungen zeigen. Nutzen Sie Telegram.",
+      "iosTitle": "Auf iPhone oder iPad diese Seite zuerst zum Home-Bildschirm hinzufügen",
+      "ios1": "Auf die Teilen-Taste tippen.",
+      "ios2": "„Zum Home-Bildschirm“ wählen.",
+      "ios3": "MoMo's vom Home-Bildschirm öffnen und „Mitteilungen einschalten“ tippen.",
+      "linkFailed": "Der Link konnte nicht erstellt werden. Bitte erneut versuchen.",
+      "sectionTitle": "Neuigkeiten aufs Handy"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Vorläufige Fotos von Wikimedia Commons, bis eigene Fotos von MoMo’s bereitstehen.",
     "by": "Foto: {author}",
     "source": "Quelle"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Mit Zimmer {room} im MoMo's verbunden. Neuigkeiten zu Ihren Anfragen, Bestellungen und gespeicherten Events kommen hier an.\nIhre Zimmerseite: {url}",
+    "rescan": "Dieser Link ist abgelaufen oder wurde schon benutzt. Öffnen Sie Ihre Zimmerseite und tippen Sie erneut auf „Neuigkeiten auf Telegram“.",
+    "howto": "Für Neuigkeiten öffnen Sie Ihre Zimmerseite (QR auf dem Kiosk-Bildschirm Ihr Zimmer scannen) und tippen auf „Neuigkeiten auf Telegram“.",
+    "stopped": "Getrennt. Sie bekommen hier keine Neuigkeiten mehr.",
+    "help": "Senden Sie /stop, um Neuigkeiten zu beenden.",
+    "pushOn": "Mitteilungen für Zimmer {room} sind an.",
+    "request": "Ihre Anfrage ({item}) ist jetzt: {status}.",
+    "order": "Ihre Big-Buns-Bestellung {number} ist jetzt: {status}.",
+    "reminder": "Erinnerung: {event} beginnt um {time}."
   }
 }

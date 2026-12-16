@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "ライブ更新を一時停止中 — 再接続しています"
+    },
+    "notify": {
+      "telegramButton": "Telegram で最新情報を受け取る",
+      "telegramHint": "Telegram が開きます。別の端末ではこのコードを読み取ってください。",
+      "telegramQr": "Telegram のリンク",
+      "telegramExpires": "このリンクは1回のみ、15分間有効です。",
+      "pushButton": "通知をオンにする",
+      "pushIsOn": "通知はオンです",
+      "pushOff": "オフにする",
+      "pushDenied": "通知がブロックされています。このアプリの設定で許可してください。",
+      "pushUnsupported": "このブラウザは通知を表示できません。Telegram をご利用ください。",
+      "iosTitle": "iPhone・iPad では、まずこのページをホーム画面に追加してください",
+      "ios1": "共有ボタンをタップします。",
+      "ios2": "「ホーム画面に追加」を選びます。",
+      "ios3": "ホーム画面から MoMo's を開き、「通知をオンにする」をタップします。",
+      "linkFailed": "リンクを作成できませんでした。もう一度お試しください。",
+      "sectionTitle": "スマートフォンで最新情報"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Wikimedia Commons の仮の写真です。MoMo’s 自身の写真が届くまで使用します。",
     "by": "写真：{author}",
     "source": "出典"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "MoMo's の {room} 号室と接続しました。リクエスト、注文、保存したイベントの最新情報がここに届きます。\nお部屋のページ：{url}",
+    "rescan": "このリンクは期限切れか、すでに使用されています。お部屋のページを開き、もう一度「Telegram で最新情報を受け取る」をタップしてください。",
+    "howto": "最新情報を受け取るには、お部屋のページを開き（キオスクの「お部屋」画面の QR を読み取ってください）、「Telegram で最新情報を受け取る」をタップしてください。",
+    "stopped": "接続を解除しました。今後ここに最新情報は届きません。",
+    "help": "/stop を送信すると通知が止まります。",
+    "pushOn": "{room} 号室の通知がオンになりました。",
+    "request": "{item}のリクエストの状況：{status}。",
+    "order": "Big Buns のご注文 {number} の状況：{status}。",
+    "reminder": "リマインダー：{event} は {time} に始まります。"
   }
 }

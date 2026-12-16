@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "실시간 업데이트 일시 중지됨 — 다시 연결하는 중"
+    },
+    "notify": {
+      "telegramButton": "Telegram으로 소식 받기",
+      "telegramHint": "Telegram이 열립니다. 다른 기기에서는 이 코드를 스캔하세요.",
+      "telegramQr": "Telegram 링크",
+      "telegramExpires": "이 링크는 15분 동안 한 번만 사용할 수 있습니다.",
+      "pushButton": "알림 켜기",
+      "pushIsOn": "알림이 켜져 있습니다",
+      "pushOff": "끄기",
+      "pushDenied": "알림이 차단되었습니다. 이 앱의 설정에서 허용해 주세요.",
+      "pushUnsupported": "이 브라우저는 알림을 표시할 수 없습니다. Telegram을 이용하세요.",
+      "iosTitle": "iPhone이나 iPad에서는 먼저 이 페이지를 홈 화면에 추가하세요",
+      "ios1": "공유 버튼을 누릅니다.",
+      "ios2": "“홈 화면에 추가”를 선택합니다.",
+      "ios3": "홈 화면에서 MoMo's를 열고 “알림 켜기”를 누릅니다.",
+      "linkFailed": "링크를 만들 수 없습니다. 다시 시도해 주세요.",
+      "sectionTitle": "휴대폰으로 소식 받기"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Wikimedia Commons의 임시 사진입니다. MoMo’s 자체 사진이 준비될 때까지 사용합니다.",
     "by": "사진: {author}",
     "source": "출처"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "MoMo's {room}호 객실과 연결되었습니다. 요청, 주문, 저장한 이벤트 소식이 여기로 옵니다.\n객실 페이지: {url}",
+    "rescan": "이 링크는 만료되었거나 이미 사용되었습니다. 객실 페이지를 열고 “Telegram으로 소식 받기”를 다시 눌러 주세요.",
+    "howto": "소식을 받으려면 객실 페이지를 열고(키오스크 ‘내 객실’ 화면의 QR을 스캔) “Telegram으로 소식 받기”를 누르세요.",
+    "stopped": "연결이 해제되었습니다. 더 이상 여기로 소식이 오지 않습니다.",
+    "help": "소식을 그만 받으려면 /stop 을 보내세요.",
+    "pushOn": "{room}호 객실 알림이 켜졌습니다.",
+    "request": "{item} 요청 상태: {status}.",
+    "order": "Big Buns 주문 {number} 상태: {status}.",
+    "reminder": "알림: {event}이(가) {time}에 시작합니다."
   }
 }

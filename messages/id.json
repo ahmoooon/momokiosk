@@ -632,6 +632,23 @@
     },
     "live": {
       "paused": "Pembaruan langsung dijeda — menghubungkan ulang"
+    },
+    "notify": {
+      "telegramButton": "Dapatkan kabar di Telegram",
+      "telegramHint": "Membuka Telegram. Di perangkat lain, pindai kode ini.",
+      "telegramQr": "Tautan Telegram",
+      "telegramExpires": "Tautan ini berlaku sekali, selama 15 menit.",
+      "pushButton": "Aktifkan notifikasi",
+      "pushIsOn": "Notifikasi aktif",
+      "pushOff": "Matikan",
+      "pushDenied": "Notifikasi diblokir. Izinkan di Pengaturan untuk aplikasi ini.",
+      "pushUnsupported": "Browser ini tidak dapat menampilkan notifikasi. Gunakan Telegram.",
+      "iosTitle": "Di iPhone atau iPad, tambahkan halaman ini ke Layar Utama terlebih dahulu",
+      "ios1": "Ketuk tombol Bagikan.",
+      "ios2": "Pilih “Tambah ke Layar Utama”.",
+      "ios3": "Buka MoMo's dari Layar Utama dan ketuk “Aktifkan notifikasi”.",
+      "linkFailed": "Tautan tidak dapat dibuat. Silakan coba lagi.",
+      "sectionTitle": "Kabar di ponsel Anda"
     }
   },
   "credits": {
@@ -639,5 +656,17 @@
     "intro": "Foto sementara dari Wikimedia Commons, sampai foto MoMo’s sendiri siap.",
     "by": "Foto: {author}",
     "source": "Sumber"
+  },
+  "notify": {
+    "title": "MoMo's",
+    "connected": "Terhubung ke kamar {room} di MoMo's. Kabar tentang permintaan, pesanan, dan acara yang Anda simpan akan dikirim ke sini.\nHalaman kamar Anda: {url}",
+    "rescan": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Buka halaman kamar Anda dan ketuk “Dapatkan kabar di Telegram” lagi.",
+    "howto": "Untuk mendapatkan kabar, buka halaman kamar Anda (pindai QR di layar Kamar Anda pada kios) lalu ketuk “Dapatkan kabar di Telegram”.",
+    "stopped": "Terputus. Anda tidak akan menerima kabar lagi di sini.",
+    "help": "Kirim /stop untuk berhenti menerima kabar.",
+    "pushOn": "Notifikasi aktif untuk kamar {room}.",
+    "request": "Permintaan {item} Anda sekarang: {status}.",
+    "order": "Pesanan Big Buns {number} Anda sekarang: {status}.",
+    "reminder": "Pengingat: {event} dimulai pukul {time}."
   }
 }
