@@ -89,4 +89,12 @@ Questions go to Gemini's free tier. The primary model's free quota is small; a f
 
 ## 10. Notifications
 
-Telegram, email and web push arrive in M9 and will be documented here then.
+Checked-in guests can get updates on their own phone: when staff move a request or a Big Buns order, and about an hour before an event they saved. There is **no email** (deviation 15). Nothing is sent to a guest who has not turned updates on.
+
+- **How a guest turns them on.** On the room page (scan the QR on the kiosk's *Your room* screen): *Get updates on Telegram* opens the MoMo's bot with a one-time link (15 minutes, also shown as a QR), or *Turn on notifications* for web push. On an iPhone or iPad, web push works only after *Share → Add to Home Screen* and opening the room from that icon; the room page shows these steps.
+- **Stopping.** Send `/stop` to the bot, or tap *Turn off* on the room page. Check-out and **Reset demo** remove every link and subscription of the stay.
+- **Reminders.** A database job (`momo-reminders`, pg_cron) calls `/api/cron/reminders` every minute with a key kept in the database (`cron_keys`). Each reminder is sent once.
+- **Log.** Every send is a row in `notification_log` (channel, trigger, status, error). Status `sent`, `failed`, `blocked` (guest blocked the bot: link removed) or `gone` (subscription expired: removed). Tests write `fake`.
+- **Credentials (names only).** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_BOT_USERNAME`, `TELEGRAM_WEBHOOK_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, set in Vercel and `.env.local`.
+- **After changing the bot token or webhook secret,** run `npm run telegram-webhook` once. It points the bot at production and prints yes/no.
+- **Free.** Telegram's bot API and browser push services cost nothing; pg_cron and pg_net are included in Supabase's free plan.

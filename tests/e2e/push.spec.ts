@@ -31,10 +31,12 @@ test('the kiosk and each room page link their own app manifest', async ({ page, 
   expect(kioskHref).toBe('/kiosk.webmanifest');
   expect((await (await request.get(kioskHref!)).json()).start_url).toBe('/kiosk');
 
+  // A fresh tab: the kiosk page's own client navigation can interrupt a second goto.
   const s = await checkedInStay();
-  await page.goto(`/room/${s.roomToken}`);
-  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
-  const roomHref = await page.locator('link[rel="manifest"]').getAttribute('href');
+  const room = await page.context().newPage();
+  await room.goto(`/room/${s.roomToken}`);
+  await expect(room.locator('link[rel="manifest"]')).toHaveCount(1);
+  const roomHref = await room.locator('link[rel="manifest"]').getAttribute('href');
   const manifest = await (await request.get(roomHref!)).json();
   expect(manifest.start_url).toBe(`/room/${s.roomToken}`);
   expect(manifest.display).toBe('standalone');

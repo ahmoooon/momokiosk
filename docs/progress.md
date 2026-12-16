@@ -205,3 +205,12 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - Docs: `docs/operating-guide.md`, `docs/milestones/M8-test-list.md` (mapped to the 12 lines of spec §08), deviation 3 note, M8 decisions.
 - Verification: lint clean, typecheck clean, vitest 319/319, check-messages clean, production build, bundle check clean (72 files). Playwright full run 285/285 (11.2 min).
 
+## M9 build (2026-12-16)
+
+- Notifications by Telegram and web push for checked-in guests; no email (deviation 15). Turned on from the room page: a one-time Telegram link (button and QR, 15 minutes) or "Turn on notifications"; iPhone/iPad show the Add to Home Screen steps first.
+- Sent on staff request and Big Buns order status changes, and for saved events starting within the hour (pg_cron every minute, each reminder once). Every send is logged in `notification_log`; a blocked bot or expired subscription is removed.
+- Check-out and Reset demo remove the stay's links and subscriptions. `/stop` in Telegram, or Turn off on the room page, stops updates.
+- Each room page has its own app manifest; the kiosk manifest moved to `/kiosk.webmanifest`.
+- `npm run telegram-webhook` points the bot at production (prints yes/no). Docs: operating guide §10, `docs/milestones/M9-test-list.md`, deviation 15, M9 decisions.
+- Verification: lint clean, typecheck clean, vitest 323/323, check-messages clean, production build, bundle check clean (73 files). Playwright full run 298/299 (12.1 min); the one failure was a navigation race in the new manifest test, fixed and re-run 3 times green (push.spec 5/5).
+

@@ -130,3 +130,12 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 - **Device settings at `/staff/device` (user's choice, option A).** Behind the staff login; guests cannot reach it. QR input (camera, scanner, both) is stored in this browser's `localStorage` (`momo.qrInput`) because it belongs to the physical iPad. Sound test unlocks Web Audio inside the tap. Full screen uses `requestFullscreen` (webkit fallback); where unsupported the page points to Home Screen + Guided Access.
 - **Operating guide.** `docs/operating-guide.md`: iPad setup, Guided Access, hotspot backup, reset, where credentials live (names only), Google daily caps, a five-minute pre-show check and a troubleshooting table.
 
+## M9 Notifications (2026-12-16)
+
+- **Channels.** Telegram (bot, one-time 15-minute deep link from the room page) and web push (VAPID). No email (deviation 15).
+- **New tables only.** `telegram_link_tokens` (hashed, single use), `telegram_links`, `push_subscriptions`, `cron_keys`; all cascade from `reservations`, so Reset demo clears them.
+- **Never blocking.** Sends run after the response (`after()`); every attempt is logged in `notification_log`; Telegram 403 removes the link and push 404/410 removes the subscription, with no retry.
+- **Reminders.** `pg_cron` + `pg_net` call `/api/cron/reminders` each minute; the key lives only in the database. Reminders are claimed through `reminders.notified_at`, so each is sent once.
+- **Language.** Each link or subscription keeps the language the guest used when turning it on; messages come from the same 16 locale files.
+- **Manifests.** The kiosk manifest moved to `/kiosk.webmanifest`; each room page has its own (`/room/<token>/manifest.webmanifest`) so an iOS Home Screen app opens that guest's room, which iOS needs for web push.
+- **Tests.** The Playwright server runs with `NOTIFY_FAKE=1`: nothing reaches Telegram or push services, rows are logged as `fake`.
