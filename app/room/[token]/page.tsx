@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { EventBanner } from '@/components/room/EventBanner';
+import { TelegramConnect } from '@/components/room/TelegramConnect';
 import { RequestStatusBadge } from '@/components/ui/RequestStatusBadge';
 import { getInbox } from '@/lib/db/inbox';
 import { findByRoomToken } from '@/lib/db/reservations';
@@ -70,6 +71,15 @@ export default async function RoomPage({ params }: PageProps<'/room/[token]'>) {
         nowIso={now.toISOString()}
         events={inbox.reminders.map((r) => ({ id: r.event.id, title: r.event.title, startsAt: r.event.startsAt, endsAt: r.event.endsAt }))}
       />
+
+      <section aria-labelledby="notify-h" className="flex flex-col gap-3">
+        <h2 id="notify-h" className={sectionTitle}>
+          {t('room.notify.sectionTitle')}
+        </h2>
+        <div className={`${card} flex flex-col gap-5 py-5`}>
+          <TelegramConnect roomToken={token} />
+        </div>
+      </section>
 
       <section aria-labelledby="requests-h" className="flex flex-col gap-2">
         <h2 id="requests-h" className={sectionTitle}>
