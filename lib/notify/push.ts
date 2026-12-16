@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import { sendNotification, setVapidDetails } from 'web-push';
 import { notifyEnv } from '../env.ts';
 import { isNotifyFake, type SendResult } from './telegram.ts';
 
@@ -13,10 +13,10 @@ export async function sendPush(
   try {
     if (!ready) {
       const env = notifyEnv();
-      webpush.setVapidDetails(env.VAPID_SUBJECT, env.NEXT_PUBLIC_VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
+      setVapidDetails(env.VAPID_SUBJECT, env.NEXT_PUBLIC_VAPID_PUBLIC_KEY, env.VAPID_PRIVATE_KEY);
       ready = true;
     }
-    await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 3600, timeout: 8000 });
+    await sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, JSON.stringify(payload), { TTL: 3600, timeout: 8000 });
     return { result: 'sent' };
   } catch (e) {
     const status = (e as { statusCode?: number }).statusCode;

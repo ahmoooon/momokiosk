@@ -4,6 +4,7 @@ import { getFormatter, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { LiveRefresh } from '@/components/realtime/LiveRefresh';
 import { EventBanner } from '@/components/room/EventBanner';
+import { PushToggle } from '@/components/room/PushToggle';
 import { TelegramConnect } from '@/components/room/TelegramConnect';
 import { RequestStatusBadge } from '@/components/ui/RequestStatusBadge';
 import { getInbox } from '@/lib/db/inbox';
@@ -14,7 +15,10 @@ import { DAY_FORMAT, EVENT_TIME_FORMAT, MONEY_FORMAT, dayToDate } from '@/lib/i1
 import { roomTopic } from '@/lib/realtime/topics';
 import { isEventEnded } from '@/lib/rules/events';
 
-export const metadata: Metadata = { robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: PageProps<'/room/[token]'>): Promise<Metadata> {
+  const token = normaliseToken((await params).token);
+  return { robots: { index: false, follow: false }, manifest: token ? `/room/${token}/manifest.webmanifest` : undefined };
+}
 
 /**
  * The verified guest's room page (M2 spec §6.4): stay, live request statuses,
@@ -78,6 +82,7 @@ export default async function RoomPage({ params }: PageProps<'/room/[token]'>) {
         </h2>
         <div className={`${card} flex flex-col gap-5 py-5`}>
           <TelegramConnect roomToken={token} />
+          <PushToggle roomToken={token} vapidKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? ''} />
         </div>
       </section>
 
