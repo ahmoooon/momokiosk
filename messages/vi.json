@@ -665,6 +665,7 @@
     "stopped": "Đã ngắt kết nối. Bạn sẽ không nhận cập nhật ở đây nữa.",
     "help": "Gửi /stop để dừng nhận cập nhật.",
     "pushOn": "Đã bật thông báo cho phòng {room}.",
+    "checkedIn": "Chào mừng bạn đến MoMo's! Bạn đã nhận phòng {room}. Cập nhật về yêu cầu, đơn hàng và sự kiện đã lưu sẽ được gửi qua email. Trang phòng của bạn:",
     "request": "Yêu cầu {item} của bạn hiện: {status}.",
     "order": "Đơn Big Buns {number} của bạn hiện: {status}.",
     "reminder": "Nhắc nhở: {event} bắt đầu lúc {time}."

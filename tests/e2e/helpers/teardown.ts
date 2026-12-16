@@ -16,6 +16,9 @@ export default async function teardown(): Promise<void> {
   if (tc.error) throw new Error(`teardown translations failed: ${tc.error.code}`);
   const malls = await db.from('mall_directories').delete().like('place_id', 'e2e-%');
   if (malls.error) throw new Error(`teardown mall directories failed: ${malls.error.code}`);
+  // Only the test server (NOTIFY_FAKE=1) writes status "fake".
+  const nl = await db.from('notification_log').delete().eq('status', 'fake');
+  if (nl.error) throw new Error(`teardown notification log failed: ${nl.error.code}`);
 }
 
 /** Menu items staff tests add are named `[e2e] …`. */

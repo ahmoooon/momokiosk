@@ -926,6 +926,7 @@
     "stopped": "Disconnected. You won't get more updates here.",
     "help": "Send /stop to stop updates.",
     "pushOn": "Notifications are on for room {room}.",
+    "checkedIn": "Welcome to MoMo's! You're checked in to room {room}. Updates on your requests, orders and saved events will arrive by email. Your room page:",
     "request": "Your {item} request is now: {status}.",
     "order": "Your Big Buns order {number} is now: {status}.",
     "reminder": "Reminder: {event} starts at {time}."

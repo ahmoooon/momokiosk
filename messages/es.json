@@ -665,6 +665,7 @@
     "stopped": "Desconectado. Ya no recibirá novedades aquí.",
     "help": "Envíe /stop para dejar de recibir novedades.",
     "pushOn": "Las notificaciones están activadas para la habitación {room}.",
+    "checkedIn": "¡Bienvenido a MoMo's! Ya hiciste el check-in en la habitación {room}. Recibirás por correo electrónico las novedades de tus solicitudes, pedidos y eventos guardados. La página de tu habitación:",
     "request": "Su solicitud ({item}) ahora está: {status}.",
     "order": "Su pedido de Big Buns {number} ahora está: {status}.",
     "reminder": "Recordatorio: {event} empieza a las {time}."

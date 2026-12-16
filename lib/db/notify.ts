@@ -10,6 +10,7 @@ export const hashToken = (token: string) => createHash('sha256').update(token).d
 export type Channels = {
   telegram: { id: string; chatId: number; locale: string }[];
   push: { id: string; endpoint: string; p256dh: string; auth: string; locale: string }[];
+  email: { address: string; locale: string }[];
 };
 
 export async function createLinkToken(reservationId: string, locale: string): Promise<string> {
@@ -55,12 +56,17 @@ export async function unlinkChat(chatId: number): Promise<number> {
 
 export async function channelsFor(reservationId: string): Promise<Channels> {
   const db = getServiceClient();
-  const [tg, push] = await Promise.all([
+  const [tg, push, email] = await Promise.all([
     db.from('telegram_links').select('id, chat_id, locale').eq('reservation_id', reservationId),
     db.from('push_subscriptions').select('id, endpoint, p256dh, auth, locale').eq('reservation_id', reservationId),
+    db.from('email_subscriptions').select('locale, reservations!inner(guest_email)').eq('reservation_id', reservationId),
   ]);
-  if (tg.error || push.error) throw new Error('channels read failed');
-  return { telegram: tg.data.map((r) => ({ id: r.id, chatId: r.chat_id, locale: r.locale })), push: push.data };
+  if (tg.error || push.error || email.error) throw new Error('channels read failed');
+  return {
+    telegram: tg.data.map((r) => ({ id: r.id, chatId: r.chat_id, locale: r.locale })),
+    push: push.data,
+    email: email.data.map((r) => ({ address: r.reservations.guest_email, locale: r.locale })),
+  };
 }
 
 export async function savePushSubscription(s: { reservationId: string; endpoint: string; p256dh: string; auth: string; locale: string }): Promise<void> {
@@ -81,6 +87,16 @@ export async function deleteTelegramLink(id: string): Promise<void> {
   if (error) throw new Error(`telegram link delete failed: ${error.code}`);
 }
 
+/** Check-in: email updates start, in the kiosk language. True only the first time (a repeated check-in call sends nothing). */
+export async function startEmailUpdates(reservationId: string, locale: string): Promise<boolean> {
+  const { data, error } = await getServiceClient()
+    .from('email_subscriptions')
+    .upsert({ reservation_id: reservationId, locale }, { onConflict: 'reservation_id', ignoreDuplicates: true })
+    .select('reservation_id');
+  if (error) throw new Error(`email updates start failed: ${error.code}`);
+  return data.length > 0;
+}
+
 /** Check-out: the guest stops getting updates on every channel. */
 export async function removeChannels(reservationId: string): Promise<void> {
   const db = getServiceClient();
@@ -88,11 +104,12 @@ export async function removeChannels(reservationId: string): Promise<void> {
     db.from('telegram_links').delete().eq('reservation_id', reservationId),
     db.from('push_subscriptions').delete().eq('reservation_id', reservationId),
     db.from('telegram_link_tokens').delete().eq('reservation_id', reservationId),
+    db.from('email_subscriptions').delete().eq('reservation_id', reservationId),
   ]);
   if (results.some((r) => r.error)) throw new Error('channel clean-up failed');
 }
 
-export type LogRow = { reservationId: string | null; channel: 'telegram' | 'push'; trigger: string; status: string; error?: string | null };
+export type LogRow = { reservationId: string | null; channel: 'telegram' | 'push' | 'email'; trigger: string; status: string; error?: string | null };
 
 export async function logNotification(row: LogRow): Promise<void> {
   const { error } = await getServiceClient()

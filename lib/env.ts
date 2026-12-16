@@ -26,8 +26,8 @@ export const ENV_GROUPS = {
   ],
   M4: ['GEMINI_API_KEY'],
   M9: [
-    'RESEND_API_KEY',
-    'EMAIL_FROM',
+    'GMAIL_USER',
+    'GMAIL_APP_PASSWORD',
     'NEXT_PUBLIC_VAPID_PUBLIC_KEY',
     'VAPID_PRIVATE_KEY',
     'VAPID_SUBJECT',

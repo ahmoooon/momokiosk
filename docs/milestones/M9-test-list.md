@@ -2,6 +2,12 @@
 
 Production: **https://momoaikiosk.vercel.app**. Devices: the kiosk **iPad**, a **laptop** for `/staff`, and a **phone** with Telegram installed (Android Chrome, or an iPhone for the Home Screen steps). Start with **Reset demo** and check in a guest on the iPad.
 
+## 0. Email
+1. Check in Demo Guest A on the iPad in Japanese (or any language). *Expect:* within a minute, an email from the hotel Gmail in that language with the room number and the room page link.
+2. Staff move one of that guest's requests. *Expect:* an email "Your … request is now: …".
+3. Check out. Move an old request again. *Expect:* no more email.
+- Needs `GMAIL_USER` and `GMAIL_APP_PASSWORD` in Vercel. Automated: `notify-triggers.spec.ts`.
+
 ## 1. Telegram
 1. iPad → *Your room* → scan the room QR with the phone → room page → **Get updates on Telegram**. *Expect:* a Telegram button and a QR, "expires in 15 minutes".
 2. Tap the button → Telegram opens the MoMo's bot → **Start**. *Expect:* "Connected to room … at MoMo's" with the room page link.

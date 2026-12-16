@@ -665,6 +665,7 @@
     "stopped": "已断开连接。您将不再在这里收到更新。",
     "help": "发送 /stop 停止接收更新。",
     "pushOn": "{room} 号房的通知已开启。",
+    "checkedIn": "欢迎来到 MoMo's！您已入住 {room} 号房。您的请求、订单和已保存活动的最新消息将通过电子邮件发送。您的房间页面：",
     "request": "您的{item}请求现在：{status}。",
     "order": "您的 Big Buns 订单 {number} 现在：{status}。",
     "reminder": "提醒：{event} 将于 {time} 开始。"

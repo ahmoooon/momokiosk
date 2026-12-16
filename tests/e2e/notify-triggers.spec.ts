@@ -10,7 +10,7 @@ import { loginAsStaff } from './helpers/staff.ts';
 test.describe.configure({ mode: 'default' });
 
 const db = () => getServiceClient();
-const TRIGGERS = ['request_status', 'order_status', 'event_reminder'];
+const TRIGGERS = ['request_status', 'order_status', 'event_reminder', 'checked_in'];
 
 /** A checked-in stay with one (fake) Telegram chat, so every notification leaves one log row. */
 async function connectedStay() {
@@ -79,8 +79,23 @@ test('the reminders cron route needs its key and sends each due reminder once', 
   expect(await logs(r.id, 'event_reminder')).toHaveLength(1);
 });
 
-test('check-out removes the stay’s Telegram links and push subscriptions', async ({ request }) => {
+test('check-in emails the guest once, in the kiosk language, with the room page link', async ({ page, baseURL }) => {
+  const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
+  await page.context().addCookies([{ name: 'NEXT_LOCALE', value: 'ja', url: baseURL! }]);
+  const request = page.request;
+  const headers = { 'x-kiosk-device': randomUUID() };
+  expect((await request.post('/api/kiosk/lookup', { headers, data: { purpose: 'checkin', method: 'qr', token: r.qrToken } })).status()).toBe(200);
+  expect((await request.post('/api/kiosk/checkin', { headers })).status()).toBe(200);
+  expect((await request.post('/api/kiosk/checkin', { headers })).status()).toBe(200);
+  expect((await db().from('email_subscriptions').select('locale').eq('reservation_id', r.id)).data).toEqual([{ locale: 'ja' }]);
+  await expect.poll(() => logs(r.id, 'checked_in')).toEqual([{ channel: 'email', status: 'fake' }]);
+  await new Promise((done) => setTimeout(done, 1500));
+  expect(await logs(r.id, 'checked_in')).toHaveLength(1);
+});
+
+test('check-out removes the stay’s Telegram links, push subscriptions and email updates', async ({ request }) => {
   const r = await connectedStay();
+  await db().from('email_subscriptions').insert({ reservation_id: r.id, locale: 'en' });
   await db().from('push_subscriptions').insert({ reservation_id: r.id, endpoint: `https://push.example.test/e2e/${r.id}`, p256dh: 'k', auth: 'a', locale: 'en' });
   const lookup = await request.post('/api/kiosk/lookup', {
     headers: { 'x-kiosk-device': randomUUID() },
@@ -90,4 +105,5 @@ test('check-out removes the stay’s Telegram links and push subscriptions', asy
   expect((await request.post('/api/kiosk/checkout', { data: { paid: false } })).status()).toBe(200);
   expect((await db().from('telegram_links').select('id').eq('reservation_id', r.id)).data).toEqual([]);
   expect((await db().from('push_subscriptions').select('id').eq('reservation_id', r.id)).data).toEqual([]);
+  expect((await db().from('email_subscriptions').select('reservation_id').eq('reservation_id', r.id)).data).toEqual([]);
 });

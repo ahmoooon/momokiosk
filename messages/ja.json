@@ -665,6 +665,7 @@
     "stopped": "接続を解除しました。今後ここに最新情報は届きません。",
     "help": "/stop を送信すると通知が止まります。",
     "pushOn": "{room} 号室の通知がオンになりました。",
+    "checkedIn": "MoMo's へようこそ！{room} 号室にチェックインしました。リクエスト、注文、保存したイベントの最新情報はメールでお届けします。お部屋のページ：",
     "request": "{item}のリクエストの状況：{status}。",
     "order": "Big Buns のご注文 {number} の状況：{status}。",
     "reminder": "リマインダー：{event} は {time} に始まります。"

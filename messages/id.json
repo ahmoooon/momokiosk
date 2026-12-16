@@ -665,6 +665,7 @@
     "stopped": "Terputus. Anda tidak akan menerima kabar lagi di sini.",
     "help": "Kirim /stop untuk berhenti menerima kabar.",
     "pushOn": "Notifikasi aktif untuk kamar {room}.",
+    "checkedIn": "Selamat datang di MoMo's! Anda sudah check-in di kamar {room}. Kabar tentang permintaan, pesanan, dan acara yang Anda simpan akan dikirim lewat email. Halaman kamar Anda:",
     "request": "Permintaan {item} Anda sekarang: {status}.",
     "order": "Pesanan Big Buns {number} Anda sekarang: {status}.",
     "reminder": "Pengingat: {event} dimulai pukul {time}."

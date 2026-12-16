@@ -551,6 +551,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -1107,6 +1108,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -1663,6 +1665,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -2219,6 +2222,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -2775,6 +2779,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -3331,6 +3336,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -3887,6 +3893,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -4443,6 +4450,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -4999,6 +5007,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -5555,6 +5564,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -6111,6 +6121,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -6667,6 +6678,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -7223,6 +7235,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -7779,6 +7792,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"
@@ -8335,6 +8349,7 @@
   "notify.stopped": "a2269fa6e29a653e",
   "notify.help": "84f89198fc3a0bbe",
   "notify.pushOn": "2b51e30be6babcec",
+  "notify.checkedIn": "eaa52098565c6c09",
   "notify.request": "e217184a7d6cc8d5",
   "notify.order": "d35ab17f2c6a5238",
   "notify.reminder": "749cb8d267aa7304"

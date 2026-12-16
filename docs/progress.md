@@ -214,3 +214,9 @@ Manual test list: `docs/milestones/v4-test-list.md`.
 - `npm run telegram-webhook` points the bot at production (prints yes/no). Docs: operating guide §10, `docs/milestones/M9-test-list.md`, deviation 15, M9 decisions.
 - Verification: lint clean, typecheck clean, vitest 323/323, check-messages clean, production build, bundle check clean (73 files). Playwright full run 298/299 (12.1 min); the one failure was a navigation race in the new manifest test, fixed and re-run 3 times green (push.spec 5/5).
 
+## M9 email (2026-12-16)
+
+- Email through a Gmail account (SMTP, `nodemailer`, user-approved; deviation 15 updated). Welcome email at check-in with the room page link (brief trigger 1), then request, order and reminder updates, in the kiosk language; stops at check-out and reset.
+- New table `email_subscriptions` (migration `m9_email`). Email stays off until `GMAIL_USER` and `GMAIL_APP_PASSWORD` are set.
+- Verification: lint, typecheck, vitest 324/324, check-messages, build, bundle check clean (73 files); Playwright full run 301/301 (15.2 min).
+

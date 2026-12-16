@@ -665,6 +665,7 @@
     "stopped": "Getrennt. Sie bekommen hier keine Neuigkeiten mehr.",
     "help": "Senden Sie /stop, um Neuigkeiten zu beenden.",
     "pushOn": "Mitteilungen für Zimmer {room} sind an.",
+    "checkedIn": "Willkommen bei MoMo's! Sie sind in Zimmer {room} eingecheckt. Neuigkeiten zu Ihren Anfragen, Bestellungen und gespeicherten Veranstaltungen erhalten Sie per E-Mail. Ihre Zimmerseite:",
     "request": "Ihre Anfrage ({item}) ist jetzt: {status}.",
     "order": "Ihre Big-Buns-Bestellung {number} ist jetzt: {status}.",
     "reminder": "Erinnerung: {event} beginnt um {time}."

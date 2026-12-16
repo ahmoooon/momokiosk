@@ -132,7 +132,8 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 
 ## M9 Notifications (2026-12-16)
 
-- **Channels.** Telegram (bot, one-time 15-minute deep link from the room page) and web push (VAPID). No email (deviation 15).
+- **Channels.** Telegram (bot, one-time 15-minute deep link from the room page), web push (VAPID) and email through Gmail SMTP (deviation 15).
+- **Email.** Started at check-in by a row in the new `email_subscriptions` table holding the kiosk language (reservations have no language column, and existing tables stay unchanged). The row also makes the welcome email send once even if the check-in call repeats. Each email is the message plus the room page link; the subject is "MoMo's". Off until the Gmail credentials are set.
 - **New tables only.** `telegram_link_tokens` (hashed, single use), `telegram_links`, `push_subscriptions`, `cron_keys`; all cascade from `reservations`, so Reset demo clears them.
 - **Never blocking.** Sends run after the response (`after()`); every attempt is logged in `notification_log`; Telegram 403 removes the link and push 404/410 removes the subscription, with no retry.
 - **Reminders.** `pg_cron` + `pg_net` call `/api/cron/reminders` each minute; the key lives only in the database. Reminders are claimed through `reminders.notified_at`, so each is sent once.

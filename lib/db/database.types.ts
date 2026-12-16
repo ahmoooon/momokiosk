@@ -64,6 +64,33 @@ export type Database = {
         }
         Relationships: []
       }
+      email_subscriptions: {
+        Row: {
+          created_at: string
+          locale: string
+          reservation_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          locale: string
+          reservation_id: string
+        }
+        Update: {
+          created_at?: string
+          locale?: string
+          reservation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "email_subscriptions_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: true
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       events: {
         Row: {
           availability: string

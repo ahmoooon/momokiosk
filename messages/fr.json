@@ -665,6 +665,7 @@
     "stopped": "Déconnecté. Vous ne recevrez plus de nouvelles ici.",
     "help": "Envoyez /stop pour arrêter les nouvelles.",
     "pushOn": "Les notifications sont activées pour la chambre {room}.",
+    "checkedIn": "Bienvenue chez MoMo's ! Vous êtes enregistré dans la chambre {room}. Les nouvelles de vos demandes, commandes et événements enregistrés vous arriveront par e-mail. La page de votre chambre :",
     "request": "Votre demande ({item}) est maintenant : {status}.",
     "order": "Votre commande Big Buns {number} est maintenant : {status}.",
     "reminder": "Rappel : {event} commence à {time}."

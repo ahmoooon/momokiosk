@@ -665,6 +665,7 @@
     "stopped": "Sambungan diputuskan. Anda tidak akan menerima kemas kini lagi di sini.",
     "help": "Hantar /stop untuk menghentikan kemas kini.",
     "pushOn": "Pemberitahuan dihidupkan untuk bilik {room}.",
+    "checkedIn": "Selamat datang ke MoMo's! Anda telah daftar masuk ke bilik {room}. Makluman tentang permintaan, pesanan dan acara yang anda simpan akan dihantar melalui e-mel. Halaman bilik anda:",
     "request": "Permintaan {item} anda kini: {status}.",
     "order": "Pesanan Big Buns {number} anda kini: {status}.",
     "reminder": "Peringatan: {event} bermula pada {time}."
