@@ -48,6 +48,22 @@ export type Database = {
         }
         Relationships: []
       }
+      cron_keys: {
+        Row: {
+          key: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          name: string
+        }
+        Update: {
+          key?: string
+          name?: string
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           availability: string
@@ -436,6 +452,45 @@ export type Database = {
           },
         ]
       }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string
+          endpoint: string
+          id: string
+          locale: string
+          p256dh: string
+          reservation_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          created_at?: string
+          endpoint: string
+          id?: string
+          locale?: string
+          p256dh: string
+          reservation_id: string
+        }
+        Update: {
+          auth?: string
+          created_at?: string
+          endpoint?: string
+          id?: string
+          locale?: string
+          p256dh?: string
+          reservation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       rate_limits: {
         Row: {
           created_at: string
@@ -709,6 +764,75 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "service_requests_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      telegram_link_tokens: {
+        Row: {
+          created_at: string
+          expires_at: string
+          locale: string
+          reservation_id: string
+          token_hash: string
+          used_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          locale?: string
+          reservation_id: string
+          token_hash: string
+          used_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          locale?: string
+          reservation_id?: string
+          token_hash?: string
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telegram_link_tokens_reservation_id_fkey"
+            columns: ["reservation_id"]
+            isOneToOne: false
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      telegram_links: {
+        Row: {
+          chat_id: number
+          created_at: string
+          id: string
+          locale: string
+          reservation_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chat_id: number
+          created_at?: string
+          id?: string
+          locale?: string
+          reservation_id: string
+        }
+        Update: {
+          chat_id?: number
+          created_at?: string
+          id?: string
+          locale?: string
+          reservation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telegram_links_reservation_id_fkey"
             columns: ["reservation_id"]
             isOneToOne: false
             referencedRelation: "reservations"
