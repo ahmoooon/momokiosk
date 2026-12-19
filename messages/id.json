@@ -79,7 +79,10 @@
       "sessionEnded": "Kembali ke layar sambutan…",
       "found": "Pemesanan ditemukan",
       "stay": "Masa inap",
-      "nightsUnit": "{count, plural, other {malam}}"
+      "nightsUnit": "{count, plural, other {malam}}",
+      "noBookingTitle": "Belum memesan?",
+      "noBookingHint": "Pindai dengan ponsel Anda untuk memesan kamar, lalu pindai QR pemesanan Anda di sini.",
+      "noBookingQrLabel": "Kode QR situs pemesanan"
     },
     "keycard": {
       "title": "Buat kartu kunci",

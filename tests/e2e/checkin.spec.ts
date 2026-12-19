@@ -161,3 +161,9 @@ test('Done ends the session', async ({ page }) => {
   const res = await page.request.post('/api/kiosk/checkin');
   expect(res.status()).toBe(401);
 });
+
+test('a walk-in with no booking gets a QR to book on their phone', async ({ page, baseURL }) => {
+  await openCheckIn(page);
+  await expect(page.getByText(c.noBookingTitle)).toBeVisible();
+  await expect(page.getByRole('img', { name: c.noBookingQrLabel })).toHaveAttribute('data-qr-payload', `${new URL(baseURL!).origin}/book`);
+});

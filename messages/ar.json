@@ -79,7 +79,10 @@
       "sessionEnded": "جارٍ العودة إلى شاشة الترحيب…",
       "found": "تم العثور على الحجز",
       "stay": "الإقامة",
-      "nightsUnit": "{count, plural, zero {ليلة} one {ليلة} two {ليلتان} few {ليالٍ} many {ليلة} other {ليلة}}"
+      "nightsUnit": "{count, plural, zero {ليلة} one {ليلة} two {ليلتان} few {ليالٍ} many {ليلة} other {ليلة}}",
+      "noBookingTitle": "لا يوجد حجز؟",
+      "noBookingHint": "امسح الرمز بهاتفك لحجز غرفة، ثم امسح رمز QR الخاص بحجزك هنا.",
+      "noBookingQrLabel": "رمز QR لموقع الحجز"
     },
     "keycard": {
       "title": "إصدار بطاقة المفتاح",

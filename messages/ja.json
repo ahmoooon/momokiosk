@@ -79,7 +79,10 @@
       "sessionEnded": "ようこそ画面に戻ります…",
       "found": "予約が見つかりました",
       "stay": "滞在",
-      "nightsUnit": "{count, plural, other {泊}}"
+      "nightsUnit": "{count, plural, other {泊}}",
+      "noBookingTitle": "ご予約がない方",
+      "noBookingHint": "スマートフォンでスキャンしてお部屋を予約し、その後ここで予約のQRコードをスキャンしてください。",
+      "noBookingQrLabel": "予約サイトのQRコード"
     },
     "keycard": {
       "title": "カードキーの作成",

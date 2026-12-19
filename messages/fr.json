@@ -79,7 +79,10 @@
       "sessionEnded": "Retour à l’écran d’accueil…",
       "found": "Réservation trouvée",
       "stay": "Séjour",
-      "nightsUnit": "{count, plural, one {nuit} other {nuits}}"
+      "nightsUnit": "{count, plural, one {nuit} other {nuits}}",
+      "noBookingTitle": "Pas de réservation ?",
+      "noBookingHint": "Scannez avec votre téléphone pour réserver une chambre, puis scannez ici le QR de votre réservation.",
+      "noBookingQrLabel": "QR code du site de réservation"
     },
     "keycard": {
       "title": "Créer votre carte-clé",

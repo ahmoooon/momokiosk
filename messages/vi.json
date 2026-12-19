@@ -79,7 +79,10 @@
       "sessionEnded": "Đang quay về màn hình chào…",
       "found": "Đã tìm thấy đặt phòng",
       "stay": "Lưu trú",
-      "nightsUnit": "{count, plural, other {đêm}}"
+      "nightsUnit": "{count, plural, other {đêm}}",
+      "noBookingTitle": "Chưa đặt phòng?",
+      "noBookingHint": "Quét bằng điện thoại để đặt phòng, sau đó quét mã QR đặt phòng của bạn tại đây.",
+      "noBookingQrLabel": "Mã QR trang web đặt phòng"
     },
     "keycard": {
       "title": "Tạo thẻ phòng",

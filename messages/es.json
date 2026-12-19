@@ -79,7 +79,10 @@
       "sessionEnded": "Volviendo a la pantalla de bienvenida…",
       "found": "Reserva encontrada",
       "stay": "Estancia",
-      "nightsUnit": "{count, plural, one {noche} other {noches}}"
+      "nightsUnit": "{count, plural, one {noche} other {noches}}",
+      "noBookingTitle": "¿No tiene reserva?",
+      "noBookingHint": "Escanee con su teléfono para reservar una habitación y luego escanee aquí el QR de su reserva.",
+      "noBookingQrLabel": "Código QR del sitio de reservas"
     },
     "keycard": {
       "title": "Crear tu tarjeta llave",

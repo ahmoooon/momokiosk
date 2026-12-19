@@ -79,7 +79,10 @@
       "sessionEnded": "Kembali ke skrin alu-aluan…",
       "found": "Tempahan ditemui",
       "stay": "Penginapan",
-      "nightsUnit": "{count, plural, other {malam}}"
+      "nightsUnit": "{count, plural, other {malam}}",
+      "noBookingTitle": "Tiada tempahan?",
+      "noBookingHint": "Imbas dengan telefon anda untuk menempah bilik, kemudian imbas QR tempahan anda di sini.",
+      "noBookingQrLabel": "Kod QR laman web tempahan"
     },
     "keycard": {
       "title": "Buat kad kunci anda",

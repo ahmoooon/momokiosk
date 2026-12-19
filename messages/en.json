@@ -79,7 +79,10 @@
       "sessionEnded": "Returning to the welcome screen…",
       "found": "Booking found",
       "stay": "Stay",
-      "nightsUnit": "{count, plural, one {night} other {nights}}"
+      "nightsUnit": "{count, plural, one {night} other {nights}}",
+      "noBookingTitle": "No booking?",
+      "noBookingHint": "Scan with your phone to book a room, then scan your booking QR here.",
+      "noBookingQrLabel": "Booking website QR code"
     },
     "keycard": {
       "title": "Make your keycard",

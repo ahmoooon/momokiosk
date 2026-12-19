@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { KeycardSimulator, type CheckInSuccess } from '@/components/kiosk/KeycardSimulator';
 import { useKioskBack, useReturnToWelcome } from '@/components/kiosk/KioskShell';
 import { StayDetails } from '@/components/kiosk/StayDetails';
@@ -24,11 +24,13 @@ type State =
   | { step: 'error'; message: string; leaving: boolean };
 
 const SESSION_EXPIRED_RETURN_MS = 3000;
+const noSubscribe = () => () => {};
 
 /** Check-in: verify → details → keycard → done (spec §6.6, §6.11). */
 export default function CheckInPage() {
   const t = useTranslations();
   const router = useRouter();
+  const origin = useSyncExternalStore(noSubscribe, () => window.location.origin, () => '');
   const errorText = useErrorText();
   const [state, setState] = useState<State>({ step: 'verify' });
   const returnToWelcome = useReturnToWelcome();
@@ -78,6 +80,17 @@ export default function CheckInPage() {
       <h1 className="text-sign font-bold">{t('kiosk.checkin.title')}</h1>
 
       {state.step === 'verify' ? <VerifyStep purpose="checkin" onVerified={onVerified} /> : null}
+
+      {/* Walk-ins book on their own phone; the kiosk never creates bookings (brief). */}
+      {state.step === 'verify' && origin ? (
+        <div className="grid items-center gap-6 rounded-card border-3 border-ink bg-white p-6 sm:grid-cols-[1fr_auto]">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-kiosk-title font-semibold">{t('kiosk.checkin.noBookingTitle')}</h2>
+            <p className="text-kiosk-body text-ink-muted">{t('kiosk.checkin.noBookingHint')}</p>
+          </div>
+          <QrCodeClient value={`${origin}/book`} label={t('kiosk.checkin.noBookingQrLabel')} size={160} />
+        </div>
+      ) : null}
 
       {state.step === 'details' ? (
         <StayDetails

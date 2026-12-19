@@ -79,7 +79,10 @@
       "sessionEnded": "Возвращаемся на экран приветствия…",
       "found": "Бронирование найдено",
       "stay": "Проживание",
-      "nightsUnit": "{count, plural, one {ночь} few {ночи} many {ночей} other {ночи}}"
+      "nightsUnit": "{count, plural, one {ночь} few {ночи} many {ночей} other {ночи}}",
+      "noBookingTitle": "Нет брони?",
+      "noBookingHint": "Отсканируйте телефоном, чтобы забронировать номер, затем отсканируйте здесь QR-код брони.",
+      "noBookingQrLabel": "QR-код сайта бронирования"
     },
     "keycard": {
       "title": "Ключ-карта",

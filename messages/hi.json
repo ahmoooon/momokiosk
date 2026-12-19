@@ -79,7 +79,10 @@
       "sessionEnded": "स्वागत स्क्रीन पर लौट रहे हैं…",
       "found": "बुकिंग मिल गई",
       "stay": "ठहराव",
-      "nightsUnit": "{count, plural, one {रात} other {रातें}}"
+      "nightsUnit": "{count, plural, one {रात} other {रातें}}",
+      "noBookingTitle": "बुकिंग नहीं है?",
+      "noBookingHint": "कमरा बुक करने के लिए अपने फ़ोन से स्कैन करें, फिर अपनी बुकिंग का QR यहाँ स्कैन करें।",
+      "noBookingQrLabel": "बुकिंग वेबसाइट का QR कोड"
     },
     "keycard": {
       "title": "अपना की-कार्ड बनाएँ",

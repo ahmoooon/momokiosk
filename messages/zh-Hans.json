@@ -79,7 +79,10 @@
       "sessionEnded": "正在返回欢迎页面…",
       "found": "已找到预订",
       "stay": "住宿",
-      "nightsUnit": "{count, plural, other {晚}}"
+      "nightsUnit": "{count, plural, other {晚}}",
+      "noBookingTitle": "没有预订？",
+      "noBookingHint": "用手机扫码预订房间，然后在这里扫描您的预订二维码。",
+      "noBookingQrLabel": "预订网站二维码"
     },
     "keycard": {
       "title": "制作房卡",

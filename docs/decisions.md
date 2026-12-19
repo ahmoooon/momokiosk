@@ -140,3 +140,7 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 - **Language.** Each link or subscription keeps the language the guest used when turning it on; messages come from the same 16 locale files.
 - **Manifests.** The kiosk manifest moved to `/kiosk.webmanifest`; each room page has its own (`/room/<token>/manifest.webmanifest`) so an iOS Home Screen app opens that guest's room, which iOS needs for web push.
 - **Tests.** The Playwright server runs with `NOTIFY_FAKE=1`: nothing reaches Telegram or push services, rows are logged as `fake`.
+
+## Walk-in guests (2026-12-19)
+
+- **Book on the phone, not the kiosk.** A guest with no booking sees a "No booking?" card on the check-in screen with a QR to `/book`. They book on their own phone, then scan the booking QR at the kiosk. The kiosk still never creates bookings (brief rule kept, user's choice over full kiosk booking).

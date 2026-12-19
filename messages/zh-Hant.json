@@ -79,7 +79,10 @@
       "sessionEnded": "正在返回歡迎畫面…",
       "found": "已找到訂房",
       "stay": "住宿",
-      "nightsUnit": "{count, plural, other {晚}}"
+      "nightsUnit": "{count, plural, other {晚}}",
+      "noBookingTitle": "沒有預訂？",
+      "noBookingHint": "用手機掃碼預訂房間，然後在這裡掃描您的預訂 QR 碼。",
+      "noBookingQrLabel": "預訂網站 QR 碼"
     },
     "keycard": {
       "title": "製作房卡",

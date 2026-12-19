@@ -79,7 +79,10 @@
       "sessionEnded": "Zurück zum Begrüßungsbildschirm…",
       "found": "Buchung gefunden",
       "stay": "Aufenthalt",
-      "nightsUnit": "{count, plural, one {Nacht} other {Nächte}}"
+      "nightsUnit": "{count, plural, one {Nacht} other {Nächte}}",
+      "noBookingTitle": "Keine Buchung?",
+      "noBookingHint": "Scannen Sie mit Ihrem Handy, um ein Zimmer zu buchen, und scannen Sie dann hier den QR-Code Ihrer Buchung.",
+      "noBookingQrLabel": "QR-Code der Buchungswebsite"
     },
     "keycard": {
       "title": "Schlüsselkarte erstellen",

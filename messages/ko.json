@@ -79,7 +79,10 @@
       "sessionEnded": "환영 화면으로 돌아가는 중…",
       "found": "예약을 찾았습니다",
       "stay": "숙박",
-      "nightsUnit": "{count, plural, other {박}}"
+      "nightsUnit": "{count, plural, other {박}}",
+      "noBookingTitle": "예약이 없으신가요?",
+      "noBookingHint": "휴대폰으로 스캔해 객실을 예약한 뒤, 여기서 예약 QR 코드를 스캔하세요.",
+      "noBookingQrLabel": "예약 웹사이트 QR 코드"
     },
     "keycard": {
       "title": "카드 키 만들기",

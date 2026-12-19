@@ -79,7 +79,10 @@
       "sessionEnded": "กำลังกลับไปหน้าต้อนรับ…",
       "found": "พบการจองแล้ว",
       "stay": "การเข้าพัก",
-      "nightsUnit": "{count, plural, other {คืน}}"
+      "nightsUnit": "{count, plural, other {คืน}}",
+      "noBookingTitle": "ยังไม่ได้จอง?",
+      "noBookingHint": "สแกนด้วยโทรศัพท์เพื่อจองห้องพัก แล้วสแกน QR การจองของคุณที่นี่",
+      "noBookingQrLabel": "คิวอาร์โค้ดเว็บไซต์จองห้องพัก"
     },
     "keycard": {
       "title": "ทำคีย์การ์ด",
