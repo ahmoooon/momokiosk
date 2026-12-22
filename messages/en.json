@@ -347,7 +347,7 @@
       "label": "Your question",
       "placeholder": "Ask about food, places, getting around or the hotel…",
       "ask": "Ask",
-      "notice": "Questions are processed by Google Gemini. Don't enter personal information.",
+      "notice": "Questions are processed by Google Gemini. Don't enter personal information. Common questions may be shown to other guests.",
       "samplesLabel": "Try asking",
       "samples": [
         "Where is the nearest mamak open now?",

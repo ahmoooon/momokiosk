@@ -347,7 +347,7 @@
       "label": "Tu pregunta",
       "placeholder": "Pregunta por comida, lugares, transporte o el hotel…",
       "ask": "Preguntar",
-      "notice": "Las preguntas las procesa Google Gemini. No escribas datos personales.",
+      "notice": "Las preguntas las procesa Google Gemini. No escribas datos personales. Las preguntas frecuentes pueden mostrarse a otros huéspedes.",
       "samplesLabel": "Prueba a preguntar",
       "samples": [
         "¿El restaurante mamak abierto más cercano?",

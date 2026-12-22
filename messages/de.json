@@ -347,7 +347,7 @@
       "label": "Ihre Frage",
       "placeholder": "Fragen Sie nach Essen, Orten, Verkehr oder dem Hotel…",
       "ask": "Fragen",
-      "notice": "Fragen werden von Google Gemini verarbeitet. Geben Sie keine persönlichen Daten ein.",
+      "notice": "Fragen werden von Google Gemini verarbeitet. Geben Sie keine persönlichen Daten ein. Häufige Fragen können anderen Gästen angezeigt werden.",
       "samplesLabel": "Fragen Sie zum Beispiel",
       "samples": [
         "Nächstes Mamak-Restaurant, das jetzt geöffnet hat?",

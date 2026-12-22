@@ -347,7 +347,7 @@
       "label": "Soalan anda",
       "placeholder": "Tanya tentang makanan, tempat, pengangkutan atau hotel…",
       "ask": "Tanya",
-      "notice": "Soalan diproses oleh Google Gemini. Jangan masukkan maklumat peribadi.",
+      "notice": "Soalan diproses oleh Google Gemini. Jangan masukkan maklumat peribadi. Soalan lazim mungkin dipaparkan kepada tetamu lain.",
       "samplesLabel": "Cuba tanya",
       "samples": [
         "Di mana restoran mamak terdekat yang buka sekarang?",

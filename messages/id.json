@@ -347,7 +347,7 @@
       "label": "Pertanyaan Anda",
       "placeholder": "Tanya soal makanan, tempat, transportasi atau hotel…",
       "ask": "Tanya",
-      "notice": "Pertanyaan diproses oleh Google Gemini. Jangan ketik data pribadi.",
+      "notice": "Pertanyaan diproses oleh Google Gemini. Jangan ketik data pribadi. Pertanyaan umum dapat ditampilkan kepada tamu lain.",
       "samplesLabel": "Coba tanyakan",
       "samples": [
         "Warung mamak terdekat yang buka sekarang?",

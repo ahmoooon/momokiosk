@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      ask_questions: {
+        Row: {
+          asked_at: string
+          id: number
+          locale: string
+          question: string
+        }
+        ComputedFields: never
+        Insert: {
+          asked_at?: string
+          id?: never
+          locale: string
+          question: string
+        }
+        Update: {
+          asked_at?: string
+          id?: never
+          locale?: string
+          question?: string
+        }
+        Relationships: []
+      }
       big_buns_settings: {
         Row: {
           closes_at: string

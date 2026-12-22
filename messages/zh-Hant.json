@@ -347,7 +347,7 @@
       "label": "您的問題",
       "placeholder": "詢問美食、地點、交通或飯店…",
       "ask": "提問",
-      "notice": "問題由 Google Gemini 處理。請勿輸入個人資料。",
+      "notice": "問題由 Google Gemini 處理。請勿輸入個人資料。常見問題可能會展示給其他客人。",
       "samplesLabel": "試著問問",
       "samples": [
         "最近還在營業的嘛嘛檔在哪裡？",

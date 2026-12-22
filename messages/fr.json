@@ -347,7 +347,7 @@
       "label": "Votre question",
       "placeholder": "Posez une question sur la cuisine, les lieux, les transports ou l’hôtel…",
       "ask": "Demander",
-      "notice": "Les questions sont traitées par Google Gemini. Ne saisissez pas de données personnelles.",
+      "notice": "Les questions sont traitées par Google Gemini. Ne saisissez pas de données personnelles. Les questions fréquentes peuvent être montrées à d’autres clients.",
       "samplesLabel": "Essayez de demander",
       "samples": [
         "Le restaurant mamak ouvert le plus proche ?",

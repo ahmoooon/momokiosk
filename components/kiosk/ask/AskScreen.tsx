@@ -33,7 +33,7 @@ const MAX_TURNS = 6;
  * only fill the box. The last 6 turns live here and go with each question;
  * leaving the screen forgets them.
  */
-export function AskScreen({ fake, hotel }: { fake: boolean; hotel: Hotel }) {
+export function AskScreen({ fake, hotel, popular = [] }: { fake: boolean; hotel: Hotel; popular?: string[] }) {
   const t = useTranslations('kiosk.ask');
   const tCommon = useTranslations('common');
   const tServices = useTranslations('kiosk.services');
@@ -110,7 +110,7 @@ export function AskScreen({ fake, hotel }: { fake: boolean; hotel: Hotel }) {
         <section aria-label={t('samplesLabel')} className="flex flex-col gap-3">
           <h2 className="text-kiosk-small font-bold">{t('samplesLabel')}</h2>
           <div className="flex flex-wrap gap-2">
-            {(t.raw('samples') as string[]).map((q) => (
+            {[...(t.raw('samples') as string[]), ...popular].map((q) => (
               <button
                 key={q}
                 type="button"

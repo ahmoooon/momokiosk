@@ -347,7 +347,7 @@
       "label": "Câu hỏi của bạn",
       "placeholder": "Hỏi về đồ ăn, địa điểm, di chuyển hoặc khách sạn…",
       "ask": "Hỏi",
-      "notice": "Câu hỏi được xử lý bởi Google Gemini. Đừng nhập thông tin cá nhân.",
+      "notice": "Câu hỏi được xử lý bởi Google Gemini. Đừng nhập thông tin cá nhân. Các câu hỏi phổ biến có thể được hiển thị cho khách khác.",
       "samplesLabel": "Thử hỏi",
       "samples": [
         "Quán mamak gần nhất đang mở cửa?",

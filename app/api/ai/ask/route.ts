@@ -1,9 +1,11 @@
+import { after } from 'next/server';
 import { z } from 'zod';
-import { askMoMo } from '@/lib/ai/agent';
+import { askMoMo, FALLBACK_REPLY } from '@/lib/ai/agent';
 import { cacheAnswer, cachedAnswer } from '@/lib/ai/answer-cache';
-import { AiBusy, modelClient } from '@/lib/ai/gemini';
+import { AiBusy, isAiFake, modelClient } from '@/lib/ai/gemini';
 import { MAX_TURNS } from '@/lib/ai/history';
 import { apiError } from '@/lib/api-errors';
+import { recordQuestion } from '@/lib/db/ask-questions';
 import { registerRateHit } from '@/lib/db/rate-limits';
 import { LOCALES } from '@/lib/i18n/locales';
 import { MapsUnavailable } from '@/lib/maps/types';
@@ -30,8 +32,9 @@ const body = z.object({
 const deviceSchema = z.uuid();
 
 /**
- * Ask MoMo (M4 spec §5.2). Only the Ask button calls this. Nothing about the
- * question or answer is stored. Gemini busy on every model → 503 ai_busy, so
+ * Ask MoMo (M4 spec §5.2). Only the Ask button calls this. Only the text of a
+ * first question is kept (lib/db/ask-questions), never the device or the
+ * answer. Gemini busy on every model → 503 ai_busy, so
  * the screen can offer map search instead.
  */
 export async function POST(request: Request) {
@@ -50,6 +53,10 @@ export async function POST(request: Request) {
     if (cached) return Response.json(cached);
     const answer = await askMoMo({ ...parsed.data, now: new Date() }, modelClient());
     await cacheAnswer(lang, question, history, answer);
+    // First questions only (a follow-up makes no sense alone); never test questions.
+    if (history.length === 0 && answer.reply !== FALLBACK_REPLY && !isAiFake()) {
+      after(() => recordQuestion(lang, question).catch((e) => console.error('ask question not saved:', (e as Error).message)));
+    }
     return Response.json(answer);
   } catch (e) {
     if (e instanceof AiBusy) return apiError('ai_busy', 503);

@@ -1,7 +1,9 @@
 import { KioskPage } from '@/components/kiosk/KioskPage';
 import { AskScreen } from '@/components/kiosk/ask/AskScreen';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { MallsScreen } from '@/components/kiosk/malls/MallsScreen';
 import { DiscoverScreen } from '@/components/kiosk/maps/DiscoverScreen';
+import { popularQuestions } from '@/lib/db/ask-questions';
 import { DEFAULT_CATEGORY, isCategory } from '@/lib/maps/categories';
 import { isMapsFake } from '@/lib/maps/google';
 import { hotel } from '@/lib/maps/hotel';
@@ -15,9 +17,12 @@ export default async function DiscoverPage({ searchParams }: PageProps<'/kiosk/d
   const q = (one(params.q) ?? '').trim().slice(0, 100);
   const h = hotel();
   if (one(params.mode) === 'ask') {
+    const samples = (await getTranslations('kiosk.ask')).raw('samples') as string[];
+    // The page still works when the database does not answer: only the fixed samples show.
+    const popular = await popularQuestions(await getLocale(), samples).catch(() => []);
     return (
       <KioskPage>
-        <AskScreen fake={isMapsFake()} hotel={h} />
+        <AskScreen fake={isMapsFake()} hotel={h} popular={popular} />
       </KioskPage>
     );
   }
