@@ -95,11 +95,20 @@ test.describe('with a real upcoming event', () => {
   });
 });
 
-test('photo credits list all six photographers', async ({ page }) => {
+test('the hero cycles through MoMo’s five photos and the Big Buns and Playground tiles use MoMo’s own', async ({ page }) => {
+  await open(page);
+  const hero = page.locator('[data-testid="hero-slides"] img');
+  await expect(hero).toHaveCount(5);
+  for (let i = 1; i <= 5; i++) await expect(hero.nth(i - 1)).toHaveAttribute('src', new RegExp(`momo-hero-${i}-960`));
+  await expect(page.getByRole('link', { name: tiles.bigBuns }).locator('img')).toHaveAttribute('src', /momo-big-buns-960/);
+  await expect(page.getByRole('link', { name: tiles.playground }).locator('img')).toHaveAttribute('src', /momo-playground-960/);
+});
+
+test('photo credits list the four stand-in photographers', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: s.photoCredits }).click();
   const sheet = page.getByRole('dialog', { name: s.photoCredits });
-  for (const author of ['Mosa Meat', 'BaonguyenCaravelas', 'Jpatokal', 'Kelly Sikkema', 'Bigbug21', 'Unknown author']) {
+  for (const author of ['BaonguyenCaravelas', 'Jpatokal', 'Kelly Sikkema', 'Bigbug21']) {
     await expect(sheet).toContainText(author);
   }
 });

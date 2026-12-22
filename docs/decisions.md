@@ -144,3 +144,7 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 ## Walk-in guests (2026-12-19)
 
 - **Book on the phone, not the kiosk.** A guest with no booking sees a "No booking?" card on the check-in screen with a QR to `/book`. They book on their own phone, then scan the booking QR at the kiosk. The kiosk still never creates bookings (brief rule kept, user's choice over full kiosk booking).
+
+## MoMo's own photos (2026-12-22)
+
+- **Start screen.** The hero cycles through five of MoMo's photos (6 s each, crossfade); the Big Buns and Playground tiles use MoMo's own photos. The skyline and burger stand-ins are removed, so the credits list only the four stand-ins still shown. MoMo's own photos need no credit, like the menu photos.

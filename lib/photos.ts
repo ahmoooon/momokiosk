@@ -4,7 +4,7 @@
  * list, and the credits sheet and /credits page are generated from it.
  * Never add an unlicensed or AI-generated venue photo.
  */
-export type PhotoKey = 'skyline' | 'burger' | 'rooftop' | 'nasiLemak' | 'towels' | 'train';
+export type PhotoKey = 'rooftop' | 'nasiLemak' | 'towels' | 'train';
 
 export type Photo = {
   src960: string;
@@ -26,30 +26,6 @@ const BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
 export const PHOTOS: Record<PhotoKey, Photo> = {
-  skyline: {
-    src960: '/photos/skyline-960.jpg',
-    src500: '/photos/skyline-500.jpg',
-    alt: 'Kuala Lumpur skyline at night',
-    title: 'Kuala Lumpur skyline',
-    author: 'Unknown author',
-    licence: 'CC0',
-    licenceUrl: CC0,
-    sourceUrl: commons('Kuala_Lumpur_skyline_long_exposure.jpg'),
-    width: 960,
-    height: 640,
-  },
-  burger: {
-    src960: '/photos/burger-960.jpg',
-    src500: '/photos/burger-500.jpg',
-    alt: 'A beef burger with cheese, tomato and red onion',
-    title: 'Burger',
-    author: 'Mosa Meat',
-    licence: 'CC BY 4.0',
-    licenceUrl: BY,
-    sourceUrl: commons('Cultivated_hamburger,_2013.jpg'),
-    width: 960,
-    height: 960,
-  },
   rooftop: {
     src960: '/photos/rooftop-960.jpg',
     src500: '/photos/rooftop-500.jpg',
@@ -102,3 +78,19 @@ export const PHOTOS: Record<PhotoKey, Photo> = {
 };
 
 export const PHOTO_LIST = Object.values(PHOTOS);
+
+/** MoMo's own photos (supplied 2026-12-22). Not stand-ins, so not in the credits list. */
+type OwnPhoto = { src960: string; src500: string; alt: string };
+const own = (name: string, alt: string): OwnPhoto => ({ src960: `/photos/${name}-960.jpg`, src500: `/photos/${name}-500.jpg`, alt });
+
+export const MOMO_PHOTOS = {
+  hero1: own('momo-hero-1', "A MoMo's room corridor with glowing wall lights and a bunk bed"),
+  hero2: own('momo-hero-2', "A wooden bunk bed in a MoMo's room"),
+  hero3: own('momo-hero-3', "A MoMo's drawstring bag on a textured wall"),
+  hero4: own('momo-hero-4', "MoMo's shampoo and body wash bottles"),
+  hero5: own('momo-hero-5', "A MoMo's double room with a neon light and shower"),
+  bigBuns: own('momo-big-buns', 'A Big Buns chicken burger'),
+  playground: own('momo-playground', "MoMo's Playground café seating"),
+} satisfies Record<string, OwnPhoto>;
+
+export const HERO_SLIDES = [MOMO_PHOTOS.hero1, MOMO_PHOTOS.hero2, MOMO_PHOTOS.hero3, MOMO_PHOTOS.hero4, MOMO_PHOTOS.hero5];

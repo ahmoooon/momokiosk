@@ -15,7 +15,9 @@ import { EVENT_TIME_FORMAT } from '@/lib/i18n/format';
 import { DEFAULT_LOCALE, isLocale } from '@/lib/i18n/locales';
 import { eventChip } from '@/lib/kiosk/event-chip';
 import { greetingFor } from '@/lib/kiosk/greeting';
-import { PHOTOS, PHOTO_LIST, type Photo } from '@/lib/photos';
+import { HERO_SLIDES, MOMO_PHOTOS, PHOTOS, PHOTO_LIST } from '@/lib/photos';
+
+type Photo = { src960: string; alt: string };
 import { EVENTS_TOPIC } from '@/lib/realtime/channels';
 import { KL_TZ } from '@/lib/time';
 import { NavLink } from '@/components/kiosk/NavLink';
@@ -125,13 +127,12 @@ export default async function StartScreen() {
         </div>
         <div className={styles.hero}>
           <div className={styles.slideClip} aria-hidden="true">
-            <div className={styles.slides}>
-              <div className={styles.slide}>
-                <Photo photo={PHOTOS.skyline} sizes="100vw" preload />
-              </div>
-              <div className={styles.slide}>
-                <Photo photo={PHOTOS.rooftop} sizes="100vw" />
-              </div>
+            <div className={styles.slides} data-testid="hero-slides">
+              {HERO_SLIDES.map((p, i) => (
+                <div key={p.src960} className={styles.slide}>
+                  <Photo photo={p} sizes="100vw" preload={i === 0} />
+                </div>
+              ))}
             </div>
           </div>
           <header className={styles.top}>
@@ -196,7 +197,7 @@ export default async function StartScreen() {
             <Cell span="span6" d={430}>
               <NavLink dir="forward" href="/kiosk/big-buns" className={tile}>
                 <span className={styles.photo}>
-                  <Photo photo={PHOTOS.burger} sizes="50vw" />
+                  <Photo photo={MOMO_PHOTOS.bigBuns} sizes="50vw" />
                 </span>
                 <span className={styles.tag}>{s('toYourRoom')}</span>
                 <span className={styles.lab} data-fit="big-buns">
@@ -207,7 +208,7 @@ export default async function StartScreen() {
             <Cell span="span6" d={470}>
               <NavLink dir="forward" href="/kiosk/playground" className={tile}>
                 <span className={styles.photo}>
-                  <Photo photo={PHOTOS.rooftop} sizes="50vw" />
+                  <Photo photo={MOMO_PHOTOS.playground} sizes="50vw" />
                 </span>
                 {chipText ? (
                   <span className={styles.live}>
@@ -266,7 +267,7 @@ export default async function StartScreen() {
             <SheetButton
               className={styles.creditsBtn}
               title={s('photoCredits')}
-              header={<SheetHeader photo={PHOTOS.skyline} />}
+              header={<SheetHeader photo={MOMO_PHOTOS.hero1} />}
               content={s('photoCredits')}
             >
               <p className={styles.sub}>{s('credits.intro')}</p>

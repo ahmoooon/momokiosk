@@ -14,9 +14,9 @@ async function search(page: Page, arrival: string, departure: string, guests: st
   await page.getByRole('button', { name: en.book.search.submit }).click();
 }
 
-test('the booking home shows the skyline and three colour-block room types with demo rates', async ({ page }) => {
+test('the booking home shows a MoMo photo and three colour-block room types with demo rates', async ({ page }) => {
   await page.goto('/book');
-  await expect(page.locator('img[src*="skyline"]')).toBeVisible();
+  await expect(page.locator('img[src*="momo-hero-1"]')).toBeVisible();
   const cards = page.getByRole('article');
   await expect(cards).toHaveCount(3);
   const fills = ['rgb(251, 206, 129)', 'rgb(148, 164, 151)', 'rgb(245, 155, 126)'];
