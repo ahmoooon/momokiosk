@@ -60,6 +60,11 @@ describe('Big Buns menu seed (MoMo’s published menu, March 2026)', () => {
     for (const item of MENU_SEED.filter((i) => !i.photo_url)) expect(item.photo_credit).toBeNull();
   });
 
+  it('gives Egg Mayo and Garlic Mushroom their own photos', () => {
+    expect(byCode('egg-mayo').photo_url).toBe('/menu/egg-mayo.jpg');
+    expect(byCode('garlic-mushroom').photo_url).toBe('/menu/garlic-mushroom.jpg');
+  });
+
   it('joins ingredients with " · " and keeps descriptions short', () => {
     expect(byCode('classic-beef').description).toBe('grilled beef · american cheese · lettuce · caramelised onions · gherkins');
     for (const item of MENU_SEED) {

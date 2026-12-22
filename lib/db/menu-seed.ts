@@ -46,6 +46,8 @@ export const MENU_PHOTOS = [
   'kimchi',
   'beef-rendang',
   'egg-mayo-garlic-mushroom',
+  'egg-mayo',
+  'garlic-mushroom',
   'spicy-relish',
   'garlic-cereal',
   'beef-bolognese',
@@ -91,8 +93,8 @@ export const MENU_SEED: SeedMenuItem[] = [
   ...category('toasties', [
     ['kimchi', 'Kimchi', 22, { veg: true, photo: 'kimchi', desc: ['kimchi', 'mozzarella', 'cheddar', 'american cheese'] }],
     ['beef-rendang', 'Beef Rendang', 28, { photo: 'beef-rendang', desc: ['pulled beef rendang', 'red sambal aioli', 'mozzarella', 'cheddar', 'american cheese'] }],
-    ['egg-mayo', 'Egg Mayo', 22, { veg: true, photo: 'egg-mayo-garlic-mushroom', desc: ['egg mayo', 'mozzarella', 'cheddar', 'american cheese'] }],
-    ['garlic-mushroom', 'Garlic Mushroom', 22, { veg: true, photo: 'egg-mayo-garlic-mushroom', desc: ['sauteed mushrooms', 'green sambal aioli', 'mozzarella', 'cheddar', 'american cheese'] }],
+    ['egg-mayo', 'Egg Mayo', 22, { veg: true, photo: 'egg-mayo', desc: ['egg mayo', 'mozzarella', 'cheddar', 'american cheese'] }],
+    ['garlic-mushroom', 'Garlic Mushroom', 22, { veg: true, photo: 'garlic-mushroom', desc: ['sauteed mushrooms', 'green sambal aioli', 'mozzarella', 'cheddar', 'american cheese'] }],
   ]),
   ...category('hotdogs', [
     ['spicy-relish', 'Spicy Relish', 15, { photo: 'spicy-relish', desc: ['butter-toasted bun', 'dijon mayonnaise', 'chicken hotdog', 'melted cheese', 'spicy relish'] }],
