@@ -42,3 +42,10 @@ describe('sample-question answer cache', () => {
     expect(await cachedAnswer('en', sample, [], 1)).toBeNull();
   });
 });
+
+it('offers ten sample questions, including the six added for the showcase', () => {
+  expect(en.kiosk.ask.samples).toHaveLength(10);
+  for (const q of ['What time does Big Buns open?', 'Where is the nearest train station?', 'Is there a shopping mall nearby?', 'How do I get to KLCC?', 'Any cafés open now near here?', 'Can I get two bottles of water?']) {
+    expect(en.kiosk.ask.samples).toContain(q);
+  }
+});

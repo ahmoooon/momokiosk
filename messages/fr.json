@@ -353,7 +353,13 @@
         "Le restaurant mamak ouvert le plus proche ?",
         "Comment aller à KLIA à 5 h du matin ?",
         "Puis-je avoir deux serviettes ?",
-        "À quelle heure est le petit-déjeuner ?"
+        "À quelle heure est le petit-déjeuner ?",
+        "À quelle heure ouvre Big Buns ?",
+        "Où est la gare la plus proche ?",
+        "Y a-t-il un centre commercial à proximité ?",
+        "Comment aller à KLCC ?",
+        "Des cafés ouverts en ce moment près d’ici ?",
+        "Puis-je avoir deux bouteilles d’eau ?"
       ],
       "thinking": "MoMo réfléchit…",
       "youAsked": "Vous avez demandé",
