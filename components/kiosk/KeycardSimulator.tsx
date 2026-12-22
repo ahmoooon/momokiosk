@@ -112,14 +112,19 @@ export function KeycardSimulator({
         <p className="text-kiosk-body text-ink-muted">{t('kiosk.keycard.instruction')}</p>
       </div>
 
-      <svg viewBox="0 0 320 200" role="img" aria-label={t('kiosk.keycard.readerLabel')} className="w-full max-w-md self-center">
-        <rect x="40" y="70" width="240" height="110" rx="22" fill="#26302a" />
-        <rect x="70" y="84" width="180" height="10" rx="5" fill="#4f5c53" />
-        <circle cx="250" cy="150" r="11" fill={LED[phase]} stroke="#fff8ec" strokeWidth="2" className={phase === 'encoding' || phase === 'detecting' ? 'loop animate-pulse' : ''} />
+      <svg viewBox="0 0 320 240" role="img" aria-label={t('kiosk.keycard.readerLabel')} className="w-full max-w-md self-center">
+        <defs>
+          <clipPath id="keycard-corners">
+            <rect x="124" y="4" width="72" height="120" rx="8" />
+          </clipPath>
+        </defs>
+        <rect x="40" y="110" width="240" height="110" rx="22" fill="#26302a" />
+        <rect x="70" y="124" width="180" height="10" rx="5" fill="#4f5c53" />
+        <circle cx="250" cy="190" r="11" fill={LED[phase]} stroke="#fff8ec" strokeWidth="2" className={phase === 'encoding' || phase === 'detecting' ? 'loop animate-pulse' : ''} />
+        {/* MoMo's own key card design (stamp rally artwork 1). */}
         <g className={`transition-transform duration-500 ${phase === 'idle' ? '' : 'translate-y-[34px]'}`}>
-          <rect x="95" y="10" width="130" height="82" rx="12" fill="#f59b7e" stroke="#26302a" strokeWidth="3" />
-          <text x="110" y="42" fontSize="19" fontWeight="800" fill="#26302a" fontFamily="var(--font-display)">MoMo’s</text>
-          <rect x="110" y="58" width="36" height="22" rx="4" fill="#fbce81" stroke="#26302a" strokeWidth="2" />
+          <image href="/photos/momo-keycard.jpg" x="124" y="4" width="72" height="120" preserveAspectRatio="xMidYMid slice" clipPath="url(#keycard-corners)" />
+          <rect x="124" y="4" width="72" height="120" rx="8" fill="none" stroke="#26302a" strokeWidth="3" />
         </g>
       </svg>
 

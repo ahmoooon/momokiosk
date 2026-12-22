@@ -167,3 +167,9 @@ test('a walk-in with no booking gets a QR to book on their phone', async ({ page
   await expect(page.getByText(c.noBookingTitle)).toBeVisible();
   await expect(page.getByRole('img', { name: c.noBookingQrLabel })).toHaveAttribute('data-qr-payload', `${new URL(baseURL!).origin}/book`);
 });
+
+test('the card reader shows MoMo’s own key card design', async ({ page }) => {
+  const r = await createTestReservation({ status: 'confirmed', arrivalOffset: 0, departureOffset: 1 });
+  await toKeycard(page, r);
+  await expect(page.getByRole('img', { name: k.readerLabel }).locator('image')).toHaveAttribute('href', /momo-keycard/);
+});
