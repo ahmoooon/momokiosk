@@ -148,3 +148,7 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 ## MoMo's own photos (2026-12-22)
 
 - **Start screen.** The hero cycles through five of MoMo's photos (6 s each, crossfade); the Big Buns and Playground tiles use MoMo's own photos. The skyline and burger stand-ins are removed, so the credits list only the four stand-ins still shown. MoMo's own photos need no credit, like the menu photos.
+
+## Ask MoMo model order (2026-12-23)
+
+- **Flash-Lite first.** `gemini-3.1-flash-lite` is now the primary model and `gemini-3.8-flash` the fallback. Production logs on 22 Dec showed Flash overloaded (503), out of free daily quota (429) or stalled past 20 s, while Flash-Lite answered in about 1 s. Staying on the free tier was the user's choice over a paid Claude or Gemini plan. Content translation stays on Flash-Lite.

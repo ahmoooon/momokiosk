@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AiBusy, BUSY_REST_MS, CALL_TIMEOUT_MS, FALLBACK_MODEL, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
+import { AiBusy, BUSY_REST_MS, CALL_TIMEOUT_MS, FALLBACK_MODEL, FLASH, FLASH_LITE, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
 
 const ok = { calls: [{ name: 'respond', args: { text: 'hi' } }], content: { role: 'model', parts: [] } };
 const busy = Object.assign(new Error('high demand'), { status: 503 });
@@ -99,15 +99,19 @@ describe('isBusyError', () => {
 });
 
 it('uses the model IDs confirmed in docs/progress.md', () => {
-  expect([PRIMARY_MODEL, FALLBACK_MODEL]).toEqual(['gemini-3.8-flash', 'gemini-3.1-flash-lite']);
+  expect([FLASH, FLASH_LITE]).toEqual(['gemini-3.8-flash', 'gemini-3.1-flash-lite']);
+});
+
+it('asks Flash-Lite first (it answered reliably while Flash was overloaded) and falls back to Flash', () => {
+  expect([PRIMARY_MODEL, FALLBACK_MODEL]).toEqual([FLASH_LITE, FLASH]);
 });
 
 describe('modelConfig', () => {
   const base = { temperature: 0.3, maxOutputTokens: 2048 };
-  it('asks the primary model to think only a little', () => {
-    expect(modelConfig(PRIMARY_MODEL, base)).toEqual({ ...base, thinkingConfig: { thinkingLevel: 'LOW' } });
+  it('asks Flash to think only a little', () => {
+    expect(modelConfig(FLASH, base)).toEqual({ ...base, thinkingConfig: { thinkingLevel: 'LOW' } });
   });
-  it('sends the fallback model the config unchanged', () => {
-    expect(modelConfig(FALLBACK_MODEL, base)).toEqual(base);
+  it('sends Flash-Lite the config unchanged', () => {
+    expect(modelConfig(FLASH_LITE, base)).toEqual(base);
   });
 });

@@ -1,4 +1,4 @@
-import { AiBusy, FALLBACK_MODEL, isAiFake, modelClient } from '../ai/gemini.ts';
+import { AiBusy, FLASH_LITE, isAiFake, modelClient } from '../ai/gemini.ts';
 import { getServiceClient } from '../db/client.ts';
 import type { HotelEvent } from '../db/events.ts';
 import type { BigBunsSettings, MenuItem } from '../db/menu.ts';
@@ -34,7 +34,7 @@ async function geminiTranslate(texts: string[], locale: Locale): Promise<string[
     return texts.map((t) => `[${locale}] ${t}`);
   }
   // The backup model only: the primary's small free allowance stays for Ask MoMo.
-  const reply = await modelClient()(FALLBACK_MODEL, [{ role: 'user', parts: [{ text: JSON.stringify(texts) }] }], {
+  const reply = await modelClient()(FLASH_LITE, [{ role: 'user', parts: [{ text: JSON.stringify(texts) }] }], {
     systemInstruction: instruction(locale),
     responseMimeType: 'application/json',
     temperature: 0.2,

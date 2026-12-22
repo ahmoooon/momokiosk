@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { FALLBACK_MODEL, modelClient } from '../lib/ai/gemini.ts';
+import { FLASH_LITE, modelClient } from '../lib/ai/gemini.ts';
 import { GLOSSARY } from '../lib/i18n/content-server.ts';
 import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from '../lib/i18n/locales.ts';
 import { markCurrent, runTranslate, type State, type TranslateModel } from '../lib/i18n/translate-messages.ts';
@@ -32,7 +32,7 @@ if (args.includes('--mark-current')) {
 }
 
 const model: TranslateModel = async (items, locale) => {
-  const reply = await modelClient()(FALLBACK_MODEL, [{ role: 'user', parts: [{ text: JSON.stringify(Object.fromEntries(items.map((i) => [i.key, i.text]))) }] }], {
+  const reply = await modelClient()(FLASH_LITE, [{ role: 'user', parts: [{ text: JSON.stringify(Object.fromEntries(items.map((i) => [i.key, i.text]))) }] }], {
     systemInstruction: [
       `Translate the values of this JSON object (UI strings of a hotel lobby kiosk in Kuala Lumpur) into the language with code "${locale}".`,
       'Reply with a JSON object with exactly the same keys. The key shows where the string appears; use it for context only.',

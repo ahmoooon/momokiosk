@@ -6,8 +6,11 @@ import { fakeModelClient } from './fake.ts';
  * AI_FAKE=1 (Playwright) it answers from tests/fixtures/ai instead.
  * Model IDs were looked up on the official models page (docs/progress.md).
  */
-export const PRIMARY_MODEL = 'gemini-3.8-flash';
-export const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
+export const FLASH = 'gemini-3.8-flash';
+export const FLASH_LITE = 'gemini-3.1-flash-lite';
+/** Flash-Lite first: in Dec 2026 Flash was often overloaded, out of free quota or stalled, while Flash-Lite answered in about 1 s. */
+export const PRIMARY_MODEL = FLASH_LITE;
+export const FALLBACK_MODEL = FLASH;
 
 export type FunctionCall = { name: string; args: Record<string, unknown> };
 /** One model turn: the functions it asked for, and its content to append to the conversation. */
@@ -87,12 +90,12 @@ export async function generateWithFallback(
 }
 
 /**
- * Per-model config. The primary model thinks by default, which made answers
- * slow and once used up the whole output limit; LOW keeps it brief. The
- * fallback model gets nothing extra (it doesn't think, and may refuse the setting).
+ * Per-model config. Flash thinks by default, which made answers slow and once
+ * used up the whole output limit; LOW keeps it brief. Flash-Lite gets nothing
+ * extra (it doesn't think, and may refuse the setting).
  */
 export function modelConfig(model: string, config: GenerateContentConfig): GenerateContentConfig {
-  return model === PRIMARY_MODEL ? { ...config, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : config;
+  return model === FLASH ? { ...config, thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : config;
 }
 
 let real: GoogleGenAI | null = null;
