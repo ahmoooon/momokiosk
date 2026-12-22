@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { askMoMo } from '@/lib/ai/agent';
+import { cacheAnswer, cachedAnswer } from '@/lib/ai/answer-cache';
 import { AiBusy, modelClient } from '@/lib/ai/gemini';
 import { MAX_TURNS } from '@/lib/ai/history';
 import { apiError } from '@/lib/api-errors';
@@ -44,7 +45,11 @@ export async function POST(request: Request) {
       const wait = await registerRateHit(`${l.prefix}:${device.data}`, l.max, l.windowSeconds);
       if (wait > 0) return apiError('rate_limited', 429, { retryAfterSec: wait });
     }
+    const { question, history, lang } = parsed.data;
+    const cached = await cachedAnswer(lang, question, history);
+    if (cached) return Response.json(cached);
     const answer = await askMoMo({ ...parsed.data, now: new Date() }, modelClient());
+    await cacheAnswer(lang, question, history, answer);
     return Response.json(answer);
   } catch (e) {
     if (e instanceof AiBusy) return apiError('ai_busy', 503);

@@ -152,3 +152,4 @@ Tokens live in `app/globals.css` (Tailwind `@theme`).
 ## Ask MoMo model order (2026-12-23)
 
 - **Flash-Lite first.** `gemini-3.1-flash-lite` is now the primary model and `gemini-3.8-flash` the fallback. Production logs on 22 Dec showed Flash overloaded (503), out of free daily quota (429) or stalled past 20 s, while Flash-Lite answered in about 1 s. Staying on the free tier was the user's choice over a paid Claude or Gemini plan. Content translation stays on Flash-Lite.
+- **Sample answers remembered.** An answer to a "Try asking" sample question, asked first and in the same language, is reused for 10 minutes (in memory, per server instance) to save free Gemini quota on showcase days. Typed questions, follow-ups, prepared hotel requests and could-not-answer replies are never reused. The answer keeps its original "checked at" time.
