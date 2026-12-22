@@ -136,8 +136,8 @@ export default async function StartScreen() {
             </div>
           </div>
           <header className={styles.top}>
-            <p className={`${styles.logo} ${styles.e}`} style={delay(60)} translate="no">
-              MoMo<i>’</i>s
+            <p className={`${styles.logo} ${styles.e}`} style={delay(60)}>
+              <Image src="/photos/momo-logo-cream.png" alt="MoMo's" width={475} height={128} preload />
             </p>
             <div className={`${styles.meta} ${styles.e}`} style={delay(100)}>
               <KlClock />

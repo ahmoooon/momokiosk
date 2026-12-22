@@ -104,6 +104,11 @@ test('the hero cycles through MoMo’s five photos and the Big Buns and Playgrou
   await expect(page.getByRole('link', { name: tiles.playground }).locator('img')).toHaveAttribute('src', /momo-playground-960/);
 });
 
+test('the top-left logo is MoMo’s script logo image', async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('img', { name: "MoMo's" }).first()).toHaveAttribute('src', /momo-logo-cream/);
+});
+
 test('photo credits list the four stand-in photographers', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: s.photoCredits }).click();

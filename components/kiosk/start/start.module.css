@@ -99,15 +99,13 @@
   justify-content: space-between;
   padding: 26px 32px;
 }
-.logo {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.75rem, 3.7vw, 2.5rem);
-  letter-spacing: -0.03em;
-}
-.logo i {
-  font-style: normal;
-  color: var(--color-butter);
+.logo img {
+  /* MoMo's script logo (cream PNG); the height sets the size, width follows. */
+  display: block;
+  height: clamp(2.75rem, 5.2vw, 3.5rem);
+  width: auto;
+  /* Thin strokes: a soft shadow keeps them legible on the bright slides. */
+  filter: drop-shadow(0 1px 4px rgb(38 48 42 / 0.6));
 }
 .meta {
   display: flex;
