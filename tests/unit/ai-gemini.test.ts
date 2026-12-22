@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-import { AiBusy, FALLBACK_MODEL, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AiBusy, CALL_TIMEOUT_MS, FALLBACK_MODEL, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
 
 const ok = { calls: [{ name: 'respond', args: { text: 'hi' } }], content: { role: 'model', parts: [] } };
 const busy = Object.assign(new Error('high demand'), { status: 503 });
@@ -38,6 +38,22 @@ describe('generateWithFallback', () => {
     const s = script([busy, busy, ok]);
     await generateWithFallback(s.client, [], {}, s.sleep);
     expect(s.models).toEqual([PRIMARY_MODEL, PRIMARY_MODEL, FALLBACK_MODEL]);
+  });
+  describe('a call that hangs', () => {
+    afterEach(() => vi.useRealTimers());
+    it('gives up on the primary after CALL_TIMEOUT_MS and goes straight to the fallback', async () => {
+      vi.useFakeTimers();
+      const models: string[] = [];
+      const client: ModelClient = (model) => {
+        models.push(model);
+        return model === PRIMARY_MODEL ? new Promise(() => {}) : Promise.resolve(ok);
+      };
+      const reply = generateWithFallback(client, [], {}, async () => {});
+      await vi.advanceTimersByTimeAsync(CALL_TIMEOUT_MS);
+      expect(await reply).toBe(ok);
+      expect(models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL]);
+      expect(CALL_TIMEOUT_MS).toBeLessThanOrEqual(25_000);
+    });
   });
   it('gives up as busy when every model is busy', async () => {
     const s = script([busy, busy, busy]);
