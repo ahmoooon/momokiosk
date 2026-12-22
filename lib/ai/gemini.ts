@@ -55,11 +55,14 @@ export const PRIMARY_REST_MS = 5 * 60_000;
 /** Per server instance; exported so tests can reset it. */
 export const primaryRest = { until: 0 };
 
+/** After a 503 or a stalled call the primary rests this long (it is often overloaded for minutes at a time). */
+export const BUSY_REST_MS = 60_000;
+
 /**
- * Primary → (1.5 s) primary again → fallback → AiBusy, for overload (503).
- * A call with no answer after CALL_TIMEOUT_MS goes straight to the fallback.
- * Out of quota: no retry, straight to the fallback, and the primary rests for
- * PRIMARY_REST_MS. Other errors are thrown as they are.
+ * Primary → fallback → (1.5 s) fallback again → AiBusy. Any busy primary
+ * (503, stalled past CALL_TIMEOUT_MS, out of quota) rests: BUSY_REST_MS, or
+ * PRIMARY_REST_MS for quota, so the next calls skip it and go to the fallback.
+ * Other errors are thrown as they are.
  */
 export async function generateWithFallback(
   client: ModelClient,
@@ -68,24 +71,16 @@ export async function generateWithFallback(
   sleep: (ms: number) => Promise<void> = sleepMs,
   clock: () => number = Date.now,
 ): Promise<ModelReply> {
-  const resting = clock() < primaryRest.until;
-  const attempts = resting ? [FALLBACK_MODEL] : [PRIMARY_MODEL, PRIMARY_MODEL, FALLBACK_MODEL];
+  const attempts = clock() < primaryRest.until ? [FALLBACK_MODEL, FALLBACK_MODEL] : [PRIMARY_MODEL, FALLBACK_MODEL, FALLBACK_MODEL];
   for (let i = 0; i < attempts.length; i++) {
     const model = attempts[i];
+    if (i > 0 && attempts[i - 1] === FALLBACK_MODEL) await sleep(1500);
     try {
       return await withTimeout(client(model, contents, config), CALL_TIMEOUT_MS);
     } catch (e) {
       if (!isBusyError(e)) throw e;
       console.error(`gemini busy (${model}):`, (e as Error).message.slice(0, 120));
-      if (model === PRIMARY_MODEL && isQuotaError(e)) {
-        primaryRest.until = clock() + PRIMARY_REST_MS;
-        i = attempts.lastIndexOf(FALLBACK_MODEL) - 1;
-      } else if (model === PRIMARY_MODEL && e instanceof CallTimeout) {
-        // A second 20 s wait on the same stalled model is too long for a guest: go to the fallback.
-        i = attempts.lastIndexOf(FALLBACK_MODEL) - 1;
-      } else if (i === 0 && !resting) {
-        await sleep(1500);
-      }
+      if (model === PRIMARY_MODEL) primaryRest.until = clock() + (isQuotaError(e) ? PRIMARY_REST_MS : BUSY_REST_MS);
     }
   }
   throw new AiBusy('all models busy');

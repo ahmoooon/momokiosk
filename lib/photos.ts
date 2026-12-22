@@ -21,7 +21,6 @@ export type Photo = {
 };
 
 const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
-const BY = 'https://creativecommons.org/licenses/by/4.0/';
 const BY_SA = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const commons = (file: string) => `https://commons.wikimedia.org/wiki/File:${file}`;
 

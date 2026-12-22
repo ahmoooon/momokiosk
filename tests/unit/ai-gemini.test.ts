@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AiBusy, CALL_TIMEOUT_MS, FALLBACK_MODEL, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
+import { AiBusy, BUSY_REST_MS, CALL_TIMEOUT_MS, FALLBACK_MODEL, PRIMARY_MODEL, PRIMARY_REST_MS, generateWithFallback, isBusyError, primaryRest, modelConfig, type ModelClient } from '../../lib/ai/gemini.ts';
 
 const ok = { calls: [{ name: 'respond', args: { text: 'hi' } }], content: { role: 'model', parts: [] } };
 const busy = Object.assign(new Error('high demand'), { status: 503 });
@@ -28,16 +28,19 @@ describe('generateWithFallback', () => {
     expect(await generateWithFallback(s.client, [], {}, s.sleep)).toBe(ok);
     expect(s.models).toEqual([PRIMARY_MODEL]);
   });
-  it('retries the primary once after 1.5 s when it is busy', async () => {
-    const s = script([busy, ok]);
-    await generateWithFallback(s.client, [], {}, s.sleep);
-    expect(s.models).toEqual([PRIMARY_MODEL, PRIMARY_MODEL]);
-    expect(s.slept).toEqual([1500]);
+  it('goes straight to the fallback when the primary is busy, and rests the primary for a minute', async () => {
+    const s = script([busy, ok, ok, ok]);
+    await generateWithFallback(s.client, [], {}, s.sleep, () => 1000);
+    await generateWithFallback(s.client, [], {}, s.sleep, () => 1000 + BUSY_REST_MS - 1);
+    await generateWithFallback(s.client, [], {}, s.sleep, () => 1000 + BUSY_REST_MS);
+    expect(s.models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL, FALLBACK_MODEL, PRIMARY_MODEL]);
+    expect(BUSY_REST_MS).toBe(60_000);
   });
-  it('then tries the fallback model', async () => {
+  it('retries the fallback once after 1.5 s', async () => {
     const s = script([busy, busy, ok]);
-    await generateWithFallback(s.client, [], {}, s.sleep);
-    expect(s.models).toEqual([PRIMARY_MODEL, PRIMARY_MODEL, FALLBACK_MODEL]);
+    expect(await generateWithFallback(s.client, [], {}, s.sleep)).toBe(ok);
+    expect(s.models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL, FALLBACK_MODEL]);
+    expect(s.slept).toEqual([1500]);
   });
   describe('a call that hangs', () => {
     afterEach(() => vi.useRealTimers());
@@ -72,10 +75,10 @@ describe('generateWithFallback', () => {
     await generateWithFallback(s.client, [], {}, s.sleep, () => 1000 + PRIMARY_REST_MS);
     expect(s.models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL, FALLBACK_MODEL, PRIMARY_MODEL]);
   });
-  it('is busy when the fallback also fails while the primary rests', async () => {
-    const s = script([quota, busy]);
+  it('is busy when the fallback fails twice while the primary rests', async () => {
+    const s = script([quota, busy, busy]);
     await expect(generateWithFallback(s.client, [], {}, s.sleep, () => 1000)).rejects.toBeInstanceOf(AiBusy);
-    expect(s.models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL]);
+    expect(s.models).toEqual([PRIMARY_MODEL, FALLBACK_MODEL, FALLBACK_MODEL]);
   });
   it('does not hide other errors behind the fallback', async () => {
     const bad = Object.assign(new Error('INVALID_ARGUMENT'), { status: 400 });
