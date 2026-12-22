@@ -1,7 +1,7 @@
 import type { Hotel } from './hotel.ts';
 
 /** Chips on the Discover screen, in display order. */
-export const CATEGORIES = ['food', 'malls', 'cafes', 'sights', 'transit', 'airports'] as const;
+export const CATEGORIES = ['food', 'malls', 'cafes', 'sights', 'transit'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export const DEFAULT_CATEGORY: Category = 'food';
 
@@ -20,7 +20,6 @@ const NEARBY: Record<Exclude<Category, 'food'>, { types: string[]; radius: numbe
   cafes: { types: ['cafe'], radius: RADIUS_M },
   sights: { types: ['tourist_attraction'], radius: RADIUS_M },
   transit: { types: ['subway_station', 'train_station', 'light_rail_station', 'bus_station'], radius: RADIUS_M },
-  airports: { types: ['airport'], radius: 60_000 },
 };
 const FOOD_QUERY = 'mamak';
 

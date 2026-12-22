@@ -3,7 +3,7 @@ import nearby from '../fixtures/maps/nearby.json' with { type: 'json' };
 import routeTransit from '../fixtures/maps/route-transit.json' with { type: 'json' };
 import routeWalk from '../fixtures/maps/route-walk.json' with { type: 'json' };
 import text from '../fixtures/maps/text.json' with { type: 'json' };
-import { FOOD_RADIUS_M, searchRequest } from '../../lib/maps/categories.ts';
+import { CATEGORIES, FOOD_RADIUS_M, isCategory, searchRequest } from '../../lib/maps/categories.ts';
 import { pickResults } from '../../lib/maps/search.ts';
 import { directionsUrl, mapsSearchUrl } from '../../lib/maps/directions-url.ts';
 import { hotelFrom } from '../../lib/maps/hotel.ts';
@@ -39,11 +39,9 @@ describe('searchRequest', () => {
       locationRestriction: { circle: { center: { latitude: H.lat, longitude: H.lng }, radius: 5000 } },
     });
   });
-  it('searches airports within 60 km and transit across station types', () => {
-    expect(searchRequest({ cat: 'airports', openNow: false, lang: 'en' }, H).body).toMatchObject({
-      includedTypes: ['airport'],
-      locationRestriction: { circle: { radius: 60000 } },
-    });
+  it('has no airports chip (airports live on the Rides screen) and searches transit across station types', () => {
+    expect(CATEGORIES).toEqual(['food', 'malls', 'cafes', 'sights', 'transit']);
+    expect(isCategory('airports')).toBe(false);
     expect(searchRequest({ cat: 'transit', openNow: false, lang: 'en' }, H).body).toMatchObject({
       includedTypes: ['subway_station', 'train_station', 'light_rail_station', 'bus_station'],
     });

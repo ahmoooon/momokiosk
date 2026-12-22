@@ -26,7 +26,7 @@ export const routeKey = (placeId: string, mode: string) => `${placeId}|${mode}`;
 export const TOOL_DECLARATIONS: FunctionDeclaration[] = [
   {
     name: 'search_places',
-    description: "Find places around MoMo's (within about 5 km; category food 3 km; airports 60 km), nearest first, up to 10.",
+    description: "Find places around MoMo's (within about 5 km; category food 3 km), nearest first, up to 10.",
     parametersJsonSchema: {
       type: 'object',
       properties: {

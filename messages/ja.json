@@ -258,8 +258,7 @@
         "malls": "ショッピングモール",
         "cafes": "カフェ",
         "sights": "観光スポット",
-        "transit": "公共交通機関",
-        "airports": "空港"
+        "transit": "公共交通機関"
       },
       "openNow": "営業中",
       "sorted": "近い順",

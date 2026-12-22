@@ -258,8 +258,7 @@
         "malls": "购物中心",
         "cafes": "咖啡馆",
         "sights": "景点",
-        "transit": "公共交通",
-        "airports": "机场"
+        "transit": "公共交通"
       },
       "openNow": "营业中",
       "sorted": "由近到远",

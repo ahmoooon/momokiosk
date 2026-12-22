@@ -258,8 +258,7 @@
         "malls": "Malls",
         "cafes": "Cafés",
         "sights": "Sights",
-        "transit": "Public transport",
-        "airports": "Airports"
+        "transit": "Public transport"
       },
       "openNow": "Open now",
       "sorted": "Nearest first",
